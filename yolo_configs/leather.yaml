@@ -1,12 +1,18 @@
+# YOLO Category Config — leather
+# ================================
 category: leather
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - leather
+  - leather__color
+  - leather__cut
+  - leather__fold
+  - leather__glue
+  - leather__poke
 
 defect_classes:
   - color

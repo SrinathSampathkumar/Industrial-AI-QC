@@ -1,12 +1,18 @@
+# YOLO Category Config — carpet
+# ================================
 category: carpet
 
-model: yolov11n.pt
+model: yolo11n.pt
 
-confidence_threshold: 0.35
+confidence_threshold: 0.30
 iou_threshold: 0.45
 
 expected_classes:
-  - carpet
+  - carpet__color
+  - carpet__cut
+  - carpet__hole
+  - carpet__metal_contamination
+  - carpet__thread
 
 defect_classes:
   - color

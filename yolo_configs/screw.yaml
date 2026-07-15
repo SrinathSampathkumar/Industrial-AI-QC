@@ -1,12 +1,18 @@
+# YOLO Category Config — screw
+# ================================
 category: screw
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - screw
+  - screw__manipulated_front
+  - screw__scratch_head
+  - screw__scratch_neck
+  - screw__thread_side
+  - screw__thread_top
 
 defect_classes:
   - manipulated_front
@@ -15,7 +21,7 @@ defect_classes:
   - thread_side
   - thread_top
 
-min_defect_size: 20
+min_defect_size: 10
 
 input_size: 640
 

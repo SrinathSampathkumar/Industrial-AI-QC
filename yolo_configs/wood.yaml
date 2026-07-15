@@ -1,12 +1,18 @@
+# YOLO Category Config — wood
+# ================================
 category: wood
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - wood
+  - wood__color
+  - wood__combined
+  - wood__hole
+  - wood__liquid
+  - wood__scratch
 
 defect_classes:
   - color

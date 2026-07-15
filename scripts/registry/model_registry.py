@@ -7,33 +7,25 @@ Compatible with Python 3.12 and Anomalib 2.5.
 
 import logging
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 import json
-from unicodedata import category
-from xml.parsers.expat import model
 
 import torch
 from anomalib.models import Patchcore
 
 # ============================================================
-# Final Thresholds (Benchmark Results)
+# Project root — resolved relative to this file so the registry
+# works correctly regardless of the process working directory.
 # ============================================================
 
-THRESHOLD_FILE = (
-    Path("models")
-    / "thresholds"
-    / "thresholds.json"
-)
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_THRESHOLD_FILE = _PROJECT_ROOT / "models" / "thresholds" / "thresholds.json"
 
-if THRESHOLD_FILE.exists():
-    with open(THRESHOLD_FILE, "r", encoding="utf-8") as f:
-        THRESHOLD_DATA = json.load(f)
+if _THRESHOLD_FILE.exists():
+    with open(_THRESHOLD_FILE, "r", encoding="utf-8") as _f:
+        THRESHOLD_DATA: dict = json.load(_f)
 else:
     THRESHOLD_DATA = {}
-
-print("=" * 60)
-print("MODEL_REGISTRY FILE LOADED")
-print("=" * 60)
 
 logger = logging.getLogger(__name__)
 
@@ -41,12 +33,20 @@ logger = logging.getLogger(__name__)
 class ModelRegistry:
     """
     Singleton registry that loads and caches PatchCore models.
+
+    Absolute paths are derived from this file's location so the registry
+    works correctly regardless of the current working directory.
+
+    Phase 3 note: add a `detect_category(image_path)` method here that
+    calls the CategoryClassifier. The `/inspect` endpoint already accepts
+    Optional[str] for category — this is where the auto-detection will hook in.
     """
 
     _instance = None
     _models: Dict[str, Patchcore] = {}
 
-    _base_dir = Path("models/patchcore")
+    # Absolute path — never depends on cwd
+    _base_dir = _PROJECT_ROOT / "models" / "patchcore"
 
     def __new__(cls, *args, **kwargs):
         if cls._instance is None:
@@ -150,10 +150,11 @@ class ModelRegistry:
 
     def load(self, category: str) -> Patchcore:
         """
-        Load a trained PatchCore checkpoint.
-        """
+        Load a trained PatchCore checkpoint for the given category.
 
-        print("\n========== USING NEW MODEL REGISTRY ==========\n")
+        Results are cached in-process — the heavy checkpoint is read
+        only on the first call for each category.
+        """
 
         if category in self._models:
             logger.info(f"Using cached model for '{category}'.")

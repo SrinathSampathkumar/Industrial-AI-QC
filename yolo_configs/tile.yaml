@@ -1,12 +1,18 @@
+# YOLO Category Config — tile
+# ================================
 category: tile
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - tile
+  - tile__crack
+  - tile__glue_strip
+  - tile__gray_stroke
+  - tile__oil
+  - tile__rough
 
 defect_classes:
   - crack

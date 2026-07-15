@@ -1,21 +1,27 @@
+# YOLO Category Config — capsule
+# ================================
 category: capsule
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - capsule
+  - capsule__crack
+  - capsule__faulty_imprint
+  - capsule__poke
+  - capsule__scratch
+  - capsule__squeeze
 
 defect_classes:
   - crack
-  - fault_imprint
+  - faulty_imprint
   - poke
   - scratch
   - squeeze
 
-min_defect_size: 20
+min_defect_size: 15
 
 input_size: 640
 

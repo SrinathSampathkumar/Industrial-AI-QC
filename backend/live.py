@@ -4,9 +4,9 @@ Live Webcam Inspection Mode
 Runs real-time industrial AI quality inspection using the webcam.
 
 Usage:
-    python backend/live.py
-    python backend/live.py --camera 0
-    python backend/live.py --yolo-model yolo11n.pt
+    python backend/live.py --category leather
+    python backend/live.py --category bottle --camera 0
+    python backend/live.py --category cable --yolo-model models/checkpoints/best_masks_v1.pt
 
 Controls:
     Q  — Quit
@@ -18,6 +18,9 @@ Pipeline per frame:
         → PatchCore anomaly score
         → GradCAM heatmap overlay (when detection exists)
         → Overlay text: Class / Confidence / Score / PASS/FAIL
+
+Phase 3 note: --category will become optional once CategoryClassifier is
+implemented. The architecture is already designed to accept None.
 """
 
 import sys
@@ -31,15 +34,13 @@ import numpy as np
 import torch
 from ultralytics import YOLO
 
-# ── Path setup ────────────────────────────────────────────────
+# ── Path setup ──────────────────────────────────────────────────────────────
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
-sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 from backend.gradcam import YOLOGradCAM, overlay_heatmap
-from inference_patchcore import run_inference_direct
 
-# ── Logging ───────────────────────────────────────────────────
+# ── Logging ──────────────────────────────────────────────────────────────
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -47,46 +48,68 @@ logging.basicConfig(
 )
 log = logging.getLogger("live_inspection")
 
-# ── Constants ─────────────────────────────────────────────────
-RESULTS_DIR = PROJECT_ROOT / "results" / "patchcore" / "leather"
-GRADCAM_OUT = PROJECT_ROOT / "results" / "gradcam"
+# ── Paths (static) ────────────────────────────────────────────────────────
+GRADCAM_OUT  = PROJECT_ROOT / "results" / "gradcam"
 PIPELINE_TMP = PROJECT_ROOT / "results" / "pipeline_output"
 
 
 # ── PatchCore loader (loaded once at startup) ─────────────────
-def load_patchcore(results_dir: Path, device: torch.device):
-    """Load the PatchCore model.pt once and return the torch model + threshold."""
-    from torchvision import transforms
+def load_patchcore(category: str, device: torch.device):
+    """
+    Load the PatchCore model for a given category from the canonical
+    inference-ready model.pt saved by train_patchcore.py.
+
+    The model.pt files live in models/patchcore/{category}/model.pt and
+    contain: backbone, layers, num_neighbors, memory_bank, model_state_dict.
+    """
     from anomalib.models.image.patchcore.torch_model import PatchcoreModel
     import json
 
-    model_pt = results_dir / "model.pt"
-    if not model_pt.exists():
-        raise FileNotFoundError(f"PatchCore model not found at {model_pt}")
+    models_dir = PROJECT_ROOT / "models" / "patchcore" / category
+    model_pt = models_dir / "model.pt"
 
-    checkpoint = torch.load(str(model_pt), map_location=device)
-    log.info("PatchCore backbone: %s", checkpoint["backbone"])
+    if not model_pt.exists():
+        raise FileNotFoundError(
+            f"PatchCore model not found for category '{category}' at {model_pt}\n"
+            f"Run: python scripts/training/train_patchcore.py --category {category}"
+        )
+
+    checkpoint = torch.load(str(model_pt), map_location=device, weights_only=False)
+    log.info("PatchCore backbone  : %s", checkpoint.get("backbone", "unknown"))
+    log.info("PatchCore category  : %s", checkpoint.get("category", category))
 
     torch_model = PatchcoreModel(
         backbone=checkpoint["backbone"],
         layers=checkpoint["layers"],
         num_neighbors=checkpoint["num_neighbors"],
     )
-    torch_model.memory_bank = checkpoint["memory_bank"].to(device)
+    if "memory_bank" in checkpoint:
+        torch_model.memory_bank = checkpoint["memory_bank"].to(device)
     torch_model.eval()
     torch_model.to(device)
 
-    # Load threshold
-    threshold = 0.5
-    threshold_path = results_dir / "threshold.json"
-    if threshold_path.exists():
-        with open(threshold_path) as f:
+    # Load the F1-optimised threshold from models/thresholds/thresholds.json
+    threshold = 0.5  # safe default
+    threshold_file = PROJECT_ROOT / "models" / "thresholds" / "thresholds.json"
+    if threshold_file.exists():
+        with open(threshold_file) as f:
             td = json.load(f)
-        if isinstance(td.get("image_threshold"), float):
-            threshold = td["image_threshold"]
-    log.info("PatchCore threshold: %.4f", threshold)
+        if category in td:
+            threshold = float(td[category]["threshold"])
+    else:
+        # Fallback: per-category threshold.json
+        per_cat = models_dir / "threshold.json"
+        if per_cat.exists():
+            with open(per_cat) as f:
+                td = json.load(f)
+            t = td.get("image_threshold")
+            if isinstance(t, float):
+                threshold = t
 
-    # Image transform matching PatchCore defaults
+    log.info("PatchCore threshold : %.4f", threshold)
+
+    # Standard transform matching PatchCore training preprocessing
+    from torchvision import transforms
     transform = transforms.Compose([
         transforms.ToPILImage(),
         transforms.Resize((256, 256)),
@@ -166,9 +189,16 @@ def draw_overlay(frame, detected, class_name, confidence, score, verdict, has_gr
 
 def main():
     parser = argparse.ArgumentParser(description="Industrial AI QC — Live Webcam Inspection")
+    parser.add_argument(
+        "--category", type=str, required=True,
+        help="MVTec product category to inspect (e.g. bottle, leather, cable). ",
+    )
     parser.add_argument("--camera", type=int, default=0, help="Camera index (default: 0)")
-    parser.add_argument("--yolo-model", default=str(PROJECT_ROOT / "yolo11n.pt"),
-                        help="Path to YOLO model weights")
+    parser.add_argument(
+        "--yolo-model",
+        default=str(PROJECT_ROOT / "models" / "checkpoints" / "best_masks_v1.pt"),
+        help="Path to YOLO model weights",
+    )
     parser.add_argument("--skip-frames", type=int, default=3,
                         help="Run PatchCore every N frames to maintain FPS (default: 3)")
     parser.add_argument("--gradcam", action="store_true", default=True,
@@ -180,16 +210,28 @@ def main():
     log.info("Industrial AI QC — Live Inspection Mode")
     log.info("=" * 60)
     log.info("Device     : %s", device)
+    log.info("Category   : %s", args.category)
     log.info("Camera     : %d", args.camera)
     log.info("YOLO model : %s", args.yolo_model)
 
-    # ── Load models once ──────────────────────────────────────
-    log.info("Loading YOLO model...")
-    yolo_model = YOLO(args.yolo_model)
+    # Fall back to pretrained COCO model if 73-class weights not found
+    yolo_weights = Path(args.yolo_model)
+    if not yolo_weights.exists():
+        log.warning(
+            "YOLO weights not found at %s. "
+            "Falling back to yolo11n.pt (COCO pretrained — defect classes will be incorrect). "
+            "Run train_yolo_masks_v1.py to produce best_masks_v1.pt.",
+            yolo_weights,
+        )
+        yolo_weights = PROJECT_ROOT / "yolo11n.pt"
 
-    log.info("Loading PatchCore model...")
+    # ── Load models once ───────────────────────────────────────────────────
+    log.info("Loading YOLO model...")
+    yolo_model = YOLO(str(yolo_weights))
+
+    log.info("Loading PatchCore model for category '%s'...", args.category)
     try:
-        pc_model, pc_threshold, pc_transform = load_patchcore(RESULTS_DIR, device)
+        pc_model, pc_threshold, pc_transform = load_patchcore(args.category, device)
     except FileNotFoundError as e:
         log.error(str(e))
         sys.exit(1)
