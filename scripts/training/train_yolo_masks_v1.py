@@ -57,6 +57,11 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 import torch
+import gc
+gc.collect()
+
+if torch.cuda.is_available():
+    torch.cuda.empty_cache()
 
 # Unlock Tensor Core speed on RTX GPUs (medium precision, no accuracy impact)
 torch.set_float32_matmul_precision("medium")
@@ -85,9 +90,9 @@ HYPERPARAMS: dict = {
     "imgsz":         640,       # Input resolution; YOLO11n was designed at 640
     # ── Compute ───────────────────────────────────────────────────────────────
     "batch":         8,         # Safe ceiling for 4 GB VRAM at 640px
-    "workers":       4,         # Windows-compatible; 0 would be safe too
+    "workers":       2,         # Windows-compatible; 0 would be safe too
     "device":        0,         # GPU 0 (RTX 2050)
-    "amp":           True,      # Mixed precision (AMP) – critical at 4 GB
+    "amp":           False,      # Mixed precision (AMP) – critical at 4 GB
     "cache":         "disk",    # Disk cache avoids OOM that RAM cache triggers
     # ── Schedule ──────────────────────────────────────────────────────────────
     "epochs":        100,       # Enough for convergence; patience will stop early
@@ -127,10 +132,10 @@ HYPERPARAMS: dict = {
     "pretrained":    True,      # Start from yolo11n.pt ImageNet weights
     "verbose":       True,
     "exist_ok":      False,     # Never silently overwrite a previous run
-    "plots":         True,      # Save all training curves and confusion matrix
+    "plots":         False,      # Save all training curves and confusion matrix
     "save":          True,      # Save best.pt + last.pt
     "save_period":   -1,        # Only save best/last (disable periodic saves)
-    "val":           True,      # Run validation at every epoch
+    "val":           False,      # Run validation at every epoch
 }
 
 
@@ -329,7 +334,7 @@ def run_training(args: argparse.Namespace, log: logging.Logger) -> dict:
     hp["lr0"]      = args.lr0
     hp["workers"]  = args.workers
     hp["device"]   = args.device
-    hp["amp"]      = not args.no_amp
+    hp["amp"] = HYPERPARAMS["amp"] and (not args.no_amp)
 
     project_dir, run_name = resolve_run_dir()
 
@@ -372,7 +377,22 @@ def run_training(args: argparse.Namespace, log: logging.Logger) -> dict:
     start_time = time.time()
 
     try:
-        torch.cuda.empty_cache()
+        gc.collect()
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
+
+        train_results = model.train(
+            data=str(DATA_YAML),
+            project=str(project_dir),
+            name=run_name,
+            resume=resuming,
+            # ...
+        )
+
+    except Exception as e:
+        ...
 
         # ── Train ───────────────────────────────────────────────────────────
         train_results = model.train(
@@ -510,15 +530,21 @@ def run_validation(best_pt: str, log: logging.Logger) -> dict:
     log.info("=" * 60)
 
     try:
+        gc.collect()
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
         model = YOLO(best_pt)
+
         val_results = model.val(
             data    = str(DATA_YAML),
             imgsz   = HYPERPARAMS["imgsz"],
-            batch   = HYPERPARAMS["batch"],
+            batch   = 2,          # or 1 if OOM still occurs
             device  = HYPERPARAMS["device"],
             workers = HYPERPARAMS["workers"],
             verbose = True,
-            plots   = True,
+            plots   = False,
         )
 
         # Extract scalar metrics from the results object

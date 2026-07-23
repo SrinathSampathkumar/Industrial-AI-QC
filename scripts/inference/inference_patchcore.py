@@ -181,14 +181,17 @@ def predict_image(
     # Prediction
     # -----------------------------------
 
-    prediction = "Normal"
+    if raw_score >= threshold:
+        prediction = "Anomaly"
+    else:
+        prediction = "Normal"
 
-    if (
-        hasattr(output, "pred_label")
-        and output.pred_label is not None
-    ):
-        if bool(output.pred_label.item()):
-            prediction = "Anomaly"
+    print("########################")
+    print("USING NEW PATCHCORE CODE")
+    print(raw_score)
+    print(threshold)
+    print(prediction)
+    print("########################")
 
     # -----------------------------------
     # Defect Type

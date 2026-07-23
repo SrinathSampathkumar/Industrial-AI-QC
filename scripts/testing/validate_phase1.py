@@ -21,11 +21,17 @@ Run from project root.
 
 from __future__ import annotations
 
-import importlib
+import sys
 import io
+
+# Force UTF-8 output on Windows (avoids cp1252 UnicodeEncodeError)
+if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
+
+import importlib
 import json
 import logging
-import sys
 import time
 from pathlib import Path
 
@@ -45,9 +51,9 @@ YELLOW = "\033[93m"
 RESET  = "\033[0m"
 BOLD   = "\033[1m"
 
-PASS_SYMBOL = f"{GREEN}✓ PASS{RESET}"
-FAIL_SYMBOL = f"{RED}✗ FAIL{RESET}"
-SKIP_SYMBOL = f"{YELLOW}⊘ SKIP{RESET}"
+PASS_SYMBOL = f"{GREEN}[PASS]{RESET}"
+FAIL_SYMBOL = f"{RED}[FAIL]{RESET}"
+SKIP_SYMBOL = f"{YELLOW}[SKIP]{RESET}"
 
 results: list[dict] = []
 

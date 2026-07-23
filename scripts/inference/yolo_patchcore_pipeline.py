@@ -26,7 +26,7 @@ When Phase 3 (auto-category detection) is implemented:
 YOLO weight selection
 ---------------------
 The pipeline loads ``models/checkpoints/best_masks_v1.pt`` (73-class MVTec
-defect model produced by train_yolo_masks_v1.py).  If that file is not found
+defect model produced by train_yolo_masks_v1.py). If that file is not found,
 it warns loudly and falls back to ``yolo11n.pt`` (COCO pretrained — produces
 wrong class names for industrial inspection).
 
@@ -34,11 +34,12 @@ Author: Srinath Sampathkumar
 """
 
 import logging
-import time
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from tifffile.zarr import exc
 from ultralytics import YOLO
 
 # ── Project root ───────────────────────────────────────────────────────────────
@@ -63,7 +64,7 @@ class HybridInspectionPipeline:
     PatchCore is loaded on demand via ModelRegistry (singleton cache).
 
     Phase 3 hook: call CategoryClassifier.predict(image_path) here when
-    category is None.  The rest of the pipeline is already Optional-ready.
+    category is None. The rest of the pipeline is already Optional-ready.
     """
 
     def __init__(self, yolo_weights_path: Optional[str] = None):
@@ -73,7 +74,6 @@ class HybridInspectionPipeline:
                 ``models/checkpoints/best_masks_v1.pt`` (73-class MVTec model).
                 May be relative (resolved from project root) or absolute.
         """
-        # Resolve weights path
         if yolo_weights_path is None:
             weights = _DEFAULT_YOLO_WEIGHTS
         else:
@@ -82,30 +82,12 @@ class HybridInspectionPipeline:
                 weights = _PROJECT_ROOT / weights
 
         if not weights.exists():
-            # ── EXPLICIT FALLBACK WARNING ──────────────────────────────────
-            # This situation means best_masks_v1.pt has not been trained yet.
-            # The pipeline will use COCO pretrained weights which produce class
-            # names like "person", "car" — completely wrong for industrial
-            # defect classification. Train the model with:
-            #   python scripts/training/train_yolo_masks_v1.py
-            logger.warning(
-                "═" * 60
-            )
-            logger.warning(
-                "⚠  73-CLASS YOLO MODEL NOT FOUND: %s", weights
-            )
-            logger.warning(
-                "   Falling back to COCO pretrained yolo11n.pt."
-            )
-            logger.warning(
-                "   DEFECT CLASSIFICATION WILL BE INCORRECT."
-            )
-            logger.warning(
-                "   Fix: python scripts/training/train_yolo_masks_v1.py"
-            )
-            logger.warning(
-                "═" * 60
-            )
+            logger.warning("═" * 60)
+            logger.warning("⚠  73-CLASS YOLO MODEL NOT FOUND: %s", weights)
+            logger.warning("   Falling back to COCO pretrained yolo11n.pt.")
+            logger.warning("   DEFECT CLASSIFICATION WILL BE INCORRECT.")
+            logger.warning("   Fix: python scripts/training/train_yolo_masks_v1.py")
+            logger.warning("═" * 60)
             weights = _FALLBACK_YOLO_WEIGHTS
 
         logger.info("Loading YOLO model from: %s", weights)
@@ -124,20 +106,19 @@ class HybridInspectionPipeline:
 
         Args:
             image_path: Absolute or relative path to the input image.
-            category:   MVTec product category (e.g., 'bottle', 'leather').
-                        Phase 3: will become Optional[str] when auto-detection
-                        is implemented.
+            category: MVTec product category (e.g., 'bottle', 'leather').
+                Phase 3: will become Optional[str] when auto-detection is implemented.
             output_dir: Directory where PatchCore saves the anomaly heatmap.
 
         Returns:
             Dictionary with keys:
-                status              : "PASS" | "FAIL" | "ERROR"
-                category            : category name
+                status: "PASS" | "FAIL" | "ERROR"
+                category: category name
                 defect_classification: best YOLO defect class (or "None")
-                confidence_score    : float 0–1
-                patchcore           : PatchCore result dict
-                yolo_detections     : list of detection dicts (may be empty)
-                processing_time_s   : total wall-clock time in seconds
+                confidence_score: float 0–1
+                patchcore: PatchCore result dict
+                yolo_detections: list of detection dicts (may be empty)
+                processing_time_s: total wall-clock time in seconds
         """
         start_time = time.time()
 
@@ -151,7 +132,10 @@ class HybridInspectionPipeline:
             )
         except Exception as exc:
             logger.error("PatchCore failed: %s", exc, exc_info=True)
-            return {"status": "ERROR", "message": f"PatchCore execution failed: {exc}"}
+            return {
+                "status": "ERROR",
+                "message": f"PatchCore execution failed: {exc}",
+            }
 
         # ── 2. Early exit: PASS ───────────────────────────────────────────
         if pc_result["prediction"] == "Normal":
@@ -171,16 +155,21 @@ class HybridInspectionPipeline:
             }
 
         # ── 3. YOLO — Defect Localization & Classification ────────────────
-        logger.info(
-            "Anomaly confirmed (score=%.4f). Running YOLO localization ...",
-            pc_result.get("raw_score", 0.0),
-        )
+        logger.info("Before YOLO predict")
+
         try:
             yolo_results = self.yolo_model.predict(
                 source=image_path,
-                conf=0.20,   # Low confidence floor; PatchCore already confirmed anomaly
+                conf=0.20,
                 verbose=False,
             )[0]
+
+            logger.info("After YOLO predict")
+
+        except Exception as exc:
+            logger.error("YOLO inference failed: %s", exc, exc_info=True)
+            yolo_results = None
+            
         except Exception as exc:
             logger.error("YOLO inference failed: %s", exc, exc_info=True)
             yolo_results = None
@@ -195,24 +184,23 @@ class HybridInspectionPipeline:
                 class_name = yolo_results.names[cls_id]
                 conf = float(box.conf[0])
 
-                # ── Category filter ───────────────────────────────────────
                 # Accept only detections belonging to this category.
                 # The 73-class model names classes as "bottle__broken_large".
-                # Detections like "cable__*" or COCO classes are silently
-                # discarded here.
                 if not class_name.startswith(f"{category}__"):
                     continue
 
                 defect_name = class_name.split("__", 1)[-1]
                 bbox = [round(v, 2) for v in box.xyxy[0].tolist()]
 
-                detections.append({
-                    "class": defect_name,
-                    "class_full": class_name,
-                    "confidence": round(conf, 4),
-                    "bbox": bbox,           # [x1, y1, x2, y2] in pixels
-                    "bbox_area": round((bbox[2] - bbox[0]) * (bbox[3] - bbox[1]), 1),
-                })
+                detections.append(
+                    {
+                        "class": defect_name,
+                        "class_full": class_name,
+                        "confidence": round(conf, 4),
+                        "bbox": bbox,
+                        "bbox_area": round((bbox[2] - bbox[0]) * (bbox[3] - bbox[1]), 1),
+                    }
+                )
 
                 if conf > highest_conf:
                     highest_conf = conf
@@ -220,16 +208,15 @@ class HybridInspectionPipeline:
 
             logger.info(
                 "YOLO found %d valid detection(s) for category '%s'. Best: %s (%.2f)",
-                len(detections), category, best_defect, highest_conf,
+                len(detections),
+                category,
+                best_defect,
+                highest_conf,
             )
 
             if not detections:
-                # YOLO ran but produced no category-matching detections.
-                # PatchCore confirmed anomaly — report as unknown anomaly.
-                logger.info(
-                    "No category-matching YOLO detections. "
-                    "Reporting as 'Unknown Anomaly' (PatchCore confirmed)."
-                )
+                logger.info("No category-matching YOLO detections.")
+                best_defect = "None"
 
         # ── 4. Build final result ─────────────────────────────────────────
         confidence = highest_conf if detections else round(
@@ -239,7 +226,7 @@ class HybridInspectionPipeline:
         return {
             "status": "FAIL",
             "category": category,
-            "defect_classification": best_defect,
+            "defect_classification": best_defect if detections else "None",
             "confidence_score": round(confidence, 4),
             "patchcore": pc_result,
             "yolo_detections": detections,
@@ -250,6 +237,7 @@ class HybridInspectionPipeline:
 # ── Smoke test ─────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     import json
+
     logging.basicConfig(level=logging.INFO, format="%(levelname)s — %(message)s")
 
     pipeline = HybridInspectionPipeline()
