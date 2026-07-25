@@ -1,13 +1,23 @@
+# YOLO Category Config — bottle
+# ================================
+# expected_classes lists the exact class names produced by the 73-class
+# YOLO model (best_masks_v1.pt). Format: {category}__{defect_type}
+# Used by YOLODetector.detect() to filter predictions to this category only.
+
 category: bottle
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
+# Full class names matching datasets_yolo_masks/data.yaml (73-class model)
 expected_classes:
-  - bottle
+  - bottle__broken_large
+  - bottle__broken_small
+  - bottle__contamination
 
+# Short defect names (for display / reporting purposes)
 defect_classes:
   - broken_large
   - broken_small

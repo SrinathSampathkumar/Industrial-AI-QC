@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph Frontend
+        Swagger[Swagger UI]
+    end
+    
+    subgraph Backend
+        FastAPI[FastAPI Server]
+        Router[API Router]
+    end
+    
+    subgraph Core
+        Registry[Model Registry]
+        Pipeline[Hybrid Pipeline]
+    end
+    
+    subgraph Models
+        PatchCore[PatchCore Models]
+        YOLO[YOLO11 Models]
+    end
+    
+    subgraph Utilities
+        Report[Report Generator]
+        Heatmap[Heatmap Engine]
+        Config[Configurations]
+    end
+    
+    Swagger --> FastAPI
+    FastAPI --> Router
+    Router --> Pipeline
+    Pipeline --> Registry
+    Registry --> PatchCore
+    Registry --> YOLO
+    Pipeline --> Report
+    Pipeline --> Heatmap
+    Registry --> Config

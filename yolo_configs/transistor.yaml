@@ -1,12 +1,17 @@
+# YOLO Category Config — transistor
+# ================================
 category: transistor
 
-model: yolov11n.pt
+model: yolo11n.pt
 
-confidence_threshold: 0.35
+confidence_threshold: 0.30
 iou_threshold: 0.45
 
 expected_classes:
-  - transistor
+  - transistor__bent_lead
+  - transistor__cut_lead
+  - transistor__damaged_case
+  - transistor__misplaced
 
 defect_classes:
   - bent_lead
@@ -14,7 +19,7 @@ defect_classes:
   - damaged_case
   - misplaced
 
-min_defect_size: 20
+min_defect_size: 15
 
 input_size: 640
 

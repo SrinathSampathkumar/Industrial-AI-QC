@@ -1,122 +1,122 @@
 {
     "bottle": {
-        "threshold": 0.397,
+        "threshold": 0.3213,
         "best_f1": 1.0,
-        "min_score": 0.3023,
+        "min_score": 0.2282,
         "max_score": 1.0,
         "validation_images": 83,
-        "optimized_on": "2026-07-14 13:07:28"
+        "optimized_on": "2026-07-25 13:56:46"
     },
     "cable": {
-        "threshold": 0.5488,
-        "best_f1": 0.9405,
-        "min_score": 0.4317,
-        "max_score": 1.0,
-        "validation_images": 150,
-        "optimized_on": "2026-07-14 13:07:28"
-    },
-    "capsule": {
-        "threshold": 0.5523,
-        "best_f1": 0.9686,
-        "min_score": 0.4938,
-        "max_score": 1.0,
-        "validation_images": 132,
-        "optimized_on": "2026-07-14 13:07:28"
-    },
-    "carpet": {
-        "threshold": 0.4904,
-        "best_f1": 0.9609,
+        "threshold": 0.4937,
+        "best_f1": 0.9677,
         "min_score": 0.3582,
         "max_score": 1.0,
+        "validation_images": 150,
+        "optimized_on": "2026-07-25 13:56:46"
+    },
+    "capsule": {
+        "threshold": 0.4995,
+        "best_f1": 0.982,
+        "min_score": 0.4373,
+        "max_score": 1.0,
+        "validation_images": 132,
+        "optimized_on": "2026-07-25 13:56:47"
+    },
+    "carpet": {
+        "threshold": 0.4937,
+        "best_f1": 0.9773,
+        "min_score": 0.3146,
+        "max_score": 1.0,
         "validation_images": 117,
-        "optimized_on": "2026-07-14 13:07:29"
+        "optimized_on": "2026-07-25 13:56:47"
     },
     "grid": {
-        "threshold": 0.5409,
-        "best_f1": 0.9739,
-        "min_score": 0.3909,
+        "threshold": 0.4967,
+        "best_f1": 0.9825,
+        "min_score": 0.3278,
         "max_score": 1.0,
         "validation_images": 78,
-        "optimized_on": "2026-07-14 13:07:29"
+        "optimized_on": "2026-07-25 13:56:47"
     },
     "hazelnut": {
-        "threshold": 0.4409,
+        "threshold": 0.4085,
         "best_f1": 1.0,
-        "min_score": 0.2632,
+        "min_score": 0.2356,
         "max_score": 1.0,
         "validation_images": 110,
-        "optimized_on": "2026-07-14 13:07:29"
+        "optimized_on": "2026-07-25 13:56:47"
     },
     "leather": {
-        "threshold": 0.4088,
+        "threshold": 0.3507,
         "best_f1": 1.0,
-        "min_score": 0.312,
+        "min_score": 0.2861,
         "max_score": 1.0,
         "validation_images": 124,
-        "optimized_on": "2026-07-14 13:07:29"
+        "optimized_on": "2026-07-25 13:56:47"
     },
     "metal_nut": {
-        "threshold": 0.524,
+        "threshold": 0.4383,
         "best_f1": 1.0,
-        "min_score": 0.3376,
+        "min_score": 0.2548,
         "max_score": 1.0,
         "validation_images": 115,
-        "optimized_on": "2026-07-14 13:07:29"
+        "optimized_on": "2026-07-25 13:56:48"
     },
     "pill": {
-        "threshold": 0.5509,
-        "best_f1": 0.9603,
-        "min_score": 0.4042,
+        "threshold": 0.5001,
+        "best_f1": 0.9609,
+        "min_score": 0.3583,
         "max_score": 1.0,
         "validation_images": 167,
-        "optimized_on": "2026-07-14 13:07:30"
+        "optimized_on": "2026-07-25 13:56:48"
     },
     "screw": {
-        "threshold": 0.6561,
-        "best_f1": 0.9536,
-        "min_score": 0.4152,
+        "threshold": 0.4954,
+        "best_f1": 0.9633,
+        "min_score": 0.335,
         "max_score": 1.0,
         "validation_images": 160,
-        "optimized_on": "2026-07-14 13:07:30"
+        "optimized_on": "2026-07-25 13:56:48"
     },
     "tile": {
-        "threshold": 0.4814,
+        "threshold": 0.4654,
         "best_f1": 1.0,
-        "min_score": 0.3707,
+        "min_score": 0.3513,
         "max_score": 1.0,
         "validation_images": 117,
-        "optimized_on": "2026-07-14 13:07:30"
+        "optimized_on": "2026-07-25 13:56:48"
     },
     "toothbrush": {
-        "threshold": 0.5268,
-        "best_f1": 0.9355,
-        "min_score": 0.4493,
+        "threshold": 0.4888,
+        "best_f1": 0.9524,
+        "min_score": 0.3835,
         "max_score": 1.0,
         "validation_images": 42,
-        "optimized_on": "2026-07-14 13:07:30"
+        "optimized_on": "2026-07-25 13:56:48"
     },
     "transistor": {
-        "threshold": 0.4305,
-        "best_f1": 0.9512,
-        "min_score": 0.2342,
+        "threshold": 0.4099,
+        "best_f1": 0.9487,
+        "min_score": 0.1788,
         "max_score": 1.0,
         "validation_images": 100,
-        "optimized_on": "2026-07-14 13:07:30"
+        "optimized_on": "2026-07-25 13:56:49"
     },
     "wood": {
-        "threshold": 0.4602,
+        "threshold": 0.4807,
         "best_f1": 0.9748,
-        "min_score": 0.2101,
+        "min_score": 0.1989,
         "max_score": 1.0,
         "validation_images": 79,
-        "optimized_on": "2026-07-14 13:07:30"
+        "optimized_on": "2026-07-25 13:56:49"
     },
     "zipper": {
-        "threshold": 0.52,
-        "best_f1": 0.9748,
-        "min_score": 0.414,
+        "threshold": 0.4841,
+        "best_f1": 0.9833,
+        "min_score": 0.3333,
         "max_score": 1.0,
         "validation_images": 151,
-        "optimized_on": "2026-07-14 13:07:31"
+        "optimized_on": "2026-07-25 13:56:49"
     }
 }

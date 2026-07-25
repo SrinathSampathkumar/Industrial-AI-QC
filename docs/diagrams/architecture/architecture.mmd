@@ -1,0 +1,10 @@
+graph TD
+    User([User]) --> FastAPI[FastAPI Backend]
+    FastAPI --> Router[Category Router]
+    Router --> Registry[Model Registry]
+    Registry --> PatchCore[PatchCore Inference]
+    PatchCore --> YOLO[YOLO11 Classification]
+    YOLO --> Decision[Decision Engine]
+    Decision --> Heatmap[Heatmap Generator]
+    Heatmap --> Report[Markdown Report Generator]
+    Report --> Response[JSON Response]

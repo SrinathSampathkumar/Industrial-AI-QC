@@ -1,12 +1,20 @@
+# YOLO Category Config — zipper
+# ================================
 category: zipper
 
-model: yolov11n.pt
+model: yolo11n.pt
 
-confidence_threshold: 0.35
+confidence_threshold: 0.30
 iou_threshold: 0.45
 
 expected_classes:
-  - zipper
+  - zipper__broken_teeth
+  - zipper__combined
+  - zipper__fabric_border
+  - zipper__fabric_interior
+  - zipper__rough
+  - zipper__split_teeth
+  - zipper__squeezed_teeth
 
 defect_classes:
   - broken_teeth
@@ -17,7 +25,7 @@ defect_classes:
   - split_teeth
   - squeezed_teeth
 
-min_defect_size: 20
+min_defect_size: 15
 
 input_size: 640
 

@@ -9,6 +9,7 @@ Author: Srinath
 """
 
 from pathlib import Path
+from typing import Any
 import joblib
 
 
@@ -22,7 +23,7 @@ class ScoreScaler:
 
         self.cache = {}
 
-    def load(self, category):
+    def load(self, category: str) -> Any:
 
         if category not in self.cache:
 
@@ -37,7 +38,7 @@ class ScoreScaler:
 
         return self.cache[category]
 
-    def normalize(self, score, category):
+    def normalize(self, score: float, category: str) -> float:
 
         scaler = self.load(category)
 

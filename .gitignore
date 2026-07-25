@@ -1,81 +1,86 @@
-# ==========================================
-# Python
-# ==========================================
+# =========================
+# Virtual Environment
+# =========================
 venv/
+.venv/
+env/
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+.cursor/
+
+# =========================
+# Python
+# =========================
 __pycache__/
 *.py[cod]
-*.log
+.pytest_cache/
+.mypy_cache/
 
-# ==========================================
-# Operating System
-# ==========================================
-.DS_Store
-Thumbs.db
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
 
-# ==========================================
-# Datasets (Original)
-# ==========================================
+# =========================
+# Datasets
+# =========================
 datasets/
-
-# ==========================================
-# Generated YOLO Datasets
-# ==========================================
 datasets_yolo/
-datasets_yolo_v2/
 datasets_yolo_masks/
+roboflow_dataset/
+industrial_test/
 
-# ==========================================
-# Trained Models
-# ==========================================
-models/patchcore/
-models/*.zip
-*.pt
-*.onnx
-*.engine
-
-# ==========================================
-# Training Runs
-# ==========================================
+# =========================
+# Training Outputs
+# =========================
 runs/
 results/
 outputs/
 
-# ==========================================
-# Backend Generated Files
-# ==========================================
-backend/uploads/
-backend/results/
+# =========================
+# Logs
+# =========================
+logs/
+*.log
 
-# ==========================================
-# Generated Reports
-# ==========================================
+# =========================
+# Temporary Files
+# =========================
+*.tmp
+*.temp
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+
+# Backend uploads
+backend/uploads/
+
+# Trained models
+models/checkpoints/
+models/patchcore/
+models/*.zip
+
+# Reports generated at runtime
 reports/heatmaps/
-reports/training/
 reports/inspections/
+reports/training/
+
+# Test assets
+test_images/
+
+# YOLO weights
+*.pt
+
+# Backup archives
+*.zip
 reports/raw_predictions.csv
 reports/yolo_model_comparison.csv
-
-# ==========================================
-# Test / Temporary Data
-# ==========================================
-test_images/
-industrial_test/
-roboflow_dataset/
-
-# ==========================================
-# Archives
-# ==========================================
-*.zip
-!docs/*.zip
-
-# ==========================================
-# VS Code
-# ==========================================
-.vscode/settings.json
-.vscode/*.log
-
-# ==========================================
-# Environment Files
-# ==========================================
-.env
-.env.*

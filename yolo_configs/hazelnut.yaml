@@ -1,12 +1,17 @@
+# YOLO Category Config — hazelnut
+# ================================
 category: hazelnut
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - hazelnut
+  - hazelnut__crack
+  - hazelnut__cut
+  - hazelnut__hole
+  - hazelnut__print
 
 defect_classes:
   - crack

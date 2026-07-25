@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant User
+    participant Swagger
+    participant FastAPI
+    participant Router as Category Router
+    participant Registry as Model Registry
+    participant PatchCore
+    participant YOLO
+    participant Heatmap
+    participant Report as Report Generator
+
+    User->>Swagger: Upload Image + Category
+    Swagger->>FastAPI: POST /inspect?category
+    FastAPI->>Router: Route Inspection
+    Router->>Registry: Load Model & Threshold
+    Registry-->>Router: Cached Model & Threshold
+    Router->>PatchCore: predict_image()
+    PatchCore-->>Router: Raw Score & Heatmap Tensor
+    
+    alt Anomaly Detected
+        Router->>YOLO: predict(image)
+        YOLO-->>Router: Defect Class & BBox
+    end
+    
+    Router->>Heatmap: generate_heatmap(tensor)
+    Heatmap-->>Router: Heatmap PNG Path
+    Router->>Report: generate(results)
+    Report-->>Router: Markdown Report Path
+    Router-->>FastAPI: Result Dictionary
+    FastAPI-->>Swagger: JSON Response
+    Swagger-->>User: Display Results

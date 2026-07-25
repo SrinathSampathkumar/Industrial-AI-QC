@@ -1,13 +1,24 @@
+# YOLO Category Config — cable
+# ================================
 category: cable
 
-model: yolov11n.pt
+model: yolo11n.pt
 
-confidence_threshold: 0.35
+confidence_threshold: 0.30
 iou_threshold: 0.45
 
+# Full class names matching datasets_yolo_masks/data.yaml (73-class model)
 expected_classes:
-  - cable
+  - cable__bent_wire
+  - cable__cable_swap
+  - cable__combined
+  - cable__cut_inner_insulation
+  - cable__cut_outer_insulation
+  - cable__missing_cable
+  - cable__missing_wire
+  - cable__poke_insulation
 
+# Short defect names (for display / reporting purposes)
 defect_classes:
   - bent_wire
   - cable_swap

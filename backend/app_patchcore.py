@@ -12,6 +12,7 @@ POST /inspect?category=<category>
 
 from pathlib import Path
 import shutil
+import uuid
 
 from fastapi import FastAPI, UploadFile, File, Query
 from fastapi.responses import JSONResponse
@@ -75,7 +76,9 @@ async def inspect_image(
 
     try:
 
-        image_path = UPLOAD_DIR / file.filename
+        ext = Path(file.filename or "upload").suffix.lower()
+        safe_name = f"{uuid.uuid4().hex}{ext}"
+        image_path = UPLOAD_DIR / safe_name
 
         with open(image_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)

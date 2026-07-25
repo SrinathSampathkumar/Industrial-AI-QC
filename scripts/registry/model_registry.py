@@ -7,33 +7,19 @@ Compatible with Python 3.12 and Anomalib 2.5.
 
 import logging
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional, Any
 import json
-from unicodedata import category
-from xml.parsers.expat import model
 
 import torch
 from anomalib.models import Patchcore
 
 # ============================================================
-# Final Thresholds (Benchmark Results)
+# Project root — resolved relative to this file so the registry
+# works correctly regardless of the process working directory.
 # ============================================================
 
-THRESHOLD_FILE = (
-    Path("models")
-    / "thresholds"
-    / "thresholds.json"
-)
-
-if THRESHOLD_FILE.exists():
-    with open(THRESHOLD_FILE, "r", encoding="utf-8") as f:
-        THRESHOLD_DATA = json.load(f)
-else:
-    THRESHOLD_DATA = {}
-
-print("=" * 60)
-print("MODEL_REGISTRY FILE LOADED")
-print("=" * 60)
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_THRESHOLD_FILE = _PROJECT_ROOT / "models" / "thresholds" / "thresholds.json"
 
 logger = logging.getLogger(__name__)
 
@@ -41,12 +27,21 @@ logger = logging.getLogger(__name__)
 class ModelRegistry:
     """
     Singleton registry that loads and caches PatchCore models.
+
+    Absolute paths are derived from this file's location so the registry
+    works correctly regardless of the current working directory.
+
+    Phase 3 note: add a `detect_category(image_path)` method here that
+    calls the CategoryClassifier. The `/inspect` endpoint already accepts
+    Optional[str] for category — this is where the auto-detection will hook in.
     """
 
     _instance = None
     _models: Dict[str, Patchcore] = {}
+    _threshold_data: Optional[Dict[str, Any]] = None
 
-    _base_dir = Path("models/patchcore")
+    # Absolute path — never depends on cwd
+    _base_dir = _PROJECT_ROOT / "models" / "patchcore"
 
     def __new__(cls, *args, **kwargs):
         if cls._instance is None:
@@ -87,12 +82,21 @@ class ModelRegistry:
 
         return sorted(categories)
 
-    def is_trained(self, category: str) -> bool:
-        """
-        Check whether at least one trained checkpoint exists.
-        Automatically finds the latest version.
-        """
+    def _get_threshold_data(self) -> dict:
+        """Lazily load threshold data from disk on first access."""
+        if self._threshold_data is None:
+            if _THRESHOLD_FILE.exists():
+                with open(_THRESHOLD_FILE, "r", encoding="utf-8") as _f:
+                    self._threshold_data = json.load(_f)
+            else:
+                self._threshold_data = {}
+        return self._threshold_data
 
+    def _resolve_latest_checkpoint(self, category: str) -> Optional[Path]:
+        """
+        Helper to find the most recent model.ckpt for a category.
+        Returns the Path to the checkpoint, or None if not found.
+        """
         checkpoint_root = (
             self._base_dir
             / category
@@ -102,7 +106,7 @@ class ModelRegistry:
         )
 
         if not checkpoint_root.exists():
-            return False
+            return None
 
         versions = sorted(
             checkpoint_root.glob("v*"),
@@ -110,7 +114,7 @@ class ModelRegistry:
         )
 
         if not versions:
-            return False
+            return None
 
         checkpoint = (
             versions[-1]
@@ -119,24 +123,30 @@ class ModelRegistry:
             / "model.ckpt"
         )
 
-        return checkpoint.exists()
+        if checkpoint.exists():
+            return checkpoint
+        return None
+
+    def is_trained(self, category: str) -> bool:
+        """
+        Check whether at least one trained checkpoint exists.
+        Automatically finds the latest version.
+        """
+        return self._resolve_latest_checkpoint(category) is not None
 
     def get_all_thresholds(self):
-
+        t_data = self._get_threshold_data()
         return {
             category: data["threshold"]
-            for category, data in THRESHOLD_DATA.items()
+            for category, data in t_data.items()
         }
 
     def get_threshold(self, category: str) -> float:
-
-        if category in THRESHOLD_DATA:
-            return float(
-                THRESHOLD_DATA[category]["threshold"]
-            )
+        t_data = self._get_threshold_data()
+        if category in t_data:
+            return float(t_data[category]["threshold"])
 
         model = self.load(category)
-
         threshold = model.post_processor.image_threshold
 
         if isinstance(threshold, torch.Tensor):
@@ -150,65 +160,41 @@ class ModelRegistry:
 
     def load(self, category: str) -> Patchcore:
         """
-        Load a trained PatchCore checkpoint.
+        Load a trained PatchCore checkpoint for the given category.
+
+        Results are cached in-process — the heavy checkpoint is read
+        only on the first call for each category.
         """
 
-        print("\n========== USING NEW MODEL REGISTRY ==========\n")
-
         if category in self._models:
-            logger.info(f"Using cached model for '{category}'.")
+            logger.info("Using cached model for '%s'.", category)
             return self._models[category]
 
-        checkpoint_root = (
-            self._base_dir
-            / category
-            / "Patchcore"
-            / "MVTecAD"
-            / category
-        )
+        checkpoint_path = self._resolve_latest_checkpoint(category)
 
-        if not checkpoint_root.exists():
+        if checkpoint_path is None:
             raise FileNotFoundError(
-                f"No checkpoint directory found for '{category}'."
+                f"No valid checkpoint found for '{category}'."
             )
 
-        versions = sorted(
-            checkpoint_root.glob("v*"),
-            key=lambda p: int(p.name[1:])
-        )
-
-        if not versions:
-            raise FileNotFoundError(
-                f"No trained versions found for '{category}'."
-            )
-
-        latest = versions[-1]
-
-        checkpoint_path = (
-            latest
-            / "weights"
-            / "lightning"
-            / "model.ckpt"
-        )
-
-        if not checkpoint_path.exists():
-            raise FileNotFoundError(
-                f"Checkpoint not found:\n{checkpoint_path}"
-            )
-
-        logger.info(f"Loading checkpoint:\n{checkpoint_path}")
+        logger.info("Loading checkpoint:\n%s", checkpoint_path)
 
         try:
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            
+            # Note: weights_only=True fails here because Anomalib Lightning checkpoints
+            # pickle custom objects (e.g., anomalib.PrecisionType). We must use the
+            # PyTorch default (weights_only=False) to successfully load the model.
             model = Patchcore.load_from_checkpoint(
                 checkpoint_path=str(checkpoint_path),
-                map_location="cpu",
+                map_location=device,
             )
 
             model.eval()
 
             self._models[category] = model
 
-            logger.info(f"Successfully loaded '{category}'.")
+            logger.info("Successfully loaded '%s'.", category)
 
             return model
 

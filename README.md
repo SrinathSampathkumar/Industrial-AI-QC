@@ -1,393 +1,378 @@
-# 🚀 Industrial AI Quality Control System
+# Industrial AI Quality Control for MSMEs
 
-> AI-powered Multi-Category Industrial Defect Detection using YOLO and PatchCore
+> **Hybrid Visual Inspection System — PatchCore Anomaly Detection + YOLO11 Defect Classification**
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
-![Status](https://img.shields.io/badge/Status-Ongoing-orange)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
-
----
-
-# 📌 Project Overview
-
-Industrial AI Quality Control System is an AI-powered automated inspection platform designed to detect manufacturing defects in industrial products using Computer Vision and Deep Learning.
-
-The system combines:
-
-- YOLO (Object Detection)
-- PatchCore (Anomaly Detection)
-- FastAPI Backend
-- Multi-category Model Registry
-
-to inspect industrial products in real time.
-
-The project currently supports **15 product categories** from the **MVTec AD Dataset** and is being developed as a Final Year B.Tech AI & Data Science project.
+[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1+cu121-orange)](https://pytorch.org/)
+[![Anomalib](https://img.shields.io/badge/Anomalib-2.5.0-green)](https://github.com/openvinotoolkit/anomalib)
+[![FastAPI](https://img.shields.io/badge/FastAPI-latest-teal)](https://fastapi.tiangolo.com/)
+[![YOLO](https://img.shields.io/badge/YOLO11-Ultralytics-red)](https://ultralytics.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 ---
 
-# 🎯 Objectives
+## Project Description
 
-- Detect manufacturing defects automatically
-- Reduce manual inspection time
-- Improve quality control accuracy
-- Support multiple industrial product categories
-- Provide scalable AI inspection pipeline
+This project implements a production-ready, hybrid visual inspection system designed for **Micro, Small, and Medium Enterprises (MSMEs)**. It combines two complementary deep learning models to deliver accurate, real-time industrial quality control:
 
----
+- **PatchCore** detects whether a product has any anomaly (PASS / FAIL decision).
+- **YOLO11** classifies the specific type of defect when an anomaly is detected.
 
-# ✨ Features
-
-✔ Multi-category defect inspection
-
-✔ Automatic category routing
-
-✔ PatchCore anomaly detection
-
-✔ Benchmark evaluation
-
-✔ Model Registry
-
-✔ Threshold management
-
-✔ FastAPI backend
-
-✔ Real-time inference support
-
-✔ Modular AI pipeline
-
-✔ Industrial-ready project structure
+The system is trained on the **MVTec Anomaly Detection dataset** (15 industrial categories) and exposed via a **FastAPI** REST API with an interactive **Swagger UI**, enabling easy integration into existing production workflows.
 
 ---
 
-# 🏭 Supported Categories
+## Project Objectives
 
-| Category |
-|----------|
-| Bottle |
-| Cable |
-| Capsule |
-| Carpet |
-| Grid |
-| Hazelnut |
-| Leather |
-| Metal Nut |
-| Pill |
-| Screw |
-| Tile |
-| Toothbrush |
-| Transistor |
-| Wood |
-| Zipper |
-
-**Total Categories : 15**
+1. Automate visual quality inspection to reduce reliance on manual labor.
+2. Provide an accessible AI solution suitable for MSME manufacturing lines.
+3. Achieve high F1-score across all 15 MVTec product categories.
+4. Deliver a fully RESTful inspection service with structured JSON responses.
+5. Generate human-readable Markdown inspection reports and visual heatmaps.
+6. Provide a live webcam inspection mode for real-time use.
 
 ---
 
-# 🧠 AI Pipeline
+## Key Features
 
-Input Image
-
-↓
-
-YOLO Detection
-
-↓
-
-Category Router
-
-↓
-
-PatchCore Model Registry
-
-↓
-
-Corresponding PatchCore Model
-
-↓
-
-Anomaly Detection
-
-↓
-
-Threshold Evaluation
-
-↓
-
-PASS / FAIL Decision
-
-↓
-
-FastAPI JSON Response
+| Feature | Description |
+|---|---|
+| **Hybrid Pipeline** | PatchCore anomaly detection + YOLO11 defect localization in a single call |
+| **15 Categories** | All MVTec AD categories trained and validated |
+| **F1-Optimized Thresholds** | Per-category thresholds calibrated on the full test set |
+| **FastAPI Backend** | RESTful API with automatic Swagger UI at `/docs` |
+| **Heatmap Visualization** | Anomaly heatmaps overlaid on original images |
+| **Markdown Reports** | Auto-generated structured inspection reports |
+| **Live Webcam Mode** | Real-time inspection with GradCAM overlay |
+| **Model Registry** | Singleton registry with lazy loading and CUDA support |
+| **Score Normalization** | Category-specific MinMax scaler (0–100 normalized score) |
+| **Secure Uploads** | UUID4-based filename generation prevents path traversal |
 
 ---
 
-# 📂 Project Structure
+## Technologies Used
+
+| Component | Technology | Version |
+|---|---|---|
+| Anomaly Detection | Anomalib / PatchCore | 2.5.0 |
+| Defect Classification | Ultralytics YOLO11 | 8.4.84 |
+| Deep Learning Framework | PyTorch + CUDA | 2.5.1+cu121 |
+| API Framework | FastAPI + Uvicorn | latest |
+| Image Processing | OpenCV, Pillow | 4.13 / 12.3 |
+| Data Science | scikit-learn, NumPy, Pandas | — |
+| Model Checkpoints | PyTorch Lightning | 2.6.5 |
+| Python | CPython | 3.12 |
+
+---
+
+## Diagrams & Documentation
+
+We have generated comprehensive UML, DFD, Architecture, and Workflow diagrams for academic and developer reference.
+
+- **[System Architecture](docs/diagrams/architecture/architecture.svg)**
+- **[System Workflow](docs/diagrams/workflow/workflow.svg)**
+- **[Sequence Diagram](docs/diagrams/uml/sequence.svg)**
+- **[Component Diagram](docs/diagrams/uml/component.svg)**
+- **[Data Flow Diagram (DFD Level-0)](docs/diagrams/dfd/level0.svg)**
+- **[Data Flow Diagram (DFD Level-1)](docs/diagrams/dfd/level1.svg)**
+- **[Use Case Diagram](docs/diagrams/uml/use_case.svg)**
+
+All diagram source files are in standard Mermaid `.mmd` format inside the `docs/diagrams/` folder. They can be rendered in GitHub or exported to SVG/PNG for presentations.
+
+For a full list of required screenshots for the presentation, see the **[Screenshot Guide](docs/SCREENSHOT_GUIDE.md)**.
+For validation results, see **[RESULTS.md](docs/RESULTS.md)**.
+For the complete project timeline, see **[PROJECT_TIMELINE.md](docs/PROJECT_TIMELINE.md)**.
+For the final project submission checklist, see **[FINAL_CHECKLIST.md](docs/FINAL_CHECKLIST.md)**.
+For the final repository quality score, see **[QUALITY_SCORE.md](docs/QUALITY_SCORE.md)**.
+
+---
+
+## System Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────┐
+│                   Client / Swagger UI                │
+└───────────────────────┬─────────────────────────────┘
+                        │ POST /inspect?category=<cat>
+                        ▼
+┌─────────────────────────────────────────────────────┐
+│              FastAPI Backend  (backend/app.py)       │
+│  • File validation  • UUID upload  • CORS            │
+└───────────────────────┬─────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────┐
+│       HybridInspectionPipeline                       │
+│       (scripts/inference/yolo_patchcore_pipeline.py) │
+│                                                      │
+│  ┌─────────────────┐    ┌──────────────────────────┐ │
+│  │  ModelRegistry  │    │  PatchCore Inference      │ │
+│  │  (singleton)    │───▶│  inference_patchcore.py   │ │
+│  └─────────────────┘    │  → raw_score              │ │
+│                         │  → normalized_score        │ │
+│                         │  → heatmap PNG             │ │
+│                         └──────────┬───────────────┘ │
+│                                    │ FAIL only        │
+│                         ┌──────────▼───────────────┐ │
+│                         │  YOLO11 Inference         │ │
+│                         │  yolo_detector.py         │ │
+│                         │  → defect class           │ │
+│                         │  → bounding box           │ │
+│                         │  → confidence             │ │
+│                         └──────────────────────────┘ │
+└───────────────────────┬─────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────┐
+│           ReportGenerator + JSON Response            │
+│  • Markdown report (.md)                             │
+│  • result_<uuid>.json                                │
+│  • heatmap (base64 embedded)                         │
+└─────────────────────────────────────────────────────┘
+```
+
+---
+
+## Folder Structure
 
 ```
 Industrial-AI-QC/
-
-backend/
-    app.py
-    app_patchcore.py
-    gradcam.py
-    live.py
-
-scripts/
-    api/
-    inference/
-    registry/
-    training/
-    testing/
-    utils/
-
-models/
-
-datasets/
-
-reports/
-
-frontend/
-
-README.md
-
-requirements.txt
+│
+├── backend/                    # FastAPI application layer
+│   ├── app.py                  # Primary production API (v2.1)
+│   ├── app_patchcore.py        # Legacy API (reference only)
+│   ├── gradcam.py              # GradCAM/EigenCAM heatmap engine
+│   ├── live.py                 # Webcam real-time inspection
+│   └── yolo_api.py             # YOLO-specific inspection router
+│
+├── configs/
+│   └── yolo_models.yaml        # YOLO model weight path registry
+│
+├── models/
+│   ├── patchcore/              # PatchCore Lightning checkpoints (15 categories)
+│   ├── checkpoints/            # YOLO trained weights (best_masks_v1.pt)
+│   ├── thresholds/
+│   │   └── thresholds.json     # F1-optimized per-category thresholds
+│   └── scalers/                # Per-category MinMax score scalers (.pkl)
+│
+├── scripts/
+│   ├── api/
+│   │   ├── predict.py          # Prediction API wrapper
+│   │   └── category_router.py  # Category-to-model routing logic
+│   ├── inference/
+│   │   ├── inference_patchcore.py      # Core PatchCore inference
+│   │   ├── yolo_patchcore_pipeline.py  # Hybrid pipeline orchestrator
+│   │   ├── yolo_detector.py            # YOLO detection wrapper
+│   │   └── report_generator.py         # Markdown report generator
+│   ├── registry/
+│   │   └── model_registry.py   # Singleton model registry
+│   ├── training/
+│   │   ├── train_patchcore.py          # Train a PatchCore model
+│   │   ├── train_all_categories.py     # Batch train all categories
+│   │   ├── retrain_toothbrush.py       # Targeted retraining script
+│   │   ├── optimize_thresholds.py      # F1-threshold optimizer
+│   │   └── generate_scalers.py         # Score scaler generator
+│   ├── testing/
+│   │   ├── benchmark_patchcore.py      # Full benchmark suite
+│   │   ├── validate_phase1.py          # Phase 1 validation
+│   │   └── test_all_categories.py      # Category smoke tests
+│   ├── dataset_tools/
+│   │   └── create_dataset_from_masks_v2.py  # YOLO dataset creator
+│   └── utils/
+│       ├── scaler.py           # Score normalization utility
+│       └── list_categories.py  # Category listing tool
+│
+├── datasets/                   # MVTec AD dataset (raw, per-category)
+├── datasets_yolo/              # YOLO-format converted datasets
+├── datasets_yolo_masks/        # Mask-based YOLO datasets
+├── reports/                    # Generated inspection reports & benchmarks
+├── results/                    # Heatmaps and result JSON files
+├── configs/                    # Configuration files
+├── requirements.txt            # Full Python dependency list
+└── README.md                   # This file
 ```
 
 ---
 
-# ⚙ Tech Stack
+## Installation Guide
 
-## Programming
+### Prerequisites
 
-- Python 3.12
-
-## AI / ML
-
-- PyTorch
-- PatchCore
-- Anomalib
-- YOLO
-- OpenCV
-- NumPy
-- Pandas
-- Scikit-Learn
-
-## Backend
-
-- FastAPI
-
-## Version Control
-
+- Python **3.12** (required)
+- CUDA 12.1 compatible GPU (recommended; CPU fallback supported)
 - Git
-- GitHub
 
----
-
-# 📊 Benchmark Results
-
-| Category | Accuracy | AUROC |
-|-----------|----------|--------|
-| Bottle | 98.80% | 1.0000 |
-| Cable | 82.67% | 0.9751 |
-| Capsule | 84.09% | 0.9848 |
-| Carpet | 93.16% | 0.9723 |
-| Grid | 93.59% | 0.9783 |
-| Hazelnut | 100% | 1.0000 |
-| Leather | 98.39% | 1.0000 |
-| Metal Nut | 99.13% | 1.0000 |
-| Pill | 89.82% | 0.9490 |
-| Screw | 78.12% | 0.9586 |
-| Tile | 99.15% | 1.0000 |
-| Toothbrush | 78.57% | 0.9139 |
-| Transistor | 81.00% | 0.9892 |
-| Wood | 94.94% | 0.9877 |
-| Zipper | 94.70% | 0.9850 |
-
----
-
-# 🏆 Best Performing Categories
-
-- Hazelnut
-- Metal Nut
-- Tile
-
----
-
-# ⚠ Categories Under Optimization
-
-- Screw
-- Toothbrush
-- Transistor
-
-Future improvements include threshold optimization and additional fine-tuning.
-
----
-
-# 📈 Current Progress
-
-## Completed
-
-- Dataset preparation
-- PatchCore training
-- Multi-category model support
-- Model Registry
-- Category Router
-- Benchmark pipeline
-- Benchmark evaluation
-- Threshold optimization
-- GitHub integration
-- FastAPI backend
-- Project structure
-
----
-
-## In Progress
-
-- YOLO + PatchCore integration
-- Defect type classification
-- Dashboard development
-- Live webcam inference
-- Explainable AI (GradCAM)
-- IEEE paper writing
-
----
-
-# 📷 Screenshots
-
-## API (Swagger)
-
-*(Add Swagger screenshot here)*
-
----
-
-## Live Detection
-
-*(Add webcam inference screenshot here)*
-
----
-
-## Benchmark Output
-
-*(Add benchmark table screenshot here)*
-
----
-
-## Project Architecture
-
-*(Add architecture diagram here)*
-
----
-
-# 🚀 Installation
-
-Clone repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/SrinathSampathkumar/Industrial-AI-QC.git
-
 cd Industrial-AI-QC
 ```
 
-Create virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate
+### 3. Activate the Virtual Environment
 
+**Windows:**
 ```bash
 venv\Scripts\activate
 ```
 
-Install dependencies
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
+> **Note:** The `requirements.txt` includes PyTorch with CUDA 12.1 support. For CPU-only installation, replace the torch lines with the appropriate CPU wheels from [pytorch.org](https://pytorch.org/get-started/locally/).
+
 ---
 
-# ▶ Running
+## Running the Project
 
-Train models
+### Start the FastAPI Server
 
 ```bash
-python scripts/training/train_all_categories.py
+uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-Benchmark
+The API will be available at:
+- **API Base:** `http://localhost:8000`
+- **Swagger UI:** `http://localhost:8000/docs`
+- **ReDoc:** `http://localhost:8000/redoc`
+
+### Live Webcam Inspection
 
 ```bash
-python scripts/testing/benchmark_patchcore.py
+python backend/live.py --category bottle --camera 0
+python backend/live.py --category leather --no-gradcam
 ```
 
-Evaluate
+**Controls:** `Q` = Quit, `S` = Save snapshot
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Liveness probe — returns API status and version |
+| `GET` | `/categories` | List all trained categories with thresholds |
+| `POST` | `/inspect` | Run full hybrid inspection on an uploaded image |
+| `GET` | `/docs` | Interactive Swagger UI |
+| `GET` | `/yolo/models` | List available YOLO model weights |
+| `POST` | `/yolo/inspect` | Run YOLO-only detection |
+
+---
+
+## Example Request
 
 ```bash
-python scripts/testing/evaluate_benchmark.py
-```
-
-Run Backend
-
-```bash
-uvicorn backend.app:app --reload
+curl -X POST "http://localhost:8000/inspect?category=bottle" \
+     -H "accept: application/json" \
+     -H "Content-Type: multipart/form-data" \
+     -F "file=@test_images/bottle_defect.png"
 ```
 
 ---
 
-# 📥 Download Trained Models
+## Example Response
 
-The trained PatchCore models are not included in this repository because GitHub has a **100 MB file size limit**.
-
-Download the trained models from:
-
-[**(Add your Google Drive link here)**](https://drive.google.com/file/d/1wc-cvArNTcIOR-zV4urFOmSzgAiCH0rs/view?usp=drive_link)
-
-Extract them into:
-
+```json
+{
+  "filename": "bottle_defect.png",
+  "category": "bottle",
+  "status": "FAIL",
+  "defect_type": "broken_large",
+  "confidence": 0.8723,
+  "anomaly_score": 87.23,
+  "raw_anomaly_score": 0.7841,
+  "threshold": 0.3213,
+  "processing_time_s": 0.412,
+  "yolo_detections": [
+    {
+      "class": "broken_large",
+      "class_full": "bottle__broken_large",
+      "confidence": 0.8723,
+      "bbox": [124.5, 87.3, 298.1, 312.4],
+      "bbox_area": 40892.1
+    }
+  ],
+  "report_path": "backend/results/inspections/report_<uuid>.md",
+  "heatmap_base64": "<base64 encoded PNG>"
+}
 ```
-models/patchcore/
-```
 
 ---
 
-# 🗺 Roadmap
+## Output Files Generated
 
-- [x] PatchCore Training
-- [x] Multi-category Support
-- [x] Benchmark Evaluation
-- [x] Threshold Optimization
-- [x] GitHub Repository
-- [ ] YOLO Defect Classification
-- [ ] REST API Improvements
-- [ ] Dashboard
-- [ ] Live Camera
-- [ ] Explainable AI
-- [ ] Docker Deployment
-- [ ] ONNX Optimization
-- [ ] IEEE Publication
+| File | Location | Description |
+|---|---|---|
+| Inspection report | `backend/results/inspections/` | Markdown report per inspection |
+| Result JSON | `backend/results/result_<uuid>.json` | Full JSON result persisted to disk |
+| Anomaly heatmap | `backend/results/heatmaps/<category>/` | Colour-overlaid anomaly map PNG |
+| Benchmark CSV | `reports/benchmark_results.csv` | Category-level benchmark summary |
+| Raw predictions | `reports/raw_predictions.csv` | Per-image score and prediction log |
 
 ---
 
-# 👨‍💻 Author
+## Validation Summary
 
-**Srinath Sampathkumar**
+| Category | Threshold | Best F1 | Validation Images |
+|---|---|---|---|
+| bottle | 0.3213 | **1.0000** | 83 |
+| cable | 0.4937 | 0.9677 | 150 |
+| capsule | 0.4995 | 0.9820 | 132 |
+| carpet | 0.4937 | 0.9773 | 117 |
+| grid | 0.4967 | 0.9825 | 78 |
+| hazelnut | 0.4085 | **1.0000** | 110 |
+| leather | 0.3507 | **1.0000** | 124 |
+| metal_nut | 0.4383 | **1.0000** | 115 |
+| pill | 0.5001 | 0.9609 | 167 |
+| screw | 0.4954 | 0.9633 | 160 |
+| tile | 0.4654 | **1.0000** | 117 |
+| toothbrush | 0.4888 | 0.9524 | 42 |
+| transistor | 0.4099 | 0.9487 | 100 |
+| wood | 0.4807 | 0.9748 | 79 |
+| zipper | 0.4841 | 0.9833 | 151 |
 
-B.Tech Artificial Intelligence & Data Science
-
-SRM Valliammai Engineering College
-
-Final Year Project (2026–2027)
-
-GitHub:
-
-https://github.com/SrinathSampathkumar
+**Overall: 30/30 validation tests passed. 5 categories achieved perfect F1 = 1.0.**
 
 ---
 
-# ⭐ Support
+## Future Enhancements
 
-If you found this project useful, please consider giving it a ⭐ on GitHub.
+1. **Auto-Category Detection** — Phase 3: add a `CategoryClassifier` so the `category` parameter becomes optional. Hook points are already implemented throughout the codebase.
+2. **ONNX Export** — Export PatchCore models to ONNX for deployment on edge devices.
+3. **Expanded Dataset** — Integrate company-specific defect classes beyond MVTec categories.
+4. **Confidence Calibration** — Apply temperature scaling to YOLO confidence scores.
+5. **Batch Inspection** — Add a `POST /inspect/batch` endpoint for processing folders of images.
+
+---
+
+## License
+
+This project is released under the **MIT License**. See [LICENSE](LICENSE) for details.
+
+---
+
+## Authors
+
+**Srinath Sampathkumar**  
+Final Year AI & Data Science Project  
+Industrial AI Quality Control for MSMEs  
+2026
+
+---
+
+*Built with [Anomalib](https://github.com/openvinotoolkit/anomalib), [Ultralytics YOLO](https://ultralytics.com/), and [FastAPI](https://fastapi.tiangolo.com/).*

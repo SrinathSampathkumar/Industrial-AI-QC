@@ -1,12 +1,17 @@
+# YOLO Category Config — metal_nut
+# ================================
 category: metal_nut
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - metal_nut
+  - metal_nut__bent
+  - metal_nut__color
+  - metal_nut__flip
+  - metal_nut__scratch
 
 defect_classes:
   - bent

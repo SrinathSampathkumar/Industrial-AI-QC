@@ -1,12 +1,14 @@
+# YOLO Category Config — toothbrush
+# ================================
 category: toothbrush
 
-model: yolov11n.pt
+model: yolo11n.pt
 
 confidence_threshold: 0.35
 iou_threshold: 0.45
 
 expected_classes:
-  - toothbrush
+  - toothbrush__defective
 
 defect_classes:
   - defective

@@ -1,0 +1,16 @@
+flowchart LR
+    User([User])
+    Admin([Administrator])
+    Dev([Developer])
+    
+    User --- UC1((Inspect Image))
+    User --- UC2((View Heatmap))
+    User --- UC3((View Swagger))
+    User --- UC4((Generate Report))
+    
+    Admin --- UC1
+    Admin --- UC5((Load Model))
+    
+    Dev --- UC5
+    Dev --- UC6((Retrain Model))
+    Dev --- UC7((Update Thresholds))

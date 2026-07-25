@@ -1,12 +1,18 @@
+# YOLO Category Config — grid
+# ================================
 category: grid
 
-model: yolov11n.pt
+model: yolo11n.pt
 
-confidence_threshold: 0.35
+confidence_threshold: 0.30
 iou_threshold: 0.45
 
 expected_classes:
-  - grid
+  - grid__bent
+  - grid__broken
+  - grid__glue
+  - grid__metal_contamination
+  - grid__thread
 
 defect_classes:
   - bent
@@ -15,7 +21,7 @@ defect_classes:
   - metal_contamination
   - thread
 
-min_defect_size: 20
+min_defect_size: 15
 
 input_size: 640
 

@@ -23,7 +23,7 @@ import cv2
 import numpy as np
 import torch
 from PIL import Image
-from torchvision.transforms import Compose, ToTensor
+from torchvision.transforms.v2 import Compose, Normalize, Resize, ToImage, ToDtype
 
 # ---------------------------------------------------------
 # Project path
@@ -42,6 +42,10 @@ from scripts.registry.model_registry import ModelRegistry
 from scripts.utils.scaler import ScoreScaler
 
 logger = logging.getLogger(__name__)
+
+# Module-level singleton — per-category scaler .pkl files are loaded from
+# disk only once per process, regardless of how many inference calls arrive.
+_scaler = ScoreScaler()
 
 # ---------------------------------------------------------
 # Heatmap Generator
@@ -116,7 +120,9 @@ def predict_image(
 
     threshold = registry.get_threshold(category)
 
-    scaler = ScoreScaler()
+    # Resolve the device from the loaded model so the input tensor
+    # always lives on the same device (CPU or CUDA) as the model weights.
+    device = next(model.parameters()).device
 
     # -----------------------------------
     # Load image
@@ -136,25 +142,34 @@ def predict_image(
 
     transform = Compose(
         [
-            ToTensor(),
+            ToImage(),
+            ToDtype(torch.float32, scale=True),
+            Resize((256, 256), antialias=True),
+            Normalize(
+                mean=[0.485, 0.456, 0.406],
+                std=[0.229, 0.224, 0.225],
+            ),
         ]
     )
 
-    image_tensor = transform(
-        pil_image
-    ).unsqueeze(0)
+    image_tensor = transform(pil_image).unsqueeze(0).to(device)
 
     # -----------------------------------
     # Run inference
     # -----------------------------------
 
-    logger.info(
-        f"Running inference for {category}"
-    )
+    logger.debug("Running inference for category='%s'", category)
 
-    with torch.no_grad():
-
-        output = model(image_tensor)
+    # Temporarily disable the model's built-in pre-processor; we apply our
+    # own calibrated transform pipeline above. Restored in the finally block
+    # to avoid permanently mutating the cached singleton in ModelRegistry.
+    original_pre_processor = model.pre_processor
+    model.pre_processor = None
+    try:
+        with torch.no_grad():
+            output = model(image_tensor)
+    finally:
+        model.pre_processor = original_pre_processor
 
     # -----------------------------------
     # Raw Score
@@ -172,7 +187,7 @@ def predict_image(
     # Normalize Score
     # -----------------------------------
 
-    normalized_score = scaler.normalize(
+    normalized_score = _scaler.normalize(
         raw_score,
         category,
     )
@@ -181,14 +196,15 @@ def predict_image(
     # Prediction
     # -----------------------------------
 
-    prediction = "Normal"
+    if raw_score >= threshold:
+        prediction = "Anomaly"
+    else:
+        prediction = "Normal"
 
-    if (
-        hasattr(output, "pred_label")
-        and output.pred_label is not None
-    ):
-        if bool(output.pred_label.item()):
-            prediction = "Anomaly"
+    logger.debug(
+        "PatchCore raw | category=%s | score=%.4f | threshold=%.4f | prediction=%s",
+        category, raw_score, threshold, prediction,
+    )
 
     # -----------------------------------
     # Defect Type
@@ -196,10 +212,11 @@ def predict_image(
 
     if prediction == "Normal":
         defect_type = "good"
-
-    elif image_path.parent.name == "uploads":
-        defect_type = "unknown"
-
+    elif image_path.parent.name in {"uploads", "temp", "tmp"}:
+        # Uploaded images have no ground-truth subdir.
+        # Default to "anomaly" — the YOLO pipeline layer will override this
+        # with the model-predicted defect class when YOLO finds a detection.
+        defect_type = "anomaly"
     else:
         defect_type = image_path.parent.name
 
@@ -240,19 +257,11 @@ def predict_image(
     # Console Log
     # -----------------------------------
 
-    print("\n==============================")
-    print("PATCHCORE RESULT")
-    print("==============================")
-    print("Category          :", category)
-    print("Prediction        :", prediction)
-    print("Raw Score         :", round(raw_score, 4))
-    print(
-        "Normalized Score  :",
-        round(normalized_score, 2),
-        "/100",
+    logger.debug(
+        "PatchCore result | category=%s | prediction=%s | raw_score=%.4f"
+        " | normalized_score=%.2f | threshold=%.4f",
+        category, prediction, raw_score, normalized_score, threshold,
     )
-    print("Threshold         :", threshold)
-    print("==============================\n")
 
     # -----------------------------------
     # Return

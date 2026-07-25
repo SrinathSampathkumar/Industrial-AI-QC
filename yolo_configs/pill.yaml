@@ -1,12 +1,20 @@
+# YOLO Category Config — pill
+# ================================
 category: pill
 
-model: yolov11n.pt
+model: yolo11n.pt
 
-confidence_threshold: 0.35
+confidence_threshold: 0.30
 iou_threshold: 0.45
 
 expected_classes:
-  - pill
+  - pill__color
+  - pill__combined
+  - pill__contamination
+  - pill__crack
+  - pill__faulty_imprint
+  - pill__pill_type
+  - pill__scratch
 
 defect_classes:
   - color
@@ -17,7 +25,7 @@ defect_classes:
   - pill_type
   - scratch
 
-min_defect_size: 20
+min_defect_size: 15
 
 input_size: 640
 

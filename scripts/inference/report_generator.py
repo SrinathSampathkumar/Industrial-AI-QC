@@ -62,10 +62,10 @@ class ReportGenerator:
                 ""
             ])
             
-            yolo = pipeline_result.get("yolo")
-            if yolo and yolo.get("detections"):
+            yolo_detections = pipeline_result.get("yolo_detections", [])
+            if yolo_detections:
                 lines.append("### Detected Defects (Bounding Boxes):")
-                for i, det in enumerate(yolo["detections"]):
+                for i, det in enumerate(yolo_detections):
                     lines.append(f"- **Box {i+1}:** Class `{det['class']}` with {det['confidence']*100:.1f}% confidence")
                     lines.append(f"  - Coordinates: {det['bbox']}")
             else:
@@ -123,17 +123,13 @@ if __name__ == "__main__":
             "threshold": 3.12,
             "heatmap_path": "reports/heatmaps/bottle/bottle_broken_large_000.png"
         },
-        "yolo": {
-            "detections": [
-                {
-                    "class": "broken_large",
-                    "confidence": 0.892,
-                    "bbox": [10.0, 20.0, 150.0, 200.0]
-                }
-            ],
-            "highest_confidence": 0.892,
-            "detection_count": 1
-        },
+        "yolo_detections": [
+            {
+                "class": "broken_large",
+                "confidence": 0.892,
+                "bbox": [10.0, 20.0, 150.0, 200.0]
+            }
+        ],
         "processing_time_s": 1.23
     }
     
