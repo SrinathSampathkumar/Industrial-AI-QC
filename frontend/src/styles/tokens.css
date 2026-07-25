@@ -1,0 +1,50 @@
+/* Industrial AI QC — design tokens (PRD Part 5) */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --surface-base: #f4f5f7;
+  --surface-card: #ffffff;
+  --ink-primary: #171a21;
+  --ink-secondary: #5b616e;
+  --line-border: #dde1e7;
+  --accent-industrial: #0f62a8;
+  --status-pass: #1c7c46;
+  --status-fail: #b3261e;
+  --status-warning: #b7791b;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --shadow-elevated: 0 4px 16px rgb(23 26 33 / 8%);
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+.dark {
+  --surface-base: #14171c;
+  --surface-card: #1b1f26;
+  --ink-primary: #e7e9ee;
+  --ink-secondary: #9ba1ae;
+  --line-border: #2a2f38;
+  --accent-industrial: #4d9fd6;
+  --status-pass: #3d9a66;
+  --status-fail: #e57373;
+  --status-warning: #d4a24c;
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

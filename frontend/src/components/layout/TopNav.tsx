@@ -1,0 +1,132 @@
+import { Link } from 'react-router-dom'
+import { useMemo } from 'react'
+import { Bell, Search } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Badge } from '@/components/ui/badge'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { ProductLineSwitcher } from '@/components/layout/ProductLineSwitcher'
+import { useCurrentUser, useLogout } from '@/hooks/use-auth'
+import { useHealthQuery } from '@/hooks/use-system'
+import { formatRoleLabel } from '@/lib/utils'
+import { applyThemeClass, useThemeStore, type ThemeMode } from '@/store/theme-store'
+
+export function TopNav() {
+  const user = useCurrentUser()
+  const logout = useLogout()
+  const { data: health } = useHealthQuery()
+  const mode = useThemeStore((s) => s.mode)
+  const setMode = useThemeStore((s) => s.setMode)
+
+  const initials = useMemo(() => {
+    if (!user?.name) return '?'
+    return user.name
+      .split(' ')
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase()
+  }, [user?.name])
+
+  const setTheme = (next: ThemeMode) => {
+    setMode(next)
+    applyThemeClass(next)
+  }
+
+  return (
+    <header className="flex h-14 items-center gap-3 border-b border-line-border bg-surface-card px-4">
+      <div className="relative hidden min-w-0 flex-1 md:block md:max-w-md">
+        <Search
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
+          aria-hidden
+        />
+        <Input
+          className="pl-9"
+          placeholder="Search inspections, products, reports…"
+          aria-label="Global search"
+        />
+      </div>
+
+      <div className="ml-auto flex items-center gap-2">
+        <ProductLineSwitcher />
+
+        <Badge variant={health?.pipeline_ready ? 'pass' : 'warning'}>
+          API {health?.pipeline_ready ? 'ready' : 'checking'}
+        </Badge>
+
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="Notifications (coming in Phase 5)"
+          disabled
+        >
+          <Bell className="h-4 w-4" />
+        </Button>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent-industrial"
+              aria-label="Open profile menu"
+            >
+              <Avatar>
+                <AvatarFallback>{initials}</AvatarFallback>
+              </Avatar>
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-56">
+            {user && (
+              <>
+                <DropdownMenuLabel>
+                  <div className="font-medium text-ink-primary">{user.name}</div>
+                  <div className="font-normal text-ink-secondary">{user.email}</div>
+                  <Badge variant="role" className="mt-2">
+                    {formatRoleLabel(user.role)}
+                  </Badge>
+                  {user.assignedStation && (
+                    <div className="mt-2 font-normal text-ink-secondary">
+                      {user.assignedStation}
+                    </div>
+                  )}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+              </>
+            )}
+            <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => setTheme('light')}>
+              Light {mode === 'light' ? '✓' : ''}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setTheme('dark')}>
+              Dark {mode === 'dark' ? '✓' : ''}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setTheme('system')}>
+              System {mode === 'system' ? '✓' : ''}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link to="/settings">Settings</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => {
+                logout()
+                window.location.assign('/login')
+              }}
+            >
+              Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </header>
+  )
+}
