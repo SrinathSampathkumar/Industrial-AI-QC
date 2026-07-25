@@ -1,0 +1,8 @@
+flowchart TD
+    User([User]) -- Image --> P1(1.0 Validate Input)
+    P1 -- Valid Image --> P2(2.0 Detect Anomaly)
+    P2 -- Anomaly Found --> P3(3.0 Classify Defect)
+    P2 -- Normal --> P4(4.0 Assemble Results)
+    P3 -- Defect Info --> P4
+    P4 -- Inspection Data --> P5(5.0 Generate Output)
+    P5 -- Report & JSON --> User

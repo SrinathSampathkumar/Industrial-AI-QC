@@ -262,7 +262,6 @@ async def inspect_image(
             "filename": original_filename,
             "category": category,
             "status": result_dict.get("status"),
-            "verdict": result_dict.get("status"),
             "defect_type": result_dict.get("defect_classification"),
             "confidence": result_dict.get("confidence_score"),
             "anomaly_score": pc_data.get("normalized_score", 0.0),

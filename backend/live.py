@@ -88,23 +88,8 @@ def load_patchcore(category: str, device: torch.device):
     torch_model.eval()
     torch_model.to(device)
 
-    # Load the F1-optimised threshold from models/thresholds/thresholds.json
-    threshold = 0.5  # safe default
-    threshold_file = PROJECT_ROOT / "models" / "thresholds" / "thresholds.json"
-    if threshold_file.exists():
-        with open(threshold_file) as f:
-            td = json.load(f)
-        if category in td:
-            threshold = float(td[category]["threshold"])
-    else:
-        # Fallback: per-category threshold.json
-        per_cat = models_dir / "threshold.json"
-        if per_cat.exists():
-            with open(per_cat) as f:
-                td = json.load(f)
-            t = td.get("image_threshold")
-            if isinstance(t, float):
-                threshold = t
+    from scripts.registry.model_registry import ModelRegistry
+    threshold = ModelRegistry().get_threshold(category)
 
     log.info("PatchCore threshold : %.4f", threshold)
 
@@ -201,8 +186,8 @@ def main():
     )
     parser.add_argument("--skip-frames", type=int, default=3,
                         help="Run PatchCore every N frames to maintain FPS (default: 3)")
-    parser.add_argument("--gradcam", action="store_true", default=True,
-                        help="Show GradCAM overlay (default: enabled)")
+    parser.add_argument("--gradcam", action=argparse.BooleanOptionalAction, default=True,
+                        help="Show GradCAM overlay (default: enabled). Use --no-gradcam to disable.")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

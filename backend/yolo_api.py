@@ -21,6 +21,7 @@ Author: Srinath
 """
 
 import shutil
+import uuid
 from pathlib import Path
 
 import yaml
@@ -117,7 +118,9 @@ async def yolo_inspect(
             )
 
         # Save uploaded file
-        image_path = _UPLOAD_DIR / file.filename
+        ext = Path(file.filename or "upload").suffix.lower()
+        safe_name = f"{uuid.uuid4().hex}{ext}"
+        image_path = _UPLOAD_DIR / safe_name
         with open(image_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 

@@ -1,0 +1,10 @@
+graph TD
+    Upload[Image Upload] --> Valid[Input Validation]
+    Valid --> CatSel[Category Selection]
+    CatSel --> Load[Model Loading]
+    Load --> PC[PatchCore Inference]
+    PC --> YOLO[YOLO11 Inference]
+    YOLO --> Dec[Decision Logic]
+    Dec --> HM[Heatmap Generation]
+    HM --> Rep[Markdown Report]
+    Rep --> Res[JSON Response]

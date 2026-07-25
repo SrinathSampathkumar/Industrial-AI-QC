@@ -39,7 +39,6 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from tifffile.zarr import exc
 from ultralytics import YOLO
 
 # ── Project root ───────────────────────────────────────────────────────────────
@@ -155,7 +154,7 @@ class HybridInspectionPipeline:
             }
 
         # ── 3. YOLO — Defect Localization & Classification ────────────────
-        logger.info("Before YOLO predict")
+        logger.debug("Calling YOLO predict...")
 
         try:
             yolo_results = self.yolo_model.predict(
@@ -164,12 +163,8 @@ class HybridInspectionPipeline:
                 verbose=False,
             )[0]
 
-            logger.info("After YOLO predict")
+            logger.debug("YOLO predict complete.")
 
-        except Exception as exc:
-            logger.error("YOLO inference failed: %s", exc, exc_info=True)
-            yolo_results = None
-            
         except Exception as exc:
             logger.error("YOLO inference failed: %s", exc, exc_info=True)
             yolo_results = None
@@ -222,6 +217,15 @@ class HybridInspectionPipeline:
         confidence = highest_conf if detections else round(
             pc_result.get("normalized_score", 0.0) / 100.0, 4
         )
+
+        # For uploaded images, promote the YOLO-predicted defect class into
+        # pc_result so every consumer of that dict gets a model-derived label.
+        # This is the only point where both YOLO and PatchCore results exist.
+        if detections and Path(image_path).parent.name in {"uploads", "temp", "tmp"}:
+            pc_result["defect_type"] = best_defect
+            logger.info(
+                "Upload image: defect_type updated to YOLO prediction '%s'", best_defect
+            )
 
         return {
             "status": "FAIL",

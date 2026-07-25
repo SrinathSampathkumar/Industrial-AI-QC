@@ -58,7 +58,7 @@ def run_prediction(category: str, image_path: str) -> Dict[str, Any]:
         
         
         # 3. Call core inference logic
-        logger.info(f"Initiating prediction for '{category}' on '{img_path_obj.name}'...")
+        logger.info("Initiating prediction for '%s' on '%s'...", category, img_path_obj.name)
         result = route_inspection(
             image_path=str(img_path_obj),
             category_key=category
@@ -70,12 +70,13 @@ def run_prediction(category: str, image_path: str) -> Dict[str, Any]:
             "category": result.get("category"),
             "defect_type": result.get("defect_type"),
             "prediction": result.get("prediction"),
-            "anomaly_score": round(float(result.get("anomaly_score")), 4),
+            "raw_score": round(float(result.get("raw_score", 0.0)), 4),
+            "normalized_score": round(float(result.get("normalized_score", 0.0)), 2),
             "heatmap_path": result.get("heatmap_path")
         }
         
     except Exception as e:
-        logger.error(f"Error during prediction: {str(e)}")
+        logger.error("Error during prediction: %s", e)
         return {
             "status": "error",
             "message": str(e)
