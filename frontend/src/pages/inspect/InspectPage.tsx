@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { InferenceProgress } from '@/components/inspect/InferenceProgress'
 import { HeatmapViewer } from '@/components/inspect/HeatmapViewer'
 import { DefectBadges } from '@/components/ui/defect-badges'
+import { formatCategoryName } from '@/lib/utils'
 
 export function InspectPage() {
   const [file, setFile] = useState<File | null>(null)
@@ -161,9 +162,9 @@ export function InspectPage() {
                   onChange={(e) => setCategory(e.target.value)}
                   disabled={isLoadingCategories || mutation.isPending}
                 >
-                  <option value="" disabled>Select category...</option>
+                  <option value="">Select Category</option>
                   {categories.map((cat) => (
-                    <option key={cat} value={cat}>{cat}</option>
+                    <option key={cat} value={cat}>{formatCategoryName(cat)}</option>
                   ))}
                 </select>
               </div>

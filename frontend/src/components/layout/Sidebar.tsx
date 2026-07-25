@@ -8,21 +8,33 @@ import { useCurrentUser } from '@/hooks/use-auth'
 type SidebarProps = {
   collapsed: boolean
   onToggle: () => void
+  mobileOpen?: boolean
+  onMobileClose?: () => void
 }
 
-export function Sidebar({ collapsed, onToggle }: SidebarProps) {
+export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: SidebarProps) {
   const user = useCurrentUser()
   const items = user ? navItemsForRole(user.role) : []
 
   return (
-    <aside
-      className={cn(
-        'flex h-full flex-col border-r border-line-border bg-surface-card transition-[width] duration-200',
-        collapsed ? 'w-[4.5rem]' : 'w-64',
+    <>
+      {/* Mobile Backdrop */}
+      {mobileOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 md:hidden" 
+          onClick={onMobileClose}
+        />
       )}
-    >
+      
+      <aside
+        className={cn(
+          'fixed inset-y-0 left-0 z-50 flex h-full flex-col border-r border-line-border bg-surface-card transition-all duration-200 md:static md:translate-x-0',
+          collapsed ? 'md:w-[4.5rem]' : 'md:w-64',
+          mobileOpen ? 'translate-x-0 w-64' : '-translate-x-full w-64'
+        )}
+      >
       <div className="flex h-14 items-center justify-between border-b border-line-border px-3">
-        {!collapsed && (
+        {(!collapsed || mobileOpen) && (
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">Industrial AI QC</p>
             <p className="truncate text-xs text-ink-secondary">Quality platform</p>
@@ -32,6 +44,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           type="button"
           variant="ghost"
           size="icon"
+          className="hidden md:inline-flex"
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           onClick={onToggle}
         >
@@ -60,13 +73,13 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               title={collapsed ? item.label : undefined}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden />
-              {!collapsed && <span className="truncate">{item.label}</span>}
+              {(!collapsed || mobileOpen) && <span className="truncate">{item.label}</span>}
             </NavLink>
           )
         })}
       </nav>
 
-      {user && !collapsed && (
+      {user && (!collapsed || mobileOpen) && (
         <div className="border-t border-line-border p-4 text-xs text-ink-secondary">
           Signed in as{' '}
           <span className="font-medium text-ink-primary">{user.name}</span>
@@ -74,5 +87,6 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
         </div>
       )}
     </aside>
+    </>
   )
 }

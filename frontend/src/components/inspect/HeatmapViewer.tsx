@@ -100,13 +100,13 @@ export function HeatmapViewer({ originalImageSrc, heatmapBase64 }: HeatmapViewer
           style={{ transform: `scale(${scale}) translate(${position.x / scale}px, ${position.y / scale}px)`, transformOrigin: 'center', transition: isDragging ? 'none' : 'transform 0.1s' }}
         >
           {activeTab !== 'heatmap' && (
-            <img src={originalImageSrc} alt="Original" className="absolute max-h-full max-w-full object-contain pointer-events-none" />
+            <img src={originalImageSrc} alt="Original" className="absolute w-full h-full object-contain pointer-events-none" />
           )}
           {activeTab !== 'original' && (
             <img 
               src={heatmapSrc} 
               alt="Heatmap" 
-              className="absolute max-h-full max-w-full object-contain pointer-events-none mix-blend-multiply" 
+              className="absolute w-full h-full object-contain pointer-events-none mix-blend-multiply" 
               style={{ opacity: activeTab === 'overlay' ? opacity : 1 }}
             />
           )}

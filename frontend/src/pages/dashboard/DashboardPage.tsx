@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Package, Server, ShieldAlert, AlertTriangle, TrendingUp, Cpu } from 'lucide-react'
 import { Sparkline } from '@/components/ui/sparkline'
 import { BarChart } from '@/components/ui/bar-chart'
-import { formatRoleLabel } from '@/lib/utils'
+import { formatRoleLabel, formatCategoryName } from '@/lib/utils'
 import { DefectBadges } from '@/components/ui/defect-badges'
 
 // Mock data for charts and stats
@@ -123,7 +123,7 @@ export function DashboardPage() {
                   <div className="pt-1">
                     <DefectBadges defects={defect.type} />
                   </div>
-                  <p className="text-xs text-ink-secondary mt-1">{defect.category}</p>
+                  <p className="text-xs text-ink-secondary mt-1">{formatCategoryName(defect.category)}</p>
                 </div>
               </div>
               <div className="text-right">

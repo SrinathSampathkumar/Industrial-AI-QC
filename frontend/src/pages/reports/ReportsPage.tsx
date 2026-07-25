@@ -9,9 +9,11 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 import { useReportsQuery, type ReportRecord } from '@/hooks/use-reports'
 import { useCategoriesQuery } from '@/hooks/use-system'
+import { useSettingsStore } from '@/store/settings'
 import { ErrorState } from '@/components/ui/error-state'
 import { EmptyState } from '@/components/ui/empty-state'
 import { DefectBadges } from '@/components/ui/defect-badges'
+import { formatCategoryName } from '@/lib/utils'
 
 export function ReportsPage() {
   const { data: reportsData, isLoading: isLoadingReports, isError: isReportsError, error: reportsError } = useReportsQuery()
@@ -21,6 +23,9 @@ export function ReportsPage() {
   const [filterStatus, setFilterStatus] = useState<string>('all')
   const [filterCategory, setFilterCategory] = useState<string>('all')
   const [filterDate, setFilterDate] = useState<string>('all')
+  
+  const { settings } = useSettingsStore()
+  const cellPadding = settings.compactMode ? 'px-4 py-1.5' : 'px-4 py-3'
   
   const [selectedReport, setSelectedReport] = useState<ReportRecord | null>(null)
 
@@ -97,6 +102,20 @@ export function ReportsPage() {
     URL.revokeObjectURL(url)
   }
 
+  const handleDownloadMarkdown = () => {
+    if (!selectedReport) return
+    const mdContent = `# Inspection Report: ${selectedReport.id}\nDate: ${new Date(selectedReport.timestamp).toLocaleString()}\nCategory: ${selectedReport.category.charAt(0).toUpperCase() + selectedReport.category.slice(1)}\nStatus: ${selectedReport.status}\n\n## Results\n- **Detected Defects**: ${selectedReport.defect_type ? selectedReport.defect_type : 'None'}\n- **Confidence**: ${selectedReport.confidence ? (selectedReport.confidence * 100).toFixed(1) + '%' : 'N/A'}\n- **Anomaly Score**: ${selectedReport.anomaly_score?.toFixed(3) || 'N/A'}\n- **Processing Time**: ${selectedReport.processing_time_s.toFixed(2)}s\n`
+    const blob = new Blob([mdContent], { type: 'text/markdown' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `report-${selectedReport.id}.md`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+
   return (
     <div className="space-y-6 h-full flex flex-col">
       <div>
@@ -148,7 +167,7 @@ export function ReportsPage() {
                 >
                   <option value="all">All Categories</option>
                   {categories.map((cat) => (
-                    <option key={cat} value={cat}>{cat}</option>
+                    <option key={cat} value={cat}>{formatCategoryName(cat)}</option>
                   ))}
                 </select>
               </div>
@@ -214,30 +233,30 @@ export function ReportsPage() {
                           selectedReport?.id === report.id ? 'bg-surface-base' : ''
                         }`}
                       >
-                        <td className="px-4 py-3 whitespace-nowrap font-medium text-brand-primary">
+                        <td className={`${cellPadding} whitespace-nowrap font-medium text-brand-primary`}>
                           {report.id}
                         </td>
-                        <td className="px-4 py-3 whitespace-nowrap tabular-nums text-ink-secondary">
+                        <td className={`${cellPadding} whitespace-nowrap tabular-nums text-ink-secondary`}>
                           {new Date(report.timestamp).toLocaleString()}
                         </td>
-                        <td className="px-4 py-3 font-medium capitalize">
-                          {report.category}
+                        <td className={`${cellPadding} font-medium capitalize`}>
+                          {formatCategoryName(report.category)}
                         </td>
-                        <td className="px-4 py-3">
+                        <td className={cellPadding}>
                           <Badge variant={report.status === 'PASS' ? 'pass' : 'fail'}>
                             {report.status}
                           </Badge>
                         </td>
-                        <td className="px-4 py-3">
+                        <td className={cellPadding}>
                           <DefectBadges defects={report.defect_type} />
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums">
+                        <td className={`${cellPadding} text-right tabular-nums`}>
                           {report.anomaly_score?.toFixed(3) || '-'}
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums">
+                        <td className={`${cellPadding} text-right tabular-nums`}>
                           {report.confidence ? `${(report.confidence * 100).toFixed(1)}%` : '-'}
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums text-ink-secondary">
+                        <td className={`${cellPadding} text-right tabular-nums text-ink-secondary`}>
                           {report.processing_time_s.toFixed(2)}s
                         </td>
                       </tr>
@@ -292,7 +311,7 @@ export function ReportsPage() {
                 <div className="grid grid-cols-2 gap-y-4 gap-x-3 text-sm">
                   <div>
                     <p className="text-xs text-ink-secondary uppercase font-medium">Category</p>
-                    <p className="font-medium capitalize mt-1">{selectedReport.category}</p>
+                    <p className="font-medium mt-1">{formatCategoryName(selectedReport.category)}</p>
                   </div>
                   <div>
                     <p className="text-xs text-ink-secondary uppercase font-medium">Timestamp</p>
@@ -357,9 +376,9 @@ export function ReportsPage() {
 
                 <div className="border-t border-line-border pt-4 space-y-2">
                   <p className="text-sm font-medium mb-3">Export & Actions</p>
-                  <Button variant="secondary" className="w-full justify-start">
-                    <FileText className="mr-2 h-4 w-4" />
-                    View Full Report
+                  <Button variant="secondary" className="w-full justify-start" onClick={handleDownloadMarkdown}>
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Markdown Report
                   </Button>
                   <div className="grid grid-cols-2 gap-2">
                     <Button variant="secondary" className="w-full text-xs" onClick={handleDownloadJSON}>

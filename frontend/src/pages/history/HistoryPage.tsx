@@ -9,9 +9,11 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 import { useHistoryQuery, type HistoryRecord } from '@/hooks/use-history'
 import { useCategoriesQuery } from '@/hooks/use-system'
+import { useSettingsStore } from '@/store/settings'
 import { ErrorState } from '@/components/ui/error-state'
 import { EmptyState } from '@/components/ui/empty-state'
 import { DefectBadges } from '@/components/ui/defect-badges'
+import { formatCategoryName } from '@/lib/utils'
 
 export function HistoryPage() {
   const { data: historyData, isLoading: isLoadingHistory, isError: isHistoryError, error: historyError } = useHistoryQuery()
@@ -20,6 +22,9 @@ export function HistoryPage() {
   const [search, setSearch] = useState('')
   const [filterStatus, setFilterStatus] = useState<string>('all')
   const [filterCategory, setFilterCategory] = useState<string>('all')
+  
+  const { settings } = useSettingsStore()
+  const cellPadding = settings.compactMode ? 'px-6 py-2' : 'px-6 py-4'
   
   const [selectedRecord, setSelectedRecord] = useState<HistoryRecord | null>(null)
 
@@ -92,7 +97,7 @@ export function HistoryPage() {
                 >
                   <option value="all">All Categories</option>
                   {categories.map((cat) => (
-                    <option key={cat} value={cat}>{cat}</option>
+                    <option key={cat} value={cat}>{formatCategoryName(cat)}</option>
                   ))}
                 </select>
               </div>
@@ -138,6 +143,7 @@ export function HistoryPage() {
               <table className="w-full text-sm text-left">
                 <thead className="text-[11px] font-semibold tracking-wider text-ink-secondary uppercase bg-surface-subtle sticky top-0 z-10 border-y border-line-border">
                   <tr>
+                    <th className="px-6 py-3 text-left">ID</th>
                     <th className="px-6 py-3 text-left">Timestamp</th>
                     <th className="px-6 py-3 text-left">Category</th>
                     <th className="px-6 py-3 text-left">Status</th>
@@ -154,21 +160,24 @@ export function HistoryPage() {
                         selectedRecord?.id === record.id ? 'bg-surface-base' : ''
                       }`}
                     >
-                      <td className="px-6 py-4 whitespace-nowrap tabular-nums">
+                      <td className={`${cellPadding} whitespace-nowrap font-medium text-brand-primary`}>
+                        {record.id}
+                      </td>
+                      <td className={`${cellPadding} whitespace-nowrap tabular-nums text-ink-secondary`}>
                         {new Date(record.timestamp).toLocaleString()}
                       </td>
-                      <td className="px-6 py-4 font-medium capitalize">
-                        {record.category}
+                      <td className={`${cellPadding} font-medium capitalize`}>
+                        {formatCategoryName(record.category)}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className={cellPadding}>
                         <Badge variant={record.status === 'PASS' ? 'pass' : 'fail'}>
                           {record.status}
                         </Badge>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className={cellPadding}>
                         <DefectBadges defects={record.defect_type} />
                       </td>
-                      <td className="px-6 py-4 text-right tabular-nums">
+                      <td className={`${cellPadding} text-right tabular-nums`}>
                         {record.confidence ? `${(record.confidence * 100).toFixed(1)}%` : '-'}
                       </td>
                     </tr>
@@ -219,7 +228,7 @@ export function HistoryPage() {
                 <div className="grid grid-cols-2 gap-y-4 gap-x-2 text-sm">
                   <div>
                     <p className="text-xs text-ink-secondary uppercase font-medium">Category</p>
-                    <p className="font-medium capitalize mt-1">{selectedRecord.category}</p>
+                    <p className="font-medium mt-1">{formatCategoryName(selectedRecord.category)}</p>
                   </div>
                   <div>
                     <p className="text-xs text-ink-secondary uppercase font-medium">Detected Defects</p>

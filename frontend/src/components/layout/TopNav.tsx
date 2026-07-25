@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
-import { Bell, Search } from 'lucide-react'
+import { Bell, Search, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -18,7 +18,7 @@ import { useHealthQuery } from '@/hooks/use-system'
 import { formatRoleLabel } from '@/lib/utils'
 import { applyThemeClass, useThemeStore, type ThemeMode } from '@/store/theme-store'
 
-export function TopNav() {
+export function TopNav({ onMobileMenuClick }: { onMobileMenuClick?: () => void }) {
   const user = useCurrentUser()
   const logout = useLogout()
   const { data: health } = useHealthQuery()
@@ -42,6 +42,15 @@ export function TopNav() {
 
   return (
     <header className="flex h-14 items-center gap-3 border-b border-line-border bg-surface-card px-4">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="md:hidden"
+        onClick={onMobileMenuClick}
+      >
+        <Menu className="h-5 w-5" />
+      </Button>
+
       <div className="relative hidden min-w-0 flex-1 md:block md:max-w-md">
         <button
           className="flex w-full items-center gap-2 rounded-md border border-line-border bg-surface-base px-3 py-1.5 text-sm text-ink-secondary transition-colors hover:border-ink-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-industrial"

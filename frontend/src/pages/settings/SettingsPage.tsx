@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useSettingsStore, type AppSettings } from '@/store/settings'
 import { useSessionStore } from '@/store/session-store'
 import { useHealthQuery, useCategoriesQuery } from '@/hooks/use-system'
+import { formatCategoryName } from '@/lib/utils'
 
 export function SettingsPage() {
   const { settings, updateSettings, resetDefaults } = useSettingsStore()
@@ -37,9 +38,7 @@ export function SettingsPage() {
   }
 
   const handleReset = () => {
-    if (confirm('Are you sure you want to reset all settings to their default values?')) {
-      resetDefaults()
-    }
+    resetDefaults()
   }
 
   return (
@@ -142,12 +141,12 @@ export function SettingsPage() {
             <div className="space-y-3">
               <label className="text-sm font-medium">Default Product Category</label>
               <select 
-                className="w-full h-9 rounded-md border border-line-border bg-surface-base px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-industrial focus-visible:border-accent-industrial capitalize"
+                className="w-full h-9 rounded-md border border-line-border bg-surface-base px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-industrial focus-visible:border-accent-industrial"
                 value={localSettings.defaultCategory}
                 onChange={(e) => setLocalSettings({ ...localSettings, defaultCategory: e.target.value })}
               >
                 <option value="">-- Select Category --</option>
-                {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+                {categories.map((c) => <option key={c} value={c}>{formatCategoryName(c)}</option>)}
               </select>
             </div>
             

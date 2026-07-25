@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useAnalyticsQuery } from '@/hooks/use-analytics'
 import { useCategoriesQuery } from '@/hooks/use-system'
 import { ErrorState } from '@/components/ui/error-state'
-import { formatDefectName } from '@/lib/utils'
+import { formatDefectName, formatCategoryName } from '@/lib/utils'
 
 function MetricCard({ title, value, icon: Icon, description }: { title: string; value: React.ReactNode; icon: any; description?: string }) {
   return (
@@ -133,7 +133,7 @@ export function AnalyticsPage() {
             onChange={(e) => setFilterCategory(e.target.value)}
           >
             <option value="all">All Categories</option>
-            {categories.map(c => <option key={c} value={c}>{c}</option>)}
+            {categories.map(c => <option key={c} value={c}>{formatCategoryName(c)}</option>)}
           </select>
         </div>
       </div>
@@ -224,7 +224,7 @@ export function AnalyticsPage() {
             />
             <HorizontalBarChart 
               title="Inspection by Category" 
-              data={data.charts.categoryDistribution.map(d => ({ label: d.category, value: d.count, percentage: d.percentage }))} 
+              data={data.charts.categoryDistribution.map(d => ({ label: formatCategoryName(d.category), value: d.count, percentage: d.percentage }))} 
               colorClass="bg-brand-primary" 
             />
           </CardContent>
@@ -273,7 +273,7 @@ export function AnalyticsPage() {
               <tbody className="divide-y divide-line-border">
                 {data.tables.topDefectiveCategories.map((row, i) => (
                   <tr key={i} className="hover:bg-surface-subtle transition-colors">
-                    <td className="px-6 py-4 font-medium capitalize">{row.category}</td>
+                    <td className="px-6 py-4 font-medium capitalize">{formatCategoryName(row.category)}</td>
                     <td className="px-6 py-4 text-right text-status-fail font-medium">{row.failCount}</td>
                     <td className="px-6 py-4 text-right font-medium">
                       <span className={row.failurePercent > 3 ? 'text-status-fail' : ''}>
