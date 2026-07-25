@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import { Bell, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import {
   DropdownMenu,
@@ -44,15 +43,16 @@ export function TopNav() {
   return (
     <header className="flex h-14 items-center gap-3 border-b border-line-border bg-surface-card px-4">
       <div className="relative hidden min-w-0 flex-1 md:block md:max-w-md">
-        <Search
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
-          aria-hidden
-        />
-        <Input
-          className="pl-9"
-          placeholder="Search inspections, products, reports…"
-          aria-label="Global search"
-        />
+        <button
+          className="flex w-full items-center gap-2 rounded-md border border-line-border bg-surface-base px-3 py-1.5 text-sm text-ink-secondary transition-colors hover:border-ink-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-industrial"
+          onClick={() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
+        >
+          <Search className="h-4 w-4" aria-hidden />
+          <span className="flex-1 text-left">Search commands or jump to...</span>
+          <kbd className="hidden sm:inline-block rounded bg-surface-card px-1.5 font-mono text-[10px] font-medium border border-line-border">
+            Ctrl K
+          </kbd>
+        </button>
       </div>
 
       <div className="ml-auto flex items-center gap-2">

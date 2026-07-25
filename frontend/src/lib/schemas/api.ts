@@ -43,7 +43,7 @@ export const categoriesResponseSchema = z.object({
     z.string(),
     z.object({
       trained: z.boolean(),
-      threshold: z.number(),
+      threshold: z.number().nullable(),
     }),
   ),
 })
@@ -54,7 +54,6 @@ export const inspectResponseSchema = z.object({
   filename: z.string(),
   category: z.string(),
   status: z.string(),
-  verdict: z.string(),
   defect_type: z.string().nullable().optional(),
   confidence: z.number().nullable().optional(),
   anomaly_score: z.number().optional(),

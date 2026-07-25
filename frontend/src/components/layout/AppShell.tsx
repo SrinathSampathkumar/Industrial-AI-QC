@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { TopNav } from '@/components/layout/TopNav'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
+import { CommandPalette } from '@/components/ui/command-palette'
 
 export function AppShell() {
   const [collapsed, setCollapsed] = useState(false)
@@ -17,6 +18,7 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+      <CommandPalette />
     </div>
   )
 }

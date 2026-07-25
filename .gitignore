@@ -84,3 +84,21 @@ test_images/
 *.zip
 reports/raw_predictions.csv
 reports/yolo_model_comparison.csv
+
+# =========================
+# Frontend (React / Vite)
+# =========================
+
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.cache/
+
+frontend/.env
+frontend/.env.local
+frontend/.DS_Store
+
+frontend/*.log
+
+frontend/node_modules
+frontend/dist

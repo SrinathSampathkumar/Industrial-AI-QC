@@ -22,7 +22,17 @@ export function useCategoriesQuery() {
     queryKey: ['system', 'categories'],
     queryFn: async () => {
       const { data } = await apiClient.get('/categories')
-      return categoriesResponseSchema.parse(data)
+      const parsed = categoriesResponseSchema.parse(data)
+      
+      const filteredCategories = Object.fromEntries(
+        Object.entries(parsed.categories).filter(([_, info]) => info.trained)
+      )
+
+      return {
+        ...parsed,
+        total: Object.keys(filteredCategories).length,
+        categories: filteredCategories
+      }
     },
     staleTime: 5 * 60_000,
     retry: 2,

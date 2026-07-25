@@ -146,12 +146,19 @@ def list_categories():
     available = registry.list_available()
     status = {}
     for cat in available:
-        status[cat] = {
-            "trained": registry.is_trained(cat),
-            "threshold": registry.get_threshold(cat),
-        }
+        try:
+            is_trained = registry.is_trained(cat)
+            threshold = registry.get_threshold(cat) if is_trained else None
+            status[cat] = {
+                "trained": is_trained,
+                "threshold": threshold,
+            }
+        except Exception as e:
+            log.warning("Skipping category '%s' due to error: %s", cat, e)
+            continue
+
     return {
-        "total": len(available),
+        "total": len(status),
         "categories": status,
         # Phase 3: "auto_detection_available": False
     }

@@ -50,11 +50,11 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               to={item.href}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2 text-sm transition-colors',
-                  deemphasized && 'opacity-60',
+                  'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-all duration-200',
+                  deemphasized && 'opacity-60 hover:opacity-100',
                   isActive
-                    ? 'bg-accent-industrial/10 text-accent-industrial'
-                    : 'text-ink-primary hover:bg-surface-base',
+                    ? 'bg-surface-base font-medium text-ink-primary shadow-sm ring-1 ring-line-border/50 before:absolute before:left-0 before:top-1/2 before:h-1/2 before:w-[3px] before:-translate-y-1/2 before:rounded-r-full before:bg-accent-industrial'
+                    : 'text-ink-secondary hover:bg-surface-base hover:text-ink-primary',
                 )
               }
               title={collapsed ? item.label : undefined}
