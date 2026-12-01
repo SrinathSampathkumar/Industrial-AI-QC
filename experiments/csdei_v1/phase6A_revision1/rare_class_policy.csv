@@ -1,0 +1,74 @@
+class_name,priority_rare_flag,original_image_count,csdei_train_support,csdei_cal_val_support,csdei_test_support,physical_specimen_count_verified,cv_is_solution_to_sample_scarcity,recommended_evaluation_policy,low_support_warning
+bottle__broken_large,False,20,12,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+bottle__broken_small,False,22,14,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+bottle__contamination,False,21,12,5,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+cable__bent_wire,False,13,8,3,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+cable__cable_swap,True,12,7,2,3,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+cable__combined,True,11,7,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+cable__cut_inner_insulation,False,14,8,3,3,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+cable__cut_outer_insulation,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+cable__missing_cable,False,12,8,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+cable__missing_wire,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+cable__poke_insulation,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+capsule__crack,False,23,14,5,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+capsule__faulty_imprint,False,22,13,4,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+capsule__poke,False,21,12,4,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+capsule__scratch,False,23,13,5,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+capsule__squeeze,False,20,12,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+carpet__color,False,19,11,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+carpet__cut,False,17,10,4,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+carpet__hole,False,17,10,4,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+carpet__metal_contamination,False,17,10,4,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+carpet__thread,False,19,12,3,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+grid__bent,False,12,8,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+grid__broken,True,12,7,2,3,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+grid__glue,False,11,6,2,3,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+grid__metal_contamination,False,11,6,2,3,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+grid__thread,False,11,7,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+hazelnut__crack,False,18,10,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+hazelnut__cut,False,17,11,3,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+hazelnut__hole,False,18,11,3,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+hazelnut__print,False,17,10,4,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+leather__color,False,19,11,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+leather__cut,False,19,11,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+leather__fold,False,17,9,4,4,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+leather__glue,False,19,12,4,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+leather__poke,False,18,11,4,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+metal_nut__bent,False,25,15,5,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,False
+metal_nut__color,False,22,13,4,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+metal_nut__flip,False,23,15,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+metal_nut__scratch,False,23,14,4,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+pill__color,False,25,15,5,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,False
+pill__combined,False,17,11,3,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+pill__contamination,False,21,13,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+pill__crack,False,26,16,5,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,False
+pill__faulty_imprint,False,19,11,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+pill__pill_type,False,9,5,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+pill__scratch,False,24,14,5,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+screw__manipulated_front,True,24,14,5,5,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+screw__scratch_head,False,24,14,5,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+screw__scratch_neck,False,25,15,5,5,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,False
+screw__thread_side,False,23,15,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+screw__thread_top,False,23,15,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+tile__crack,False,17,10,4,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+tile__glue_strip,False,18,10,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+tile__gray_stroke,False,16,10,3,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+tile__oil,False,18,11,3,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+tile__rough,False,15,9,3,3,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+toothbrush__defective,False,30,18,6,6,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,False
+transistor__bent_lead,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+transistor__cut_lead,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+transistor__damaged_case,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+transistor__misplaced,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+wood__color,False,8,4,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+wood__combined,False,11,6,3,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+wood__hole,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+wood__liquid,False,10,6,2,2,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+wood__scratch,False,21,13,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+zipper__broken_teeth,False,19,11,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+zipper__combined,False,16,10,3,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+zipper__fabric_border,False,17,9,4,4,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True
+zipper__fabric_interior,False,16,10,3,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+zipper__rough,False,17,11,3,3,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+zipper__split_teeth,False,18,10,4,4,NOT_AVAILABLE,False,STANDARD_IMAGE_DISJOINT_REPORTING_WITH_BOOTSTRAP_CI,True
+zipper__squeezed_teeth,False,16,9,3,4,NOT_AVAILABLE,False,"DESCRIPTIVE_REPORTING_AND_CAUTIOUS_INTERVALS_ONLY (image-level repeated CV measures split variance, NOT new physical specimens; do not duplicate or claim statistical power)",True

@@ -1,0 +1,106 @@
+{
+  "schema_version": "phase7_revision5.sha256_manifest.v1",
+  "generated_at_utc": "2026-11-30T06:37:21+00:00",
+  "protected_artifacts_verified": {
+    "experiments/csdei_v1/phase6B_revision1/canonical_model_registry.json": {
+      "sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+      "size_bytes": 210079
+    },
+    "experiments/csdei_v1/phase6C_revision1/final_approved_experiment_configs/config_lock_manifest.json": {
+      "sha256": "08e496352101e237a8b9ed3830a5c87c8ff1c2ee83a3b1812ad2139a16fccb9b",
+      "size_bytes": 602
+    },
+    "experiments/csdei_v1/phase6C_revision3/hardened_test_gate.py": {
+      "sha256": "6fb7a43485c26bb35be13baf191b679bcaa89129a021550b20ae9e0e2859645b",
+      "size_bytes": 14411
+    },
+    "experiments/csdei_v1/phase6C_revision3/hardened_test_ledger.py": {
+      "sha256": "54d39ce03de46fbfc24595010808b28319287a08b149782089a19753469cde99",
+      "size_bytes": 17542
+    },
+    "experiments/csdei_v1/phase6C_revision4/test_evaluation_runner_v4.py": {
+      "sha256": "f156be385a241b6ca0aa3c642c5a0def83eb8391329aad874805e5354ef1b2c0",
+      "size_bytes": 14045
+    },
+    "experiments/csdei_v1/phase6C_revision5/yolo_protocol_b_runner_v5_1.py": {
+      "sha256": "927357048a884489ecb5bf6cba791cbe0f5f519988986676ea6cf78159e2d6c4",
+      "size_bytes": 29032
+    },
+    "experiments/csdei_v1/phase6C_revision5/resume_yolo_protocol_b_seed123_v5_1.py": {
+      "sha256": "563a55b13c2cf2e97861d2ed8b1900afdcfbeb9f81f871c9bf13403479e32553",
+      "size_bytes": 37038
+    },
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/yolo_protocol_b_model_freeze_manifest.json": {
+      "sha256": "b84c6a50781c7a0f08f86a073369186bcd5c4042338b74b2c14625e5fbf63822",
+      "size_bytes": 8714
+    },
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/patchcore_a1_a2_model_freeze_manifest.json": {
+      "sha256": "7d623b46ee28104189197e9731a231f9b29716359458afb594058190afaea1b7",
+      "size_bytes": 43158
+    },
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/phase7_pre_evaluation_plan.json": {
+      "sha256": "7d259c91766b3f347424377847ca38f08971a9884c48640f56104c03279005ae",
+      "size_bytes": 19373
+    },
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/freeze_manifests_sha256.json": {
+      "sha256": "13344be3a329e93bfdcdcf9a83a721f0d2f270408722f1a6ef868fa513c08777",
+      "size_bytes": 602
+    },
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/PHASE7_PRE_EVALUATION_AUDIT_REPORT.md": {
+      "sha256": "df3035cc7cc8b43396f576c81b3d9a6d4ae210d4a0c44394185c0fabcb2bb4b7",
+      "size_bytes": 7385
+    }
+  },
+  "revision5_files": {
+    "experiments/csdei_v1/phase7_revision5/__init__.py": {
+      "sha256": "b6dead55341f16d87db1dc375199d434b9f1aa6a78fec0dfd33f14f339a19b13",
+      "size_bytes": 74
+    },
+    "experiments/csdei_v1/phase7_revision5/dry_run_report_v5.json": {
+      "sha256": "ff92bd365ea5b6a471b8321003d0fa04a66a4686f70eb0aaf70c4b05d6739bcd",
+      "size_bytes": 6673
+    },
+    "experiments/csdei_v1/phase7_revision5/evaluation_config_manifest.json": {
+      "sha256": "3a879933c6ef0ee30963c35486e182324828ac39f3d10993c5baddcfe1e7d7af",
+      "size_bytes": 4296
+    },
+    "experiments/csdei_v1/phase7_revision5/frozen_manifest_loader.py": {
+      "sha256": "8bd9b7da7b8c85ec3a12d12093ed18b71ca2fd5d614851d49292d0c82418d881",
+      "size_bytes": 13045
+    },
+    "experiments/csdei_v1/phase7_revision5/hardened_test_staging_v5.py": {
+      "sha256": "1f42a018518c56d20d18e5c43e4e09522bb60acd3888522b0f9976fe9dbbfa9f",
+      "size_bytes": 26807
+    },
+    "experiments/csdei_v1/phase7_revision5/patchcore_test_evaluator_v5.py": {
+      "sha256": "1bc29614e6a34aa5b8639809d48d3ffda9b96b65aa97bd09fe08d7aaf22f0cbd",
+      "size_bytes": 16902
+    },
+    "experiments/csdei_v1/phase7_revision5/PHASE7_REVISION5_READINESS_REPORT.md": {
+      "sha256": "571bb1b3bf56fa8a66202944dbb78a93fb4a3dff06a82ed1c86571b3e801fcdd",
+      "size_bytes": 15954
+    },
+    "experiments/csdei_v1/phase7_revision5/synthetic_test_fixtures_v5.py": {
+      "sha256": "8be10f9aa29e048fa9c089ce7cbee69096bdc45a975869d33dc27f4dad9dc165",
+      "size_bytes": 33621
+    },
+    "experiments/csdei_v1/phase7_revision5/test_evaluation_runner_v5.py": {
+      "sha256": "e14f8c5f9413812df921cdf56eaf4aa75188ea7e7b190aa9bbd22f81b4df47b4",
+      "size_bytes": 22100
+    },
+    "experiments/csdei_v1/phase7_revision5/test_phase7_revision5_evaluators.py": {
+      "sha256": "e5163541c69333dbc720188090daf5aa242d4c972f4bb79bc8c524342b27a712",
+      "size_bytes": 16916
+    },
+    "experiments/csdei_v1/phase7_revision5/test_phase7_revision5_staging.py": {
+      "sha256": "d8eeb9fb0ac7cb64d1c5fdda27a1bc86ac8c6b3f7643b96eadee1d5904669238",
+      "size_bytes": 15801
+    },
+    "experiments/csdei_v1/phase7_revision5/yolo_test_evaluator_v5.py": {
+      "sha256": "648904543ae8fc2096b8207752487f540e3e0fe8b082032356bd2e902bd6ef0e",
+      "size_bytes": 12547
+    }
+  },
+  "sealed_test_gate_exists": false,
+  "gpu_lock_exists": false
+}

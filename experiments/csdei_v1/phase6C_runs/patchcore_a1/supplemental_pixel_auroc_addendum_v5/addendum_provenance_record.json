@@ -1,0 +1,31 @@
+{
+  "schema_version": "phase7_revision5.addendum_provenance_record.v1",
+  "original_a1_invocation_id": "inv_phase6c_patchcore_a1_mvtec_ref_v1_fb08becf37",
+  "original_a1_artifacts_sha256_preserved": {
+    "sealed_test_results_patchcore_a1.json": "b7e93f402c44d16c4595788597c5251da4e261ccf127941ddfad20c1f7b6cfdc",
+    "raw_predictions_a1.csv": "8dac4d963d9f4a88e13b4063af4970606e46ea16e32d65411f7c0a7d5d8652db",
+    "metrics_a1_threshold_free.csv": "8b9cdb3f4c02af7a0cfedae08cf4b3c3b86299f5811f8da7a90007d08f53add1"
+  },
+  "human_authorized_by": "project_owner",
+  "authorization_reason": "Explicit human authorization on 2026-11-30 to execute PatchCore A1 supplemental pixel-AUROC evaluation using frozen A1 models and already staged official MVTec test assets.",
+  "started_at_utc": "2026-11-30T10:43:13+00:00",
+  "completed_at_utc": "2026-11-30T10:48:49+00:00",
+  "addendum_summary": {
+    "image_auroc": {
+      "mean": 0.9822337507792057,
+      "categories_count": 15
+    },
+    "image_auprc": {
+      "mean": 0.9934334590004629,
+      "categories_count": 15
+    },
+    "pixel_auroc": {
+      "mean": 0.980058157045487,
+      "categories_count": 15
+    },
+    "pixel_aupro_fpr030": {
+      "mean": 0.9288891156514486,
+      "categories_count": 15
+    }
+  }
+}

@@ -1,82 +1,64 @@
 import { useQuery } from '@tanstack/react-query'
+import { apiClient } from '@/lib/api-client'
+import type { YoloDetection } from '@/lib/schemas/api'
 
 export type HistoryRecord = {
   id: string
   timestamp: string
+  filename: string
   category: string
-  status: 'PASS' | 'FAIL'
+  status: 'PASS' | 'FAIL' | 'UNTHRESHOLDED'
+  runtime_mode?: string | null
+  protocol?: string | null
+  patchcore_protocol?: string | null
+  patchcore_model_id?: string | null
+  yolo_model_id?: string | null
+  yolo_seed?: number | null
   defect_type: string | null
   confidence: number | null
-  anomaly_score: number | null
+  raw_anomaly_score: number | null
+  threshold: number | null
+  calibration_status?: string | null
+  calibration_artifact_id?: string | null
   processing_time_s: number | null
-  imageUrl?: string
-  heatmapUrl?: string
+  device?: string | null
+  benchmark_demo_mode?: boolean
+  yolo_detections?: YoloDetection[]
+  decision_note?: string | null
+  has_heatmap?: boolean
+  heatmap_base64?: string | null
 }
 
-const MOCK_HISTORY: HistoryRecord[] = [
-  {
-    id: 'ins-001',
-    timestamp: new Date(Date.now() - 1000 * 60 * 5).toISOString(), // 5 mins ago
-    category: 'bottle',
-    status: 'PASS',
-    defect_type: null,
-    confidence: null,
-    anomaly_score: 0.12,
-    processing_time_s: 0.85,
-  },
-  {
-    id: 'ins-002',
-    timestamp: new Date(Date.now() - 1000 * 60 * 25).toISOString(), // 25 mins ago
-    category: 'leather',
-    status: 'FAIL',
-    defect_type: 'cut',
-    confidence: 0.94,
-    anomaly_score: 1.25,
-    processing_time_s: 1.2,
-  },
-  {
-    id: 'ins-003',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(), // 2 hours ago
-    category: 'cable',
-    status: 'FAIL',
-    defect_type: 'bent_wire',
-    confidence: 0.88,
-    anomaly_score: 0.95,
-    processing_time_s: 1.1,
-  },
-  {
-    id: 'ins-004',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(), // 1 day ago
-    category: 'bottle',
-    status: 'PASS',
-    defect_type: null,
-    confidence: null,
-    anomaly_score: 0.25,
-    processing_time_s: 0.9,
-  },
-  {
-    id: 'ins-005',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(),
-    category: 'metal_nut',
-    status: 'FAIL',
-    defect_type: 'scratch',
-    confidence: 0.91,
-    anomaly_score: 0.85,
-    processing_time_s: 1.05,
-  },
-]
+export type HistoryResponse = {
+  total: number
+  page: number
+  page_size: number
+  items: HistoryRecord[]
+}
 
-export function useHistoryQuery() {
+export function useHistoryQuery(params?: {
+  search?: string
+  category?: string
+  status?: string
+  days?: number
+  page?: number
+  pageSize?: number
+}) {
   return useQuery({
-    queryKey: ['inspection-history'],
+    queryKey: ['inspection-history', params ?? {}],
     queryFn: async () => {
-      // Simulate network delay
-      await new Promise((resolve) => setTimeout(resolve, 600))
-      // TODO: Replace with real endpoint call when backend implements GET /history
-      // const { data } = await apiClient.get('/history')
-      // return data
-      return MOCK_HISTORY
+      const { data } = await apiClient.get<HistoryResponse>('/history', {
+        params: {
+          search: params?.search || undefined,
+          category: params?.category && params.category !== 'all' ? params.category : undefined,
+          status: params?.status && params.status !== 'all' ? params.status : undefined,
+          days: params?.days,
+          page: params?.page ?? 1,
+          page_size: params?.pageSize ?? 50,
+        },
+      })
+      return data
     },
-    staleTime: 60_000,
+    staleTime: 10_000,
   })
 }

@@ -1,0 +1,122 @@
+{
+  "schema_version": "phase6c_revision4.final_execution_preflight.v1",
+  "audit_timestamp_utc": "2026-11-25T18:30:05+00:00",
+  "overall_decision": "APPROVED WITH DOCUMENTED LIMITATIONS",
+  "component_decisions": {
+    "patchcore_a1": "READY_WITH_DOCUMENTED_LIMITATIONS",
+    "patchcore_a2": "READY_WITH_DOCUMENTED_LIMITATIONS",
+    "yolo_protocol_b": "READY_SEED_42_WITH_DOCUMENTED_LIMITATIONS",
+    "final_test_evaluation": "GATED_WITH_PRE_TEST_LIMITATIONS"
+  },
+  "training_authorized": false,
+  "training_executed": false,
+  "datasets_materialized": false,
+  "test_gate_opened": false,
+  "hardware": {
+    "ram_avail_gb": 5.944,
+    "ram_avail_gb_during_dry_runs": 5.74,
+    "ram_total_gb": 15.649,
+    "min_required_avail_ram_gb": 4.0,
+    "ram_override_used": false,
+    "ram_gate_passed": true,
+    "disk_free_gb": 166.55,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "device_index": 0,
+    "nvidia_driver_version": "610.91",
+    "nvidia_cuda_umd_version": "13.3",
+    "gpu_utilization_pct": 0,
+    "vram_total_mb": 4095.5,
+    "vram_free_mb": 3303.7,
+    "min_required_free_vram_mb": 2500.0,
+    "isolated_synthetic_cuda_tensor_alloc_bytes": 786432,
+    "isolated_synthetic_cuda_tensor_peak_bytes": 786432
+  },
+  "software": {
+    "python": "3.12.0",
+    "torch": "2.5.1+cu121",
+    "cuda_runtime": "12.1",
+    "ultralytics": "8.4.84",
+    "anomalib": "2.5.0"
+  },
+  "pinned_integrity": {
+    "canonical_model_registry_json_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+    "config_lock_manifest_json_sha256": "08e496352101e237a8b9ed3830a5c87c8ff1c2ee83a3b1812ad2139a16fccb9b",
+    "protocol_a1_csv_sha256": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+    "protocol_a2_csv_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+    "protocol_b_csv_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+    "datasets_yolo_data_yaml_sha256": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+    "yolo11s_pt_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+    "phase6c_runs_exists": false
+  },
+  "runner_dry_runs": {
+    "patchcore_a1_v4": {
+      "train": 3629,
+      "cal_val": 0,
+      "test": 1725,
+      "batch": 16,
+      "workers": 0,
+      "accelerator": "gpu",
+      "devices": 1,
+      "threshold_fitting": false,
+      "ram_gate_status": "PASS"
+    },
+    "patchcore_a2_v4": {
+      "train": 2903,
+      "cal_val": 726,
+      "test": 1725,
+      "batch": 8,
+      "workers": 0,
+      "accelerator": "gpu",
+      "devices": 1,
+      "scaler_policy": "NO_MINMAX_OR_ROBUST_SCALER",
+      "alpha": 0.05,
+      "order_statistic_rule": "k = ceil((n+1)*(1-alpha))",
+      "decision_rule": "score > threshold",
+      "toothbrush_status": "NOT_CALIBRATABLE_AT_TARGET_ALPHA",
+      "ram_gate_status": "PASS"
+    },
+    "yolo_protocol_b_v4": {
+      "train": 3656,
+      "cal_val": 1214,
+      "test": 484,
+      "num_classes": 73,
+      "device": 0,
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 64,
+      "workers": 0,
+      "cache": false,
+      "amp": true,
+      "multi_scale": false,
+      "epochs": 120,
+      "patience": 30,
+      "close_mosaic": 20,
+      "seed42_first": true,
+      "seeds_123_456_gated_on_seed42_and_human_approval": true,
+      "ram_gate_status": "PASS"
+    },
+    "test_evaluation_v4": {
+      "mode": "DRY_RUN_ONLY",
+      "test_gate_opened": false,
+      "test_evaluation_executed": false
+    }
+  },
+  "integration_tests": {
+    "command": ".\\venv\\Scripts\\python.exe -m pytest experiments\\csdei_v1\\phase6C_revision4\\phase6c_revision4_integration_tests.py -v",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 16.72,
+    "multiprocessing_auth_winner_count": 1,
+    "multiprocessing_concurrent_registry_commits": 4
+  },
+  "documented_limitations": [
+    "Materialization-before-preflight order in execute=True: PatchCore A1/A2 and YOLO Protocol B runners materialize/verify workspace and acquire GPU lock prior to run_hardened_training_preflight() (training still remains blocked on low RAM/VRAM, though a cold workspace copy runs first).",
+    "Peak CUDA VRAM telemetry (torch.cuda.max_memory_allocated()) is not written into per-category/per-run provenance metadata by the runners (only cuda availability, free VRAM preflight, device placement, and empty_cache()).",
+    "Final test evaluation scope mismatch: test_evaluation_runner_v4 accepts a single selection_record_path and locks (experiment_id, split_protocol) after one invocation, whereas PatchCore A1/A2 train 15 per-category checkpoints/selection records; additionally SchemaAdaptedHardenedTestGate.stage_final_test stages YOLO test images without labels/test/*.txt or test data.yaml.",
+    "Preserved legacy entry points: Revision 2 execute paths raise DEPRECATED_EXECUTION_PATH, whereas Revision 1 runners (phase6C_revision1/*_runner.py), scripts/training/*, and root training scripts remain untouched per preservation rules and must not be run manually.",
+    "Windows single-user threat model: interactive user srinath-hp-vict\\srina owns local ledger and HMAC key ACLs, so full same-user deletion/rollback or Administrator key forgery is not OS-isolated.",
+    "YOLO Protocol B scientific limitation: physical specimen independence is NOT AVAILABLE and 484/484 custom test images have historical project exposure."
+  ]
+}

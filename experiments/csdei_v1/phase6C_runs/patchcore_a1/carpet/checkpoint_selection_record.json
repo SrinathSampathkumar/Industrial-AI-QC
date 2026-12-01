@@ -1,0 +1,22 @@
+{
+  "schema_version": "phase6c_revision3.checkpoint_selection_record.v1",
+  "record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_70474e8ac4",
+  "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+  "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+  "model_id": "phase6c_rev1__patchcore_a1__carpet__v1",
+  "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/carpet/model.pt",
+  "checkpoint_sha256": "3871c4105ad5087fb315649614d8fd651a5e36724c4974f15c9246059dde856f",
+  "config_sha256": "e6dd2cf48f87e5363802210d18fa8cc69a26abef5c7eeba5bca3d50ced0bfbe6",
+  "manifest_sha256": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+  "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "selection_metric": "a1/memory_bank_fit_only_threshold_free",
+  "selection_value": 1.0,
+  "best_epoch": 0,
+  "cal_val_status": "NONE_THRESHOLD_FREE_A1",
+  "cal_val_result_artifact_path": null,
+  "cal_val_result_artifact_sha256": null,
+  "calibration_record_id": null,
+  "calibration_record_sha256": null,
+  "created_at_utc": "2026-11-25T20:16:59+00:00",
+  "record_sha256": "f7a54b4a7490b7a480660dd0c38d4a6f80de94d5264b689e094f47899d79db42"
+}

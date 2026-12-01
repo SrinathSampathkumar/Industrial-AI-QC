@@ -1,0 +1,22 @@
+{
+  "schema_version": "phase6c_revision3.checkpoint_selection_record.v1",
+  "record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_e8e5260e8f",
+  "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+  "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+  "model_id": "phase6c_rev1__yolo11s_proto_b__seed42__v1",
+  "checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed42/weights/best.pt",
+  "checkpoint_sha256": "a133166da78756dbacc4d8d770e4ac12903a856e1671a0530fe68dade8b38d46",
+  "config_sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+  "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+  "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "selection_metric": "val/mAP50-95(B)",
+  "selection_value": 0.49600101331191404,
+  "best_epoch": 91,
+  "cal_val_status": "COMPLETED_CAL_VAL",
+  "cal_val_result_artifact_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed42/cal_val_validation_summary.json",
+  "cal_val_result_artifact_sha256": "f3f5e4b384a8708c221640c9e646c76f43740612847dc11da279e4c9498ea484",
+  "calibration_record_id": null,
+  "calibration_record_sha256": null,
+  "created_at_utc": "2026-11-27T07:41:16+00:00",
+  "record_sha256": "8a99e8b5895d1a0083c44f5e9d6631bdfc0fd908921e47d43fd339c82ca5cb55"
+}

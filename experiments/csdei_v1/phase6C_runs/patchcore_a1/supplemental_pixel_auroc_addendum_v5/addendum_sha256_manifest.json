@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-11-30T10:48:49+00:00",
+  "original_a1_preserved_sha256": {
+    "sealed_test_results_patchcore_a1.json": "b7e93f402c44d16c4595788597c5251da4e261ccf127941ddfad20c1f7b6cfdc",
+    "raw_predictions_a1.csv": "8dac4d963d9f4a88e13b4063af4970606e46ea16e32d65411f7c0a7d5d8652db",
+    "metrics_a1_threshold_free.csv": "8b9cdb3f4c02af7a0cfedae08cf4b3c3b86299f5811f8da7a90007d08f53add1"
+  },
+  "addendum_outputs": {
+    "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/addendum_provenance_record.json": {
+      "sha256": "2cb91781bd3eff4cb254a7158291d6211b25a3a9f6e9fc416eb519b8717ac988",
+      "size_bytes": 1293
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/execution_console.log": {
+      "sha256": "20933d8e7083a7722ace7ada0c1ba7fe58c6d09581f59dcb2c8b39988861d9bd",
+      "size_bytes": 2487
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/metrics_a1_threshold_free_corrected_addendum.csv": {
+      "sha256": "bfacbd27bbc2afb9a4b2086a6717bf5fe516ba91ab2e90a416665f0501e5faa0",
+      "size_bytes": 2467
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/raw_predictions_a1_addendum_verification.csv": {
+      "sha256": "8dac4d963d9f4a88e13b4063af4970606e46ea16e32d65411f7c0a7d5d8652db",
+      "size_bytes": 129789
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/sealed_test_results_patchcore_a1_pixel_auroc_addendum.json": {
+      "sha256": "82dc0e9e09634c6a95110dbec71ec3529cb19766c2bed0a0f5cdc31d044ce840",
+      "size_bytes": 461177
+    }
+  }
+}

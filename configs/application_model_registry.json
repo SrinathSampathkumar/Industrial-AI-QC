@@ -1,0 +1,1965 @@
+{
+  "schema_version": "application.model_registry.v1",
+  "generated_at_utc": "2026-12-01T09:48:23.037525+00:00",
+  "purpose": "Separate runtime model registry for the Industrial AI QC web application (read-only references to frozen Phase 6C artifacts).",
+  "benchmark_demo_disclosure": "Benchmark models (YOLO11s Protocol B seeds 42/123/456, PatchCore A1 threshold-free, PatchCore A2 normal-only calibrated) are loaded via configs/application_model_registry.json without altering protected research registries or thresholds.",
+  "source_freeze_manifests": {
+    "yolo_freeze_manifest_path": "experiments/csdei_v1/phase7_pre_evaluation_freeze/yolo_protocol_b_model_freeze_manifest.json",
+    "yolo_freeze_manifest_sha256": "b84c6a50781c7a0f08f86a073369186bcd5c4042338b74b2c14625e5fbf63822",
+    "patchcore_freeze_manifest_path": "experiments/csdei_v1/phase7_pre_evaluation_freeze/patchcore_a1_a2_model_freeze_manifest.json",
+    "patchcore_freeze_manifest_sha256": "7d623b46ee28104189197e9731a231f9b29716359458afb594058190afaea1b7",
+    "phase6b_baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d"
+  },
+  "approved_protocols": {
+    "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": {
+      "train_images": 3629,
+      "cal_images": 0,
+      "test_images": 1725,
+      "threshold_free_only": true,
+      "manifest_path": "experiments/csdei_v1/phase6A_revision1/protocol_a1_standard_mvtec.csv",
+      "manifest_sha256": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1"
+    },
+    "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": {
+      "train_images": 2903,
+      "cal_images": 726,
+      "test_images": 1725,
+      "threshold_free_only": false,
+      "alpha": 0.05,
+      "manifest_path": "experiments/csdei_v1/phase6A_revision1/protocol_a2_normal_calibrated.csv",
+      "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29"
+    },
+    "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY": {
+      "train_images": 3656,
+      "cal_images": 1214,
+      "test_images": 484,
+      "threshold_free_only": false,
+      "requires_fresh_initialization": true,
+      "manifest_path": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+      "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21"
+    }
+  },
+  "preprocessing_configs": {
+    "patchcore_mvtec_256_rgb_v1": {
+      "config_id": "patchcore_mvtec_256_rgb_v1",
+      "resize_height": 256,
+      "resize_width": 256,
+      "interpolation": "BILINEAR",
+      "antialias": true,
+      "channel_order": "RGB",
+      "tensor_dtype": "float32",
+      "input_range": [
+        0.0,
+        1.0
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "crop_or_padding": "none",
+      "center_crop_size": null
+    }
+  },
+  "calibration_policy": {
+    "policy_id": "normal_only_conformal_quantile_alpha05_v1",
+    "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+    "metric_name": "normal_false_reject_rate",
+    "alpha": 0.05,
+    "order_statistic_rule": "k = ceil((n + 1) * (1 - alpha)) over ascending normal calibration scores",
+    "comparison_rule": "Anomaly iff score > threshold (strict inequality)",
+    "tie_handling": "Boundary ties (score == threshold) are classified as Normal to preserve finite-sample <= alpha false-reject coverage.",
+    "insufficient_sample_status": "NOT_CALIBRATABLE_AT_TARGET_ALPHA",
+    "no_silent_pooling": true,
+    "no_fallback_quantile_method": true
+  },
+  "class_mappings": {
+    "mvtec_73": {
+      "num_classes": 73,
+      "hash": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+      "source_yaml": "datasets_yolo/data.yaml",
+      "names": {
+        "0": "bottle__broken_large",
+        "1": "bottle__broken_small",
+        "2": "bottle__contamination",
+        "3": "cable__bent_wire",
+        "4": "cable__cable_swap",
+        "5": "cable__combined",
+        "6": "cable__cut_inner_insulation",
+        "7": "cable__cut_outer_insulation",
+        "8": "cable__missing_cable",
+        "9": "cable__missing_wire",
+        "10": "cable__poke_insulation",
+        "11": "capsule__crack",
+        "12": "capsule__faulty_imprint",
+        "13": "capsule__poke",
+        "14": "capsule__scratch",
+        "15": "capsule__squeeze",
+        "16": "carpet__color",
+        "17": "carpet__cut",
+        "18": "carpet__hole",
+        "19": "carpet__metal_contamination",
+        "20": "carpet__thread",
+        "21": "grid__bent",
+        "22": "grid__broken",
+        "23": "grid__glue",
+        "24": "grid__metal_contamination",
+        "25": "grid__thread",
+        "26": "hazelnut__crack",
+        "27": "hazelnut__cut",
+        "28": "hazelnut__hole",
+        "29": "hazelnut__print",
+        "30": "leather__color",
+        "31": "leather__cut",
+        "32": "leather__fold",
+        "33": "leather__glue",
+        "34": "leather__poke",
+        "35": "metal_nut__bent",
+        "36": "metal_nut__color",
+        "37": "metal_nut__flip",
+        "38": "metal_nut__scratch",
+        "39": "pill__color",
+        "40": "pill__combined",
+        "41": "pill__contamination",
+        "42": "pill__crack",
+        "43": "pill__faulty_imprint",
+        "44": "pill__pill_type",
+        "45": "pill__scratch",
+        "46": "screw__manipulated_front",
+        "47": "screw__scratch_head",
+        "48": "screw__scratch_neck",
+        "49": "screw__thread_side",
+        "50": "screw__thread_top",
+        "51": "tile__crack",
+        "52": "tile__glue_strip",
+        "53": "tile__gray_stroke",
+        "54": "tile__oil",
+        "55": "tile__rough",
+        "56": "toothbrush__defective",
+        "57": "transistor__bent_lead",
+        "58": "transistor__cut_lead",
+        "59": "transistor__damaged_case",
+        "60": "transistor__misplaced",
+        "61": "wood__color",
+        "62": "wood__combined",
+        "63": "wood__hole",
+        "64": "wood__liquid",
+        "65": "wood__scratch",
+        "66": "zipper__broken_teeth",
+        "67": "zipper__combined",
+        "68": "zipper__fabric_border",
+        "69": "zipper__fabric_interior",
+        "70": "zipper__rough",
+        "71": "zipper__split_teeth",
+        "72": "zipper__squeezed_teeth"
+      }
+    },
+    "binary_2class": {
+      "num_classes": 2,
+      "hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "source_yaml": "mvtec_normal_vs_anomaly"
+    }
+  },
+  "models": [
+    {
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed42__v1",
+      "model_family": "yolo",
+      "architecture": "YOLO11s",
+      "model_version": "phase6c_proto_b_seed42_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed42/weights/best.pt",
+      "checkpoint_sha256": "a133166da78756dbacc4d8d770e4ac12903a856e1671a0530fe68dade8b38d46",
+      "category": "mvtec_73",
+      "num_classes": 73,
+      "dataset_id": "phase6a_rev1:protocol_b",
+      "dataset_manifest_hash": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+      "training_split": "train",
+      "calibration_split": "cal_val",
+      "evaluation_split": "test",
+      "training_seed": 42,
+      "input_resolution": "640x640",
+      "preprocessing_configuration": "yolo_ultralytics_letterbox",
+      "class_mapping_hash": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "N/A"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "N/A"
+      },
+      "calibration_method": "cal_val_best_pt_selection",
+      "training_provenance": {
+        "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+        "selection_record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_e8e5260e8f",
+        "best_epoch": 91,
+        "frozen_checkpoint_role": "best_pt_selected_on_cal_val_ONLY",
+        "seed": 42
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed123__v1",
+      "model_family": "yolo",
+      "architecture": "YOLO11s",
+      "model_version": "phase6c_proto_b_seed123_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/best.pt",
+      "checkpoint_sha256": "c3065e4bf850e5f1c14ed723a6fba00fa2e8c72c720b17c0c564fbd8d4a35f38",
+      "category": "mvtec_73",
+      "num_classes": 73,
+      "dataset_id": "phase6a_rev1:protocol_b",
+      "dataset_manifest_hash": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+      "training_split": "train",
+      "calibration_split": "cal_val",
+      "evaluation_split": "test",
+      "training_seed": 123,
+      "input_resolution": "640x640",
+      "preprocessing_configuration": "yolo_ultralytics_letterbox",
+      "class_mapping_hash": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "N/A"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "N/A"
+      },
+      "calibration_method": "cal_val_best_pt_selection",
+      "training_provenance": {
+        "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+        "selection_record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_37fecf2535",
+        "best_epoch": 95,
+        "frozen_checkpoint_role": "best_pt_selected_on_cal_val_ONLY",
+        "seed": 123
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed456__v1",
+      "model_family": "yolo",
+      "architecture": "YOLO11s",
+      "model_version": "phase6c_proto_b_seed456_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed456/weights/best.pt",
+      "checkpoint_sha256": "932d5fcaf92431853910fbf8a00a7a3115a04fdecb7015c8222f0dee6e62890a",
+      "category": "mvtec_73",
+      "num_classes": 73,
+      "dataset_id": "phase6a_rev1:protocol_b",
+      "dataset_manifest_hash": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+      "training_split": "train",
+      "calibration_split": "cal_val",
+      "evaluation_split": "test",
+      "training_seed": 456,
+      "input_resolution": "640x640",
+      "preprocessing_configuration": "yolo_ultralytics_letterbox",
+      "class_mapping_hash": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "N/A"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "N/A"
+      },
+      "calibration_method": "cal_val_best_pt_selection",
+      "training_provenance": {
+        "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+        "selection_record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_0e5c6a9df2",
+        "best_epoch": 104,
+        "frozen_checkpoint_role": "best_pt_selected_on_cal_val_ONLY",
+        "seed": 456
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__bottle__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/bottle/model.pt",
+      "checkpoint_sha256": "1d083a2e52a16a027d7c2d93d4b14134b2f69773c97e09be23739f930723f23c",
+      "category": "bottle",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:bottle",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_9b58325350"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__cable__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/cable/model.pt",
+      "checkpoint_sha256": "215cdfc26f61ebd8beee5f7fa6d84e39890f12ef21d168861f00170a3d71c7aa",
+      "category": "cable",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:cable",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_eedab6c6a8"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__capsule__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/capsule/model.pt",
+      "checkpoint_sha256": "df645c56ba91c43c150f2522915010c84ec54e664a2bba4294b263bf5519bb9c",
+      "category": "capsule",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:capsule",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_8c0bda0e98"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__carpet__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/carpet/model.pt",
+      "checkpoint_sha256": "3871c4105ad5087fb315649614d8fd651a5e36724c4974f15c9246059dde856f",
+      "category": "carpet",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:carpet",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_70474e8ac4"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__grid__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/grid/model.pt",
+      "checkpoint_sha256": "010d7c4d1e522d6a0baf58d037c807d4e10b09fb33a7df40f78c0cf3ee41e077",
+      "category": "grid",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:grid",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_7575fc83cf"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__hazelnut__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/hazelnut/model.pt",
+      "checkpoint_sha256": "953acca8ef3c03df837b6bb5a11a7857b1348a0dc142675410a837e757b48853",
+      "category": "hazelnut",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:hazelnut",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_b622f7d183"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__leather__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/leather/model.pt",
+      "checkpoint_sha256": "d24b44d2b18854b3b985052bd5cdff4435728e25532eb70a616d50e7e671446d",
+      "category": "leather",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:leather",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_38576c6eec"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__metal_nut__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/metal_nut/model.pt",
+      "checkpoint_sha256": "7121124d12f445041e156d727abe6ebbde2990241e01ed591dde2ac3a96979e4",
+      "category": "metal_nut",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:metal_nut",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_10eaf691f8"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__pill__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/pill/model.pt",
+      "checkpoint_sha256": "9489445466e0100843b03b063def6bdc06b98a1497ae2736dfc28e42b508f6ce",
+      "category": "pill",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:pill",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_68558dca77"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__screw__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/screw/model.pt",
+      "checkpoint_sha256": "6317a7b1ba490d115dc3a739152dd6f98d31787de65736197c097457cc831a55",
+      "category": "screw",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:screw",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_27274fd92c"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__tile__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/tile/model.pt",
+      "checkpoint_sha256": "4b2df3089a01b39b2c056c8d684b192e6c4d0103f398dfed0279659956edef92",
+      "category": "tile",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:tile",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_36d866db25"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__toothbrush__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/toothbrush/model.pt",
+      "checkpoint_sha256": "ff807624bde61f22cd5a1f4b88f50024753caabbe48f167798f90feb3fe3872c",
+      "category": "toothbrush",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:toothbrush",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_9e02f3474e"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__transistor__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/transistor/model.pt",
+      "checkpoint_sha256": "2392f3946d899b9d35e72866271871a5c90c3705ff488f0d44416aafc60949ea",
+      "category": "transistor",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:transistor",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_3973321e67"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__wood__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/wood/model.pt",
+      "checkpoint_sha256": "9e02b9df54c82654a35e8280360065c819c4a0dc4583342af5bf100fb3fff36a",
+      "category": "wood",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:wood",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_cddfd2fa01"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a1__zipper__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a1_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/zipper/model.pt",
+      "checkpoint_sha256": "3cd3fbde5b4e614f37daf00818498f3371244f88d06bc97123e6e24f1439b4b3",
+      "category": "zipper",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a1:zipper",
+      "dataset_manifest_hash": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "none",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "CLEAN_NONE"
+      },
+      "threshold_reference": {
+        "path": null,
+        "eligibility": "THRESHOLD_FREE_ONLY"
+      },
+      "calibration_method": "THRESHOLD_FREE_ONLY",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a1_mvtec_ref_v1_982a49a660"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__bottle__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/bottle/model.pt",
+      "checkpoint_sha256": "0ad3941080d5ad49b2cd971f699b64e8502e7ed75596d157f749616c2664cefb",
+      "category": "bottle",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:bottle",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/bottle_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_bottle",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 31.559677124023438
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_231a198b16",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_bottle_613de0a4"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__cable__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/cable/model.pt",
+      "checkpoint_sha256": "4a9d55e971892c7adc09feca12d1dc794e62c16a5f1e82fd17f99fe4efcad582",
+      "category": "cable",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:cable",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/cable_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_cable",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 44.995216369628906
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_2d53999b47",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_cable_704148f9"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__capsule__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/capsule/model.pt",
+      "checkpoint_sha256": "4d21d514d1e9004d015f380cd544b38e711a8cc093537b306f963d64323549c5",
+      "category": "capsule",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:capsule",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/capsule_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_capsule",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 34.7074089050293
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_c9dbad97f9",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_capsule_29ef85b9"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__carpet__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/carpet/model.pt",
+      "checkpoint_sha256": "42b760ece2db29453390da117c62933641f8939ccd51b5358403ff37e14ce011",
+      "category": "carpet",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:carpet",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/carpet_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_carpet",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 28.837743759155273
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_ac815b290f",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_carpet_a5b0e98d"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__grid__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/grid/model.pt",
+      "checkpoint_sha256": "7829163fcf0fb40ca621afb4a7f69e7c68bc34ad71f80e94f12cd8eedee068e8",
+      "category": "grid",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:grid",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/grid_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_grid",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 31.503286361694336
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_5e8d7cbd84",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_grid_90a78e51"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__hazelnut__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/hazelnut/model.pt",
+      "checkpoint_sha256": "679b3ba2a783604c25feae488f4e2fdd8dd3519b9d629eb7effe7205647461d1",
+      "category": "hazelnut",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:hazelnut",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/hazelnut_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_hazelnut",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 45.21474838256836
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_c22d49a134",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_hazelnut_35001795"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__leather__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/leather/model.pt",
+      "checkpoint_sha256": "4dfd30d328d654c8e64ceacd94d5662330dc224c89f3ad33197e5283ff4abde4",
+      "category": "leather",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:leather",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/leather_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_leather",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 27.492919921875
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_2c32ac13ae",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_leather_6b4dd78c"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__metal_nut__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/metal_nut/model.pt",
+      "checkpoint_sha256": "202b3e3d893013d7028dd83cb88481f73ea132fb549a69baca3d2de619c5a52a",
+      "category": "metal_nut",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:metal_nut",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/metal_nut_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_metal_nut",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 40.356327056884766
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_60457443de",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_metal_nut_0acaf982"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__pill__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/pill/model.pt",
+      "checkpoint_sha256": "6c33ebbee940f3a46fa619352a555befce0b021175e78ea829805aa4bddc2c48",
+      "category": "pill",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:pill",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/pill_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_pill",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 37.67900466918945
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_7698587074",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_pill_5a092b15"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__screw__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/screw/model.pt",
+      "checkpoint_sha256": "a2083cadb156c18fd4eeaf6fa507a83becf788fbd497a899d50e4bb78eca5e05",
+      "category": "screw",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:screw",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/screw_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_screw",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 33.21600341796875
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_3eb372e304",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_screw_70a85761"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__tile__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/tile/model.pt",
+      "checkpoint_sha256": "ab242b3481108efd9d8b6ef171dbcdad6a367a729db14c7e8b96e348715e8ade",
+      "category": "tile",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:tile",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/tile_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_tile",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 35.75857162475586
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_d938f27be7",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_tile_6ec97859"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__toothbrush__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/toothbrush/model.pt",
+      "checkpoint_sha256": "18324b331188ee51da9628bd865c04eced056f36a396d2733a8863b147a21cdd",
+      "category": "toothbrush",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:toothbrush",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": null,
+        "artifact_id": null,
+        "eligibility": "NOT_CALIBRATABLE_AT_TARGET_ALPHA"
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "NOT_CALIBRATABLE_AT_TARGET_ALPHA",
+      "operating_point_evaluation_policy": "BLOCKED_NOT_CALIBRATABLE_AT_TARGET_ALPHA",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_9e96160c64",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_toothbrush_105228b6"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE_THRESHOLD_FREE_ONLY"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__transistor__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/transistor/model.pt",
+      "checkpoint_sha256": "e1789a50cdd73447d8dd3032abcad6a4a70e2b08c8c435e011132bf478d8a266",
+      "category": "transistor",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:transistor",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/transistor_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_transistor",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 39.271636962890625
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_6ba74c6389",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_transistor_ffa917a4"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__wood__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/wood/model.pt",
+      "checkpoint_sha256": "10612669b6a6fedb1355b784ae8a8c0d8a3e909a93fe308fe01fc25c68b9416a",
+      "category": "wood",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:wood",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/wood_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_wood",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 34.840423583984375
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_8f3ff7a1d4",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_wood_aeb0972d"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    },
+    {
+      "model_id": "phase6c_rev1__patchcore_a2__zipper__v1",
+      "model_family": "patchcore",
+      "architecture": "Patchcore(wide_resnet50_2; layers=[layer2,layer3])",
+      "model_version": "phase6c_a2_v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/zipper/model.pt",
+      "checkpoint_sha256": "44e4ebd9543fcedee3f89ece2adb1b810a4ff580ebd44facef8eb65e61179221",
+      "category": "zipper",
+      "num_classes": 2,
+      "dataset_id": "phase6a_rev1:patchcore_a2:zipper",
+      "dataset_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "training_split": "train_normal",
+      "calibration_split": "cal_val_normal",
+      "evaluation_split": "official_test",
+      "training_seed": 42,
+      "input_resolution": "256x256",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "class_mapping_hash": "01954b6580b8e87c0adcdeb8d99fcc98346552981587821580febdbe679f409b",
+      "scaler_reference": {
+        "path": null,
+        "eligibility": "NO_MINMAX_OR_ROBUST_SCALER"
+      },
+      "threshold_reference": {
+        "path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/zipper_threshold.json",
+        "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_zipper",
+        "eligibility": "CALIBRATED_NORMAL_ONLY",
+        "threshold_value": 27.089702606201172
+      },
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "calibration_status": "CALIBRATED_NORMAL_ONLY",
+      "operating_point_evaluation_policy": "APPROVED_NORMAL_ONLY_CONFORMAL_THRESHOLD",
+      "training_provenance": {
+        "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+        "selection_record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_831007a25a",
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_zipper_698c0a1f"
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "protocol_eligibility": {
+        "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": "ELIGIBLE"
+      },
+      "creation_timestamp": "2026-11-30T05:50:11+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121",
+        "anomalib": "2.5.0"
+      }
+    }
+  ],
+  "thresholds": [
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_bottle",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/bottle_threshold.json",
+      "artifact_sha256": "57d54f5698fff6578c33d83db346695987ac7ce9d8ea003cf1c4138414a79165",
+      "category": "bottle",
+      "model_id": "phase6c_rev1__patchcore_a2__bottle__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "0ad3941080d5ad49b2cd971f699b64e8502e7ed75596d157f749616c2664cefb",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_bottle_613de0a4",
+        "calibration_record_sha256": "cade94461d2fffb7bcb465fa2318887ed3d96a29afc52430fbf3e7437e378d67",
+        "n_cal_normal": 42,
+        "order_statistic_k": 41,
+        "decision_rule": "score > threshold",
+        "threshold_value": 31.559677124023438
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_cable",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/cable_threshold.json",
+      "artifact_sha256": "0f2084fd4cd55088a97289cef4dc76a70ae38f6f91d0dccceaf32ef36e8c9cb9",
+      "category": "cable",
+      "model_id": "phase6c_rev1__patchcore_a2__cable__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "4a9d55e971892c7adc09feca12d1dc794e62c16a5f1e82fd17f99fe4efcad582",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_cable_704148f9",
+        "calibration_record_sha256": "bdedde61083b416a0cc649d0669177bc673bd14a80f2a449e6955d26461b0dfe",
+        "n_cal_normal": 45,
+        "order_statistic_k": 44,
+        "decision_rule": "score > threshold",
+        "threshold_value": 44.995216369628906
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_capsule",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/capsule_threshold.json",
+      "artifact_sha256": "4b303a48747c7b0540042aae5fd3529766e5f92d09278899101a54833ed6c579",
+      "category": "capsule",
+      "model_id": "phase6c_rev1__patchcore_a2__capsule__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "4d21d514d1e9004d015f380cd544b38e711a8cc093537b306f963d64323549c5",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_capsule_29ef85b9",
+        "calibration_record_sha256": "6bae83178198aa69b0d2f58589e40daae407fcdfa37842c838db0d4064351c20",
+        "n_cal_normal": 44,
+        "order_statistic_k": 43,
+        "decision_rule": "score > threshold",
+        "threshold_value": 34.7074089050293
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_carpet",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/carpet_threshold.json",
+      "artifact_sha256": "acd65246e5ea181618365124e9c2ae567e9889696d6078d68cf73916efc82d2a",
+      "category": "carpet",
+      "model_id": "phase6c_rev1__patchcore_a2__carpet__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "42b760ece2db29453390da117c62933641f8939ccd51b5358403ff37e14ce011",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_carpet_a5b0e98d",
+        "calibration_record_sha256": "1e3f24d0577a7192fd6b642226e316ed75241bc36233ec56ca3c05548c5164ce",
+        "n_cal_normal": 56,
+        "order_statistic_k": 55,
+        "decision_rule": "score > threshold",
+        "threshold_value": 28.837743759155273
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_grid",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/grid_threshold.json",
+      "artifact_sha256": "1862d28d1021c6c95909a6bb41bcd432b773becd8d0084eadfbe95597db971ae",
+      "category": "grid",
+      "model_id": "phase6c_rev1__patchcore_a2__grid__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "7829163fcf0fb40ca621afb4a7f69e7c68bc34ad71f80e94f12cd8eedee068e8",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_grid_90a78e51",
+        "calibration_record_sha256": "55df5e9efcbef2484067d4d22b85dbdbb61d8b4ad63bb894731de8fd43a12e28",
+        "n_cal_normal": 53,
+        "order_statistic_k": 52,
+        "decision_rule": "score > threshold",
+        "threshold_value": 31.503286361694336
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_hazelnut",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/hazelnut_threshold.json",
+      "artifact_sha256": "43d2abb9a361ce5197a3d5745885c90046c206c9c3a7be70d6a8099dcfe706d3",
+      "category": "hazelnut",
+      "model_id": "phase6c_rev1__patchcore_a2__hazelnut__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "679b3ba2a783604c25feae488f4e2fdd8dd3519b9d629eb7effe7205647461d1",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_hazelnut_35001795",
+        "calibration_record_sha256": "f07f8bccafc895460afb9e483c3ef2a80dcf3ef6e95379eb8b64988776c86237",
+        "n_cal_normal": 78,
+        "order_statistic_k": 76,
+        "decision_rule": "score > threshold",
+        "threshold_value": 45.21474838256836
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_leather",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/leather_threshold.json",
+      "artifact_sha256": "4a6f74fb80e6141f2a39e4d553e7a486169777cf338a5713dbaa9014b5476075",
+      "category": "leather",
+      "model_id": "phase6c_rev1__patchcore_a2__leather__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "4dfd30d328d654c8e64ceacd94d5662330dc224c89f3ad33197e5283ff4abde4",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_leather_6b4dd78c",
+        "calibration_record_sha256": "dd5a1a00e4e071b29c2eaa166f3d3acfc478438da7f057cdec6c396a34ff1104",
+        "n_cal_normal": 49,
+        "order_statistic_k": 48,
+        "decision_rule": "score > threshold",
+        "threshold_value": 27.492919921875
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_metal_nut",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/metal_nut_threshold.json",
+      "artifact_sha256": "a03f77de12aba19f3cb307e6c7213059c966c6d63c49869b70d009a42e01d72b",
+      "category": "metal_nut",
+      "model_id": "phase6c_rev1__patchcore_a2__metal_nut__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "202b3e3d893013d7028dd83cb88481f73ea132fb549a69baca3d2de619c5a52a",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_metal_nut_0acaf982",
+        "calibration_record_sha256": "95bcd1134a48eb69ea6636abfce70f5b4b5516429d98e54fa0797a1d7f0c788f",
+        "n_cal_normal": 44,
+        "order_statistic_k": 43,
+        "decision_rule": "score > threshold",
+        "threshold_value": 40.356327056884766
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_pill",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/pill_threshold.json",
+      "artifact_sha256": "17143edac61f5ad188fe1f9e463e9e571fd1625d92156c854a10614a37cc2c88",
+      "category": "pill",
+      "model_id": "phase6c_rev1__patchcore_a2__pill__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "6c33ebbee940f3a46fa619352a555befce0b021175e78ea829805aa4bddc2c48",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_pill_5a092b15",
+        "calibration_record_sha256": "3ea6ed0beb23d445a2f23a54c98399d041f1bff04e03245d2776b4b11f8ebc17",
+        "n_cal_normal": 53,
+        "order_statistic_k": 52,
+        "decision_rule": "score > threshold",
+        "threshold_value": 37.67900466918945
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_screw",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/screw_threshold.json",
+      "artifact_sha256": "35d8d9f55edb20a321d5d512aa51a82ca487fb783bbc9990d360c1bab12c49f1",
+      "category": "screw",
+      "model_id": "phase6c_rev1__patchcore_a2__screw__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "a2083cadb156c18fd4eeaf6fa507a83becf788fbd497a899d50e4bb78eca5e05",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_screw_70a85761",
+        "calibration_record_sha256": "06a40df01d88ef2db55098e88808c8767abe30b46e1521a2b35315f7b6e24a43",
+        "n_cal_normal": 64,
+        "order_statistic_k": 62,
+        "decision_rule": "score > threshold",
+        "threshold_value": 33.21600341796875
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_tile",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/tile_threshold.json",
+      "artifact_sha256": "1ac700387c1b4cf695eb004c984fb255234ab22b99fefb766b0735a8a3b223b8",
+      "category": "tile",
+      "model_id": "phase6c_rev1__patchcore_a2__tile__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "ab242b3481108efd9d8b6ef171dbcdad6a367a729db14c7e8b96e348715e8ade",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_tile_6ec97859",
+        "calibration_record_sha256": "5cab76bbe7e5433531a46e6e656820ce159ac4df2e231bbfa6688107d7adc9a0",
+        "n_cal_normal": 46,
+        "order_statistic_k": 45,
+        "decision_rule": "score > threshold",
+        "threshold_value": 35.75857162475586
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_transistor",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/transistor_threshold.json",
+      "artifact_sha256": "4cee1ad37caa5c23a4c9b6a13793a1e5c10e0c8043fc37a0c38369eca63ff1de",
+      "category": "transistor",
+      "model_id": "phase6c_rev1__patchcore_a2__transistor__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "e1789a50cdd73447d8dd3032abcad6a4a70e2b08c8c435e011132bf478d8a266",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_transistor_ffa917a4",
+        "calibration_record_sha256": "8ccb4083fe3d2963fbd6aaac144a973e22db56532a4a0f7b681fde7059b88214",
+        "n_cal_normal": 43,
+        "order_statistic_k": 42,
+        "decision_rule": "score > threshold",
+        "threshold_value": 39.271636962890625
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_wood",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/wood_threshold.json",
+      "artifact_sha256": "02c49e4c58daa167ecafcafeaacc6afddf9aaaa61615186ebf1717b4dc34dbcf",
+      "category": "wood",
+      "model_id": "phase6c_rev1__patchcore_a2__wood__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "10612669b6a6fedb1355b784ae8a8c0d8a3e909a93fe308fe01fc25c68b9416a",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_wood_aeb0972d",
+        "calibration_record_sha256": "772e165f438c9ef3e7bcd88d8fe1218c1e8cb89726d620aa408d09b1067850c4",
+        "n_cal_normal": 49,
+        "order_statistic_k": 48,
+        "decision_rule": "score > threshold",
+        "threshold_value": 34.840423583984375
+      }
+    },
+    {
+      "artifact_id": "thresh_phase6c_patchcore_a2_normal_cal_v1_zipper",
+      "artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/zipper_threshold.json",
+      "artifact_sha256": "52270b5a72d3a7e566a7d2db698bf20870cce48388367fd45376c852186de32f",
+      "category": "zipper",
+      "model_id": "phase6c_rev1__patchcore_a2__zipper__v1",
+      "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+      "calibration_manifest_hash": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+      "target_normal_false_reject_rate": 0.05,
+      "training_model_sha256": "44e4ebd9543fcedee3f89ece2adb1b810a4ff580ebd44facef8eb65e61179221",
+      "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+      "creation_metadata": {
+        "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_zipper_698c0a1f",
+        "calibration_record_sha256": "08eebdf08e09325858830ebd9d8f43bfc1e49d3f7ad4a940b991acb07cad756b",
+        "n_cal_normal": 48,
+        "order_statistic_k": 47,
+        "decision_rule": "score > threshold",
+        "threshold_value": 27.089702606201172
+      }
+    }
+  ],
+  "scalers": []
+}

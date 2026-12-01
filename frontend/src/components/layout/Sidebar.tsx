@@ -61,6 +61,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
             <NavLink
               key={item.id}
               to={item.href}
+              onClick={() => onMobileClose?.()}
               className={({ isActive }) =>
                 cn(
                   'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-all duration-200',

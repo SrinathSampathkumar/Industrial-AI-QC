@@ -1,0 +1,39 @@
+{
+  "schema_version": "phase6a.revision1.reproducibility.v1",
+  "generated_at_utc": "2026-11-25T12:29:10+00:00",
+  "python_version": "3.12.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "package_versions": {
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.0",
+    "PyYAML": "6.0.3",
+    "ultralytics": "8.4.84"
+  },
+  "inputs_sha256": {
+    "phase4_dataset_manifest.csv": "6b7aea60f7fd41f9ee289ff1bb32d614d1cab42aede4a6a021460353f5cc7f2f",
+    "phase4_dataset_inventory.csv": "8b86f8ffc8e4ca1cca7305b7384a7a677313fdb5e5793c3cd2e8d43c063f1f3e",
+    "phase6A_image_lineage.csv": "080d74f015d347186a47588813820b97249fb8514ce1c297322ade02f5f57d99",
+    "phase6A_protocol_a_official_mvtec_reference.csv": "c40429e093d0fc8c5bafdb11d89a99ca4050f7faaae9f1f844d17c8d66e61d4d",
+    "phase6A_protocol_b_custom_csdei_v1.csv": "cebc441bc2e64c4cec8c373aa24384cffcc9b24cbbaa5d8d4c58d00e74b26299",
+    "phase6A_rare_class_feasibility.csv": "b48a73483c4eca260a365eb1c90fd0f2ea61d7b3da8297d8e850a3143fa9ff10"
+  },
+  "builder_script": {
+    "path": "experiments/csdei_v1/phase6A_revision1/build_phase6a_revision1.py",
+    "sha256": "a3f5a555d4121157f679f0ed4a8abf0b8e78f3cced06569ea477c44f6c2fceef"
+  },
+  "dataset_inventory_root_digest_hash": "e25b3686c693890931ab400f28d1e05516274fb6c457c4d063d334f4c2923ebb",
+  "split_parameters": {
+    "random_seed": 42,
+    "protocol_a2_algorithm": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) over train/good (fold 0 -> 726 cal_val, folds 1-4 -> 2,903 train)",
+    "protocol_b_algorithm": "Preserved exact Phase 6A 3,656 / 1,214 / 484 image-disjoint assignments (StratifiedGroupKFold n_splits=5, seed=42; test/good 50/50 split between cal_val and test)",
+    "bbox_float_tolerance": 1e-06
+  },
+  "ultralytics_background_verification": {
+    "verified": true,
+    "evidence": "ultralytics==8.4.84: venv/Lib/site-packages/ultralytics/data/utils.py (verify_image_label: ne=1 empty, nm=1 missing -> np.zeros((0, 5))) and dataset.py (cache_labels: retains im_file as '{nm + ne} backgrounds')"
+  }
+}

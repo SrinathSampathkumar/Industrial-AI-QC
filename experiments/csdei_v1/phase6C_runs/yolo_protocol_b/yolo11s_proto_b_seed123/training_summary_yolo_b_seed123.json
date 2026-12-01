@@ -1,0 +1,338 @@
+{
+  "status": "TRAINING_AND_RUN_REGISTRY_COMPLETE",
+  "runner": "phase6c_revision5_1.resume_yolo_protocol_b_seed123_v5_1",
+  "runner_sha256": "563a55b13c2cf2e97861d2ed8b1900afdcfbeb9f81f871c9bf13403479e32553",
+  "materializer_version": "phase6c_revision5.non_destructive_materializer_v5",
+  "materializer_sha256": "9a7ab8013eb6d0ed2759aa1a61a6cd197bacb17e20dd629f6aaad4c61c8b9e92",
+  "rev2_preserved_sha256": "75012d8869116a0d5b3c0b07f1c8abf2d5fdc81c1b393a0cf0504b80b56bee2c",
+  "rev4_preserved_sha256": "afa92791c4a548f19b298c4d4a6d6d80446983300c78b8b6713403ff584c72af",
+  "rev5_preserved_sha256": "2d5e3ee8b0c2dbabd74040cc25b0479a78d872701ee1ad6338ccd1afaeae0a62",
+  "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+  "protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+  "seed": 123,
+  "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "pinned_baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "config_sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+  "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+  "manifest_summary": {
+    "allowlist_key": "YOLO_PROTOCOL_B",
+    "protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+    "source_manifest_relpath": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+    "source_manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+    "header_columns": [
+      "protocol",
+      "split_claim",
+      "test_claim",
+      "physical_specimen_identity_status",
+      "source_image_id",
+      "exact_file_id",
+      "pixel_equiv_id",
+      "relative_path",
+      "sha256",
+      "pixel_sha256",
+      "category",
+      "defect_class",
+      "original_mvtec_split",
+      "csdei_v1_split",
+      "historical_exposure_status",
+      "eligible_patchcore_normal_train",
+      "eligible_patchcore_cal_val",
+      "eligible_yolo_train",
+      "eligible_yolo_val",
+      "eligible_final_eval",
+      "mask_available",
+      "yolo_label_available",
+      "yolo_label_valid",
+      "yolo_training_ready",
+      "provenance_status"
+    ],
+    "schema_variant": "YOLO_PROTOCOL_B_CSDEI_SPLIT_SCHEMA",
+    "total_rows": 5354,
+    "train_count": 3656,
+    "cal_val_count": 1214,
+    "test_count": 484,
+    "categories": [
+      "bottle",
+      "cable",
+      "capsule",
+      "carpet",
+      "grid",
+      "hazelnut",
+      "leather",
+      "metal_nut",
+      "pill",
+      "screw",
+      "tile",
+      "toothbrush",
+      "transistor",
+      "wood",
+      "zipper"
+    ]
+  },
+  "workspace_verification": {
+    "status": "WORKSPACE_FULL_REVALIDATION_PASS",
+    "allowlist_key": "YOLO_PROTOCOL_B",
+    "verified_file_count": 9505,
+    "train_images": 3656,
+    "cal_images": 1214,
+    "label_files": 4635
+  },
+  "preflight": {
+    "status": "RESUME_SEED123_PREFLIGHT_PASS",
+    "allowlist_key": "YOLO_PROTOCOL_B",
+    "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+    "protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+    "seed": 123,
+    "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+    "seed_gate": {
+      "gate": "SEED_REPLICATION_GATE",
+      "status": "AUTHORIZED",
+      "target_seed": 123,
+      "seed42_experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+      "seed42_model_id": "phase6c_rev1__yolo11s_proto_b__seed42__v1",
+      "seed42_checkpoint_sha256": "a133166da78756dbacc4d8d770e4ac12903a856e1671a0530fe68dade8b38d46",
+      "seed42_selection_record_sha256": "318db56a0e48078a2226a3014b06d28807f2fb3c137e890303036c50ada49720",
+      "approved_by": "Human_Project_Owner",
+      "approved_at_utc": "2026-11-27T08:04:29+00:00"
+    },
+    "cache_handling": {
+      "schema_version": "phase6c_revision5.yolo_cache_archive.v1",
+      "recorded_at_utc": "2026-11-28T07:25:53+00:00",
+      "archived_caches": [
+        {
+          "workspace_relpath": "labels/cal_val.cache",
+          "archived_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/_ultralytics_cache_archive_resume_ep78/cal_val.cache",
+          "sha256": "95d75eb2c665a4c51a01441e5e670e89d452383181ac04ff0fb35152b6e34776",
+          "bytes": 322772,
+          "n_entries": 1214,
+          "corrupt_count": 0,
+          "test_paths_found": 0
+        },
+        {
+          "workspace_relpath": "labels/train.cache",
+          "archived_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/_ultralytics_cache_archive_resume_ep78/train.cache",
+          "sha256": "df68845e60e83519f3af4ac6067897d51946c17d0da5fb570b9b94a93f164825",
+          "bytes": 981191,
+          "n_entries": 3656,
+          "corrupt_count": 0,
+          "test_paths_found": 0
+        }
+      ],
+      "post_archive_workspace_verification": {
+        "status": "WORKSPACE_FULL_REVALIDATION_PASS",
+        "allowlist_key": "YOLO_PROTOCOL_B",
+        "verified_file_count": 9505,
+        "train_images": 3656,
+        "cal_images": 1214,
+        "label_files": 4635
+      }
+    },
+    "workspace_verification": {
+      "status": "WORKSPACE_FULL_REVALIDATION_PASS",
+      "allowlist_key": "YOLO_PROTOCOL_B",
+      "verified_file_count": 9505,
+      "train_images": 3656,
+      "cal_images": 1214,
+      "label_files": 4635
+    },
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "free_vram_mb": 3305.7,
+    "avail_ram_gb": 5.746,
+    "effective_min_avail_ram_gb": 4.0,
+    "free_disk_gb": 138.45,
+    "real_cuda_tensor_op_checksum": -7385.7227
+  },
+  "resumed_from_checkpoint": {
+    "pre_resume_checkpoint": {
+      "last_pt": "C:/PROJECTS/Industrial-AI-QC/experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/last.pt",
+      "last_pt_sha256": "47c8ed35b3a2db557fa04b0e726930594cd2d2bbaff655393e7276374fe201b6",
+      "best_pt": "C:/PROJECTS/Industrial-AI-QC/experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/best.pt",
+      "best_pt_sha256": "fd6d6f396a945c52bca65868befc853ee475858c232bc74c1ee9e3530d24ac56",
+      "saved_epoch_0idx": 77,
+      "completed_epochs": 78,
+      "next_resume_epoch_1idx": 79,
+      "total_epochs": 120,
+      "best_fitness": 0.46223,
+      "ema_updates": 5037,
+      "optimizer_state_entries": 255,
+      "optimizer_param_groups": [
+        {
+          "lr": 3.710976192875337e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "weight_decay": 0.0005,
+          "param_group": "weight",
+          "eps": 1e-08,
+          "amsgrad": false,
+          "foreach": null,
+          "maximize": false,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "initial_lr": 0.00013
+        },
+        {
+          "lr": 3.710976192875337e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "weight_decay": 0.0,
+          "param_group": "bn",
+          "eps": 1e-08,
+          "amsgrad": false,
+          "foreach": null,
+          "maximize": false,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "initial_lr": 0.00013
+        },
+        {
+          "lr": 3.710976192875337e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "weight_decay": 0.0,
+          "param_group": "bias",
+          "eps": 1e-08,
+          "amsgrad": false,
+          "foreach": null,
+          "maximize": false,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "initial_lr": 0.00013
+        }
+      ],
+      "scaler_state": {
+        "scale": 32.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 943
+      },
+      "rng_state_saved_in_ckpt": false,
+      "early_stopping_state_saved_in_ckpt": false,
+      "scheduler_state_deterministic_from_epoch": true,
+      "verified_nc": 73
+    },
+    "trainer_resume_state": {
+      "pretrain_routine_verified": true,
+      "trainer_head_nc": 73,
+      "trainer_yaml_nc": 73,
+      "trainer_start_epoch_0idx": 78,
+      "trainer_start_epoch_1idx": 79,
+      "trainer_best_fitness_restored": 0.46223,
+      "scheduler_last_epoch_before_step": 77,
+      "trainer_train_images": 3656,
+      "trainer_val_images": 1214,
+      "resolved_optimizer": "AdamW",
+      "resolved_param_groups": [
+        {
+          "lr": 3.710976192875337e-05,
+          "initial_lr": 0.00013,
+          "weight_decay": 0.0005
+        },
+        {
+          "lr": 3.710976192875337e-05,
+          "initial_lr": 0.00013,
+          "weight_decay": 0.0
+        },
+        {
+          "lr": 3.710976192875337e-05,
+          "initial_lr": 0.00013,
+          "weight_decay": 0.0
+        }
+      ]
+    }
+  },
+  "started_at_utc": "2026-11-28T07:25:53+00:00",
+  "completed_at_utc": "2026-11-28T10:54:54+00:00",
+  "resumed_segment_wall_seconds": 12540.39,
+  "epochs_completed": 120,
+  "best_epoch": 95,
+  "best_epoch_csv_metrics": {
+    "epoch": "95",
+    "time": "5270.15",
+    "train/box_loss": "0.69602",
+    "train/cls_loss": "0.66767",
+    "train/dfl_loss": "0.83788",
+    "metrics/precision(B)": "0.56529",
+    "metrics/recall(B)": "0.75729",
+    "metrics/mAP50(B)": "0.70543",
+    "metrics/mAP50-95(B)": "0.47526",
+    "val/box_loss": "0.4375",
+    "val/cls_loss": "0.54917",
+    "val/dfl_loss": "0.48083",
+    "lr/pg0": "1.4601e-05",
+    "lr/pg1": "1.4601e-05",
+    "lr/pg2": "1.4601e-05"
+  },
+  "final_epoch_csv_metrics": {
+    "epoch": "120",
+    "time": "12400.5",
+    "train/box_loss": "0.46416",
+    "train/cls_loss": "0.38885",
+    "train/dfl_loss": "0.61902",
+    "metrics/precision(B)": "0.67912",
+    "metrics/recall(B)": "0.63922",
+    "metrics/mAP50(B)": "0.68776",
+    "metrics/mAP50-95(B)": "0.46161",
+    "val/box_loss": "0.44677",
+    "val/cls_loss": "0.56153",
+    "val/dfl_loss": "0.50008",
+    "lr/pg0": "1.52252e-07",
+    "lr/pg1": "1.52252e-07",
+    "lr/pg2": "1.52252e-07"
+  },
+  "cal_val_metrics": {
+    "val/precision(B)": 0.5949926333567876,
+    "val/recall(B)": 0.7592884548475808,
+    "val/mAP50(B)": 0.71118209914489,
+    "val/mAP50-95(B)": 0.47743625845097204
+  },
+  "model_id": "phase6c_rev1__yolo11s_proto_b__seed123__v1",
+  "best_checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/best.pt",
+  "best_checkpoint_sha256": "c3065e4bf850e5f1c14ed723a6fba00fa2e8c72c720b17c0c564fbd8d4a35f38",
+  "last_checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/last.pt",
+  "last_checkpoint_sha256": "b6948e3d8d5230a5f23c516af5739e1397ed461296a62e7ef4b301513954a9b5",
+  "selection_record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_37fecf2535",
+  "selection_record_sha256": "93fb762d861fd5a7b56fb98b2d5a07d16f3eef47272d4cc3b05fa14b42a5b09e",
+  "run_registry_path": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_yolo11s_protocol_b_clean_v1_seed123_run_registry.json",
+  "hardware_telemetry": {
+    "avail_ram_before_gb": 5.59,
+    "avail_ram_after_gb": 4.526,
+    "total_ram_gb": 15.649,
+    "min_avail_ram_during_gb": 3.382,
+    "peak_vram_allocated_mb": 1204.91,
+    "disk_before_gb": 138.45,
+    "disk_after_gb": 138.94,
+    "nvidia_smi_before": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "gpu_util_pct": 0.0,
+      "mem_util_pct": 0.0,
+      "vram_used_mib": 103.0,
+      "vram_free_mib": 3860.0,
+      "vram_total_mib": 4096.0,
+      "temp_c": 54.0,
+      "power_draw_w": 9.32
+    },
+    "nvidia_smi_after": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "gpu_util_pct": 0.0,
+      "mem_util_pct": 0.0,
+      "vram_used_mib": 1665.0,
+      "vram_free_mib": 2298.0,
+      "vram_total_mib": 4096.0,
+      "temp_c": 62.0,
+      "power_draw_w": 10.61
+    },
+    "resumed_epoch_samples_count": 43,
+    "live_telemetry_jsonl": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/epoch_telemetry_seed123_v5_1.jsonl"
+  },
+  "test_split_accessed": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "phase6c_revision3.checkpoint_selection_record.v1",
+  "record_id": "sel_phase6c_patchcore_a2_normal_cal_v1_ac815b290f",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "model_id": "phase6c_rev1__patchcore_a2__carpet__v1",
+  "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/carpet/model.pt",
+  "checkpoint_sha256": "42b760ece2db29453390da117c62933641f8939ccd51b5358403ff37e14ce011",
+  "config_sha256": "d2d8d3cbf1f33f8c86cd4ebb4110f3cb5c2d84e2e8d5b04c94c618add18ec331",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "selection_metric": "cal_val/normal_only_conformal_alpha_0.05",
+  "selection_value": 0.017857142857142856,
+  "best_epoch": 0,
+  "cal_val_status": "COMPLETED_CAL_VAL",
+  "cal_val_result_artifact_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/carpet/cal_val_scores.json",
+  "cal_val_result_artifact_sha256": "0d000c06c1cf4926103c90558d3fd109e28ad0f003b088c40469a6aa2cf28366",
+  "calibration_record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_carpet_a5b0e98d",
+  "calibration_record_sha256": "1e3f24d0577a7192fd6b642226e316ed75241bc36233ec56ca3c05548c5164ce",
+  "created_at_utc": "2026-11-26T06:21:01+00:00",
+  "record_sha256": "896416d4c56a257a2e83d711ff6888974d75cad4377c033a320f7e4e2f930cb1"
+}

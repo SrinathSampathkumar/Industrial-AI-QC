@@ -3,12 +3,14 @@ import { useNavigate } from 'react-router-dom'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Search, LayoutDashboard, History, FileText, Activity, Settings, Scan, Moon, Sun } from 'lucide-react'
 import { useThemeStore, applyThemeClass } from '@/store/theme-store'
+import { useSettingsStore } from '@/store/settings'
 
 export function CommandPalette() {
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState('')
   const navigate = useNavigate()
   const { mode, setMode } = useThemeStore()
+  const updateSettings = useSettingsStore((s) => s.updateSettings)
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -30,6 +32,7 @@ export function CommandPalette() {
     const nextMode = mode === 'dark' ? 'light' : 'dark'
     setMode(nextMode)
     applyThemeClass(nextMode)
+    updateSettings({ theme: nextMode })
   }
 
   const actions = [

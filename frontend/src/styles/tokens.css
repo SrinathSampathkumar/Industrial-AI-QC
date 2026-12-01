@@ -1,14 +1,15 @@
 /* Industrial AI QC — design tokens (PRD Part 5) */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
   --surface-base: #fafafa;
   --surface-card: #ffffff;
+  --surface-subtle: #f4f4f5;
   --ink-primary: #09090b;
   --ink-secondary: #71717a;
   --line-border: #e4e4e7;
   --accent-industrial: #000000;
+  --accent-industrial-foreground: #ffffff;
+  --brand-primary: #2563eb;
   --status-pass: #16a34a;
   --status-fail: #dc2626;
   --status-warning: #ea580c;
@@ -28,10 +29,13 @@
 .dark {
   --surface-base: #09090b;
   --surface-card: #18181b;
+  --surface-subtle: #27272a;
   --ink-primary: #fafafa;
   --ink-secondary: #a1a1aa;
   --line-border: #27272a;
   --accent-industrial: #ffffff;
+  --accent-industrial-foreground: #09090b;
+  --brand-primary: #60a5fa;
   --status-pass: #22c55e;
   --status-fail: #ef4444;
   --status-warning: #f97316;

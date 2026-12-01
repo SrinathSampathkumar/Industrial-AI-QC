@@ -1,0 +1,315 @@
+{
+  "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+  "completed_count": 15,
+  "resumed_categories": [
+    {
+      "completed_out_of_15": "5/15",
+      "category": "grid",
+      "training_image_count": 264,
+      "model_id": "phase6c_rev1__patchcore_a1__grid__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/grid/model.pt",
+      "checkpoint_sha256": "010d7c4d1e522d6a0baf58d037c807d4e10b09fb33a7df40f78c0cf3ee41e077",
+      "memory_bank_shape": [
+        27033,
+        1536
+      ],
+      "duration_seconds": 2959.34,
+      "avail_ram_after_gb": 5.519,
+      "min_avail_ram_during_gb": 4.784,
+      "peak_system_ram_used_gb": 10.865,
+      "peak_vram_mb": 3265.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 29.0,
+        "mem_util_pct": 1.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 66.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 5,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "6/15",
+      "category": "hazelnut",
+      "training_image_count": 391,
+      "model_id": "phase6c_rev1__patchcore_a1__hazelnut__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/hazelnut/model.pt",
+      "checkpoint_sha256": "953acca8ef3c03df837b6bb5a11a7857b1348a0dc142675410a837e757b48853",
+      "memory_bank_shape": [
+        40038,
+        1536
+      ],
+      "duration_seconds": 8758.75,
+      "avail_ram_after_gb": 5.276,
+      "min_avail_ram_during_gb": 5.247,
+      "peak_system_ram_used_gb": 10.402,
+      "peak_vram_mb": 4789.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 19.0,
+        "mem_util_pct": 0.0,
+        "vram_used_mib": 85.0,
+        "vram_free_mib": 3878.0,
+        "temp_c": 59.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 6,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "7/15",
+      "category": "leather",
+      "training_image_count": 245,
+      "model_id": "phase6c_rev1__patchcore_a1__leather__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/leather/model.pt",
+      "checkpoint_sha256": "d24b44d2b18854b3b985052bd5cdff4435728e25532eb70a616d50e7e671446d",
+      "memory_bank_shape": [
+        25088,
+        1536
+      ],
+      "duration_seconds": 1343.27,
+      "avail_ram_after_gb": 5.781,
+      "min_avail_ram_during_gb": 5.276,
+      "peak_system_ram_used_gb": 10.373,
+      "peak_vram_mb": 3037.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 19.0,
+        "mem_util_pct": 1.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 61.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 7,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "8/15",
+      "category": "metal_nut",
+      "training_image_count": 220,
+      "model_id": "phase6c_rev1__patchcore_a1__metal_nut__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/metal_nut/model.pt",
+      "checkpoint_sha256": "7121124d12f445041e156d727abe6ebbde2990241e01ed591dde2ac3a96979e4",
+      "memory_bank_shape": [
+        22528,
+        1536
+      ],
+      "duration_seconds": 193.88,
+      "avail_ram_after_gb": 5.859,
+      "min_avail_ram_during_gb": 5.641,
+      "peak_system_ram_used_gb": 10.008,
+      "peak_vram_mb": 2737.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 1.0,
+        "mem_util_pct": 0.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 67.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 8,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "9/15",
+      "category": "pill",
+      "training_image_count": 267,
+      "model_id": "phase6c_rev1__patchcore_a1__pill__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/pill/model.pt",
+      "checkpoint_sha256": "9489445466e0100843b03b063def6bdc06b98a1497ae2736dfc28e42b508f6ce",
+      "memory_bank_shape": [
+        27340,
+        1536
+      ],
+      "duration_seconds": 2889.36,
+      "avail_ram_after_gb": 6.006,
+      "min_avail_ram_during_gb": 5.679,
+      "peak_system_ram_used_gb": 9.97,
+      "peak_vram_mb": 3301.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 2.0,
+        "mem_util_pct": 0.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 60.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 9,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "10/15",
+      "category": "screw",
+      "training_image_count": 320,
+      "model_id": "phase6c_rev1__patchcore_a1__screw__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/screw/model.pt",
+      "checkpoint_sha256": "6317a7b1ba490d115dc3a739152dd6f98d31787de65736197c097457cc831a55",
+      "memory_bank_shape": [
+        32768,
+        1536
+      ],
+      "duration_seconds": 10252.35,
+      "avail_ram_after_gb": 5.499,
+      "min_avail_ram_during_gb": 5.666,
+      "peak_system_ram_used_gb": 9.983,
+      "peak_vram_mb": 3937.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 15.0,
+        "mem_util_pct": 1.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 66.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 10,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "11/15",
+      "category": "tile",
+      "training_image_count": 230,
+      "model_id": "phase6c_rev1__patchcore_a1__tile__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/tile/model.pt",
+      "checkpoint_sha256": "4b2df3089a01b39b2c056c8d684b192e6c4d0103f398dfed0279659956edef92",
+      "memory_bank_shape": [
+        23552,
+        1536
+      ],
+      "duration_seconds": 213.1,
+      "avail_ram_after_gb": 5.896,
+      "min_avail_ram_during_gb": 5.494,
+      "peak_system_ram_used_gb": 10.155,
+      "peak_vram_mb": 2857.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 2.0,
+        "mem_util_pct": 0.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 68.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 11,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "12/15",
+      "category": "toothbrush",
+      "training_image_count": 60,
+      "model_id": "phase6c_rev1__patchcore_a1__toothbrush__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/toothbrush/model.pt",
+      "checkpoint_sha256": "ff807624bde61f22cd5a1f4b88f50024753caabbe48f167798f90feb3fe3872c",
+      "memory_bank_shape": [
+        6144,
+        1536
+      ],
+      "duration_seconds": 18.49,
+      "avail_ram_after_gb": 5.729,
+      "min_avail_ram_during_gb": 5.587,
+      "peak_system_ram_used_gb": 10.062,
+      "peak_vram_mb": 817.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 2.0,
+        "mem_util_pct": 0.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 68.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 12,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "13/15",
+      "category": "transistor",
+      "training_image_count": 213,
+      "model_id": "phase6c_rev1__patchcore_a1__transistor__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/transistor/model.pt",
+      "checkpoint_sha256": "2392f3946d899b9d35e72866271871a5c90c3705ff488f0d44416aafc60949ea",
+      "memory_bank_shape": [
+        21811,
+        1536
+      ],
+      "duration_seconds": 184.98,
+      "avail_ram_after_gb": 5.731,
+      "min_avail_ram_during_gb": 5.581,
+      "peak_system_ram_used_gb": 10.068,
+      "peak_vram_mb": 2653.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 2.0,
+        "mem_util_pct": 0.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 69.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 13,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "14/15",
+      "category": "wood",
+      "training_image_count": 247,
+      "model_id": "phase6c_rev1__patchcore_a1__wood__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/wood/model.pt",
+      "checkpoint_sha256": "9e02b9df54c82654a35e8280360065c819c4a0dc4583342af5bf100fb3fff36a",
+      "memory_bank_shape": [
+        25292,
+        1536
+      ],
+      "duration_seconds": 1816.06,
+      "avail_ram_after_gb": 5.764,
+      "min_avail_ram_during_gb": 5.47,
+      "peak_system_ram_used_gb": 10.179,
+      "peak_vram_mb": 3061.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 2.0,
+        "mem_util_pct": 0.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 61.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 14,
+      "status": "COMPLETED"
+    },
+    {
+      "completed_out_of_15": "15/15",
+      "category": "zipper",
+      "training_image_count": 240,
+      "model_id": "phase6c_rev1__patchcore_a1__zipper__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/patchcore_a1/zipper/model.pt",
+      "checkpoint_sha256": "3cd3fbde5b4e614f37daf00818498f3371244f88d06bc97123e6e24f1439b4b3",
+      "memory_bank_shape": [
+        24576,
+        1536
+      ],
+      "duration_seconds": 1382.48,
+      "avail_ram_after_gb": 4.629,
+      "min_avail_ram_during_gb": 4.815,
+      "peak_system_ram_used_gb": 10.834,
+      "peak_vram_mb": 2977.02,
+      "alloc_vram_after_release_mb": 0.0,
+      "nvidia_smi_snapshot": {
+        "gpu_util_pct": 4.0,
+        "mem_util_pct": 1.0,
+        "vram_used_mib": 87.0,
+        "vram_free_mib": 3876.0,
+        "temp_c": 60.0
+      },
+      "checkpoint_saved": true,
+      "registry_verified_count": 15,
+      "status": "COMPLETED"
+    }
+  ],
+  "updated_at_utc": "2026-11-26T04:59:33+00:00"
+}

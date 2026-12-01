@@ -1,0 +1,280 @@
+"""Canonical Model Registry with SHA-256 verification, quarantine & protocol enforcement.
+
+Supports YOLO detection checkpoints, PatchCore anomaly checkpoints/memory banks,
+preprocessing configs, scalers, and thresholds across CLEAN_RESEARCH and LEGACY_DEMO modes.
+Enforces RTX 2050 (4 GB VRAM) on-demand loading and explicit cache eviction.
+"""
+
+from __future__ import annotations
+
+import gc
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+import torch
+
+from scripts.registry.calibration import RuntimeMode
+from scripts.registry.preprocessing import get_preprocessing_config
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_CANONICAL_REGISTRY_PATH = (
+    PROJECT_ROOT / "experiments" / "csdei_v1" / "phase6B" / "canonical_model_registry.json"
+)
+
+BACKUP_PATH_TOKENS = ("_backup_", "backup", ".old")
+
+QUARANTINED_ELIGIBILITIES = {
+    "LEGACY_TEST_TUNED_NOT_ELIGIBLE_FOR_CLEAN_EVALUATION",
+    "LEGACY_TEST_DERIVED_METRICS_CONTAMINATED",
+    "LEGACY_CONTAMINATED_SPLIT_70PCT_VAL_LEAKAGE",
+    "EXCLUDED_BACKUP_ARTIFACT",
+    "UNCERTAIN_ARTIFACT_TOOTHBRUSH_K5_VS_K9_DRIFT",
+}
+
+APPROVED_PROTOCOLS = {
+    "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE": {
+        "train_images": 3629,
+        "cal_images": 0,
+        "test_images": 1725,
+        "threshold_free_only": True,
+    },
+    "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE": {
+        "train_images": 2903,
+        "cal_images": 726,
+        "test_images": 1725,
+        "threshold_free_only": False,
+        "alpha": 0.05,
+    },
+    "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY": {
+        "train_images": 3656,
+        "cal_images": 1214,
+        "test_images": 484,
+        "threshold_free_only": False,
+        "requires_fresh_initialization": True,
+    },
+}
+
+REQUIRED_ENTRY_FIELDS = (
+    "model_id",
+    "model_family",
+    "architecture",
+    "model_version",
+    "checkpoint_path",
+    "checkpoint_sha256",
+    "category",
+    "dataset_id",
+    "dataset_manifest_hash",
+    "split_protocol",
+    "training_split",
+    "calibration_split",
+    "evaluation_split",
+    "training_seed",
+    "input_resolution",
+    "preprocessing_configuration",
+    "class_mapping_hash",
+    "scaler_reference",
+    "threshold_reference",
+    "calibration_method",
+    "training_provenance",
+    "artifact_eligibility",
+    "creation_timestamp",
+    "software_versions",
+)
+
+
+class RegistryIntegrityError(RuntimeError):
+    """Raised when a checkpoint, hash, backup exclusion, or protocol contract fails."""
+
+
+class QuarantinedArtifactError(RegistryIntegrityError):
+    """Raised when a quarantined legacy artifact is requested in CLEAN_RESEARCH mode."""
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def is_backup_artifact_path(path_str: str) -> bool:
+    lowered = path_str.replace("\\", "/").lower()
+    return any(token in lowered for token in BACKUP_PATH_TOKENS)
+
+
+def validate_registry_entry(entry: dict[str, Any]) -> None:
+    missing = [field for field in REQUIRED_ENTRY_FIELDS if field not in entry]
+    if missing:
+        raise RegistryIntegrityError(f"Registry entry missing required fields: {missing}")
+    if not str(entry["model_id"]).strip():
+        raise RegistryIntegrityError("Registry entry has empty model_id")
+    if is_backup_artifact_path(str(entry["checkpoint_path"])):
+        if entry["artifact_eligibility"] != "EXCLUDED_BACKUP_ARTIFACT":
+            raise RegistryIntegrityError(
+                f"Backup path must be marked EXCLUDED_BACKUP_ARTIFACT: {entry['checkpoint_path']}"
+            )
+
+
+class CanonicalModelRegistry:
+    """Unified governance registry enforcing SHA-256 verification and protocol/mode rules."""
+
+    def __init__(
+        self,
+        registry_path: Path | None = None,
+        mode: RuntimeMode | str = RuntimeMode.CLEAN_RESEARCH,
+        project_root: Path | None = None,
+    ) -> None:
+        self.project_root = (project_root or PROJECT_ROOT).resolve()
+        self.registry_path = (registry_path or DEFAULT_CANONICAL_REGISTRY_PATH).resolve()
+        self.mode = RuntimeMode(mode)
+        self._entries: dict[str, dict[str, Any]] = {}
+        self._loaded_models: dict[str, Any] = {}
+        self._load_manifest()
+
+    def _load_manifest(self) -> None:
+        if not self.registry_path.is_file():
+            raise FileNotFoundError(f"Canonical registry manifest not found: {self.registry_path}")
+        raw = json.loads(self.registry_path.read_text(encoding="utf-8"))
+        models = raw.get("models", [])
+        if not isinstance(models, list):
+            raise RegistryIntegrityError("Canonical registry 'models' must be a list")
+        for entry in models:
+            validate_registry_entry(entry)
+            self._entries[str(entry["model_id"])] = entry
+
+    def list_model_ids(self, include_excluded: bool = False) -> list[str]:
+        ids = []
+        for mid, entry in sorted(self._entries.items()):
+            if not include_excluded and is_backup_artifact_path(str(entry["checkpoint_path"])):
+                continue
+            ids.append(mid)
+        return ids
+
+    def get_entry(self, model_id: str) -> dict[str, Any]:
+        if model_id not in self._entries:
+            raise KeyError(f"Model ID '{model_id}' not registered in {self.registry_path}")
+        return dict(self._entries[model_id])
+
+    def resolve_checkpoint(
+        self,
+        model_id: str,
+        *,
+        split_protocol: str | None = None,
+        require_threshold_calibration: bool = False,
+        verify_hash: bool = True,
+    ) -> Path:
+        """Resolve and verify an exact checkpoint path without silent fallback."""
+        entry = self.get_entry(model_id)
+        rel_path = str(entry["checkpoint_path"])
+
+        if is_backup_artifact_path(rel_path):
+            raise RegistryIntegrityError(f"Refusing to load excluded backup artifact: {rel_path}")
+
+        elig = str(entry["artifact_eligibility"])
+        if self.mode == RuntimeMode.CLEAN_RESEARCH:
+            if elig in QUARANTINED_ELIGIBILITIES:
+                raise QuarantinedArtifactError(
+                    f"Artifact '{model_id}' ({elig}) is quarantined and rejected in CLEAN_RESEARCH mode."
+                )
+            if split_protocol is not None:
+                self.validate_protocol_compatibility(
+                    entry,
+                    split_protocol=split_protocol,
+                    require_threshold_calibration=require_threshold_calibration,
+                )
+            # Validate preprocessing configuration exists
+            prep_id = str(entry["preprocessing_configuration"])
+            if prep_id not in {"yolo_ultralytics_letterbox", "N/A"}:
+                get_preprocessing_config(prep_id)
+
+        ckpt_path = self.project_root / rel_path
+        if not ckpt_path.is_file():
+            raise FileNotFoundError(
+                f"Registered checkpoint missing on disk (no fallback allowed): {ckpt_path}"
+            )
+
+        if verify_hash:
+            actual_sha = sha256_file(ckpt_path)
+            expected_sha = str(entry["checkpoint_sha256"])
+            if actual_sha != expected_sha:
+                raise RegistryIntegrityError(
+                    f"SHA-256 mismatch for '{model_id}' ({rel_path}): "
+                    f"expected={expected_sha}, actual={actual_sha}"
+                )
+
+        # Also check scaler / threshold references if threshold-dependent prediction requested
+        if self.mode == RuntimeMode.CLEAN_RESEARCH and require_threshold_calibration:
+            for ref_key in ("threshold_reference", "scaler_reference"):
+                ref = entry.get(ref_key) or {}
+                if isinstance(ref, dict):
+                    ref_elig = str(ref.get("eligibility", ""))
+                    if ref_elig in QUARANTINED_ELIGIBILITIES:
+                        raise QuarantinedArtifactError(
+                            f"'{model_id}' references quarantined {ref_key} ({ref_elig}) in CLEAN_RESEARCH mode."
+                        )
+                    if ref_key == "threshold_reference" and ref_elig == "NOT_CALIBRATABLE_AT_TARGET_ALPHA":
+                        raise RegistryIntegrityError(
+                            f"'{model_id}' is NOT_CALIBRATABLE_AT_TARGET_ALPHA and cannot run threshold-dependent inference."
+                        )
+
+        return ckpt_path
+
+    def validate_protocol_compatibility(
+        self,
+        entry: dict[str, Any],
+        *,
+        split_protocol: str,
+        require_threshold_calibration: bool = False,
+    ) -> None:
+        if split_protocol not in APPROVED_PROTOCOLS:
+            raise RegistryIntegrityError(f"Unapproved split protocol: '{split_protocol}'")
+        proto_cfg = APPROVED_PROTOCOLS[split_protocol]
+        if proto_cfg.get("threshold_free_only") and require_threshold_calibration:
+            raise RegistryIntegrityError(
+                f"Protocol '{split_protocol}' is threshold-free only (0 calibration images)."
+            )
+        if entry["split_protocol"] != split_protocol:
+            raise RegistryIntegrityError(
+                f"Model '{entry['model_id']}' was built under protocol '{entry['split_protocol']}', "
+                f"cannot evaluate cleanly under '{split_protocol}'."
+            )
+
+    def load_model_on_demand(self, model_id: str, **resolve_kwargs: Any) -> Any:
+        """Load a single verified model on demand (RTX 2050 4 GB VRAM safe)."""
+        if model_id in self._loaded_models:
+            return self._loaded_models[model_id]
+        ckpt_path = self.resolve_checkpoint(model_id, **resolve_kwargs)
+        entry = self.get_entry(model_id)
+        family = str(entry["model_family"])
+        if family == "patchcore":
+            from anomalib.models import Patchcore
+
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            model = Patchcore.load_from_checkpoint(checkpoint_path=str(ckpt_path), map_location=device)
+            model.eval()
+        elif family == "yolo":
+            from ultralytics import YOLO
+
+            model = YOLO(str(ckpt_path))
+        else:
+            raise RegistryIntegrityError(f"Unsupported model_family for loading: '{family}'")
+        self._loaded_models[model_id] = model
+        return model
+
+    def unload_model(self, model_id: str) -> None:
+        """Release a loaded model from memory and clear CUDA cache if available."""
+        if model_id in self._loaded_models:
+            self._loaded_models.pop(model_id, None)
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
+    def clear_cache(self) -> None:
+        self._loaded_models.clear()
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()

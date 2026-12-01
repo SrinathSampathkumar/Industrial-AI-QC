@@ -1,0 +1,20 @@
+flowchart TB
+    I[Inspection image] --> C[Station category / product identity]
+    C --> Y[Protected YOLO11s V2\nknown-defect evidence]
+    C --> P[PatchCore\ncategory normality evidence + map]
+    Y --> YC[Detector calibration\nconfidence, margin, box/area quality]
+    P --> PC[Anomaly calibration\nscore / threshold provenance]
+    YC --> F[Pre-specified selective policy]
+    PC --> F
+    F -->|both signals support normality| PASS[PASS\nrecord model + calibration version]
+    F -->|known defect / reliable anomaly| FAIL[FAIL\nknown label/map/boxes + evidence]
+    F -->|disagreement, OOD, tiny target, low margin| REVIEW[REVIEW / UNKNOWN\nreason + candidate for human annotation]
+    REVIEW -. optional, predeclared .-> ROI[ROI/tile escalation]
+    ROI --> F
+    REVIEW --> Q[Provenance-gated annotation queue]
+    Q -. approved future training only .-> D[Versioned experiment dataset]
+
+    classDef decision fill:#e8f4ff,stroke:#1769aa,stroke-width:2px;
+    classDef alert fill:#fff2e8,stroke:#bf4f00,stroke-width:2px;
+    class F decision;
+    class REVIEW,Q alert;

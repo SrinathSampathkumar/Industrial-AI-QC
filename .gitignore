@@ -102,3 +102,47 @@ frontend/*.log
 
 frontend/node_modules
 frontend/dist
+
+# =========================
+# Additional Datasets & External Data
+# =========================
+datasets_v5_phase1/
+datasets_yolo_balanced/
+datasets_yolo_v4_targeted/
+external_datasets/
+
+# =========================
+# Model Checkpoints, Arrays & Binary Weights
+# =========================
+*.ckpt
+*.pth
+*.onnx
+*.safetensors
+*.npy
+
+# =========================
+# Databases, Keys, Locks & Shortcuts
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+*.key
+*.lock
+*.cache
+*.lnk
+backend/app_data/
+
+# =========================
+# Phase 6C Materialized Training/Eval Staging & Plot Images
+# =========================
+experiments/csdei_v1/phase6C_runs/datasets_a1_train/
+experiments/csdei_v1/phase6C_runs/datasets_a2_train_cal/
+experiments/csdei_v1/phase6C_runs/datasets_protocol_b_train_val/
+experiments/csdei_v1/phase6C_runs/.datasets_protocol_b_train_val.staging_*/
+experiments/csdei_v1/phase6C_runs/sealed_test_gate/staged_*/
+experiments/csdei_v1/phase6C_runs/sealed_test_gate/locks/
+experiments/csdei_v1/phase6C_runs/_ultralytics_cfg/
+experiments/csdei_v1/phase6C_runs/yolo_protocol_b/_ultralytics_cfg/
+experiments/csdei_v1/phase6C_runs/yolo_protocol_b/**/_ultralytics_cache_archive*/
+experiments/csdei_v1/phase6C_runs/yolo_protocol_b/**/*.png
+experiments/csdei_v1/phase6C_runs/yolo_protocol_b/**/*.jpg

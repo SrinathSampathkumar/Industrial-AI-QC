@@ -1,0 +1,13 @@
+{
+  "category": "pill",
+  "status": "CALIBRATED_NORMAL_ONLY",
+  "n_cal_normal": 53,
+  "order_statistic_k": 52,
+  "alpha": 0.05,
+  "decision_rule": "score > threshold",
+  "threshold_value": 37.67900466918945,
+  "cal_val_scores_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/pill/cal_val_scores.json",
+  "cal_val_scores_sha256": "128a1190b3e4ac90704777d6a84a1a155be58e6d25ec8a957c20aa521f0acd8a",
+  "observed_cal_val_false_reject_rate": 0.018867924528301886,
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29"
+}

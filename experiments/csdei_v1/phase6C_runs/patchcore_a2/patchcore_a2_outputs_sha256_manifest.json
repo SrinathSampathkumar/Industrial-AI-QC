@@ -1,0 +1,39 @@
+{
+  "schema_version": "phase7_revision5.patchcore_a2_outputs_sha256.v1",
+  "generated_at_utc": "2026-11-30T10:57:05+00:00",
+  "invocation_id": "inv_phase6c_patchcore_a2_normal_cal_v1_c9cc42983a",
+  "files": {
+    "experiments/csdei_v1/phase6C_runs/patchcore_a2/sealed_test_results_patchcore_a2.json": {
+      "sha256": "0d9d16aa9c4ef3d90a3d922fa5370f6ca1ae5a61965040448990eaf7c758d052",
+      "size_bytes": 531624
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a2/metrics_a2_calibrated.csv": {
+      "sha256": "e2372960d6e7a79b3b993dd990474c3d42461b90090df7dc296b5c672a8e0969",
+      "size_bytes": 3948
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a2/raw_predictions_a2.csv": {
+      "sha256": "02610932acaa19c824f1a526fa5f98e246a0d266b6443eb9e59c63219f4fa213",
+      "size_bytes": 138750
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a2/training_summary_a2.json": {
+      "sha256": "f24ef37afb780d39d094970aaba93140c8aa3b2219d049a2aca5c65f496f324e",
+      "size_bytes": 21618
+    },
+    "experiments/csdei_v1/phase6C_runs/patchcore_a2/training_summary_a2_progress.json": {
+      "sha256": "91e63f6e603e10d8d9d32493a22c53abff354d6ba8111e64ed189a1a5e969973",
+      "size_bytes": 19593
+    },
+    "experiments/csdei_v1/phase6C_runs/sealed_test_gate/staged_patchcore_a2_inv_phase6c_patchcore_a2_normal_cal_v1_c9cc42983a/STAGING_MANIFEST.json": {
+      "sha256": "32a9c6b1bb3c504a3407c3764a252e6465bae3115fa68e8ade32c5cee8f60663",
+      "size_bytes": 1054183
+    },
+    "experiments/csdei_v1/phase6C_runs/sealed_test_gate/hardened_test_ledger.jsonl": {
+      "sha256": "176a39e75a0605963a91623d7891f734ee356246e327ba2e07a948f5df27fe37",
+      "size_bytes": 38289
+    },
+    "experiments/csdei_v1/phase6C_runs/sealed_test_gate/audit_anchor.json": {
+      "sha256": "45c1d7f24c345c7c17c8720ef480889ebd5d51454f518d2335fc3d246d78ce08",
+      "size_bytes": 372
+    }
+  }
+}

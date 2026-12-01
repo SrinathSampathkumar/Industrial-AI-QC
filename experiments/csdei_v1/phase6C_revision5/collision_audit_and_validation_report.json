@@ -1,0 +1,953 @@
+{
+  "collision_audit": {
+    "schema_version": "phase6c_revision5.collision_audit.v1",
+    "materializer_version": "phase6c_revision5.non_destructive_materializer_v5",
+    "allowlist_key": "YOLO_PROTOCOL_B",
+    "manifest_relpath": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+    "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+    "counts": {
+      "train_total": 3656,
+      "train_normal": 2903,
+      "train_anomaly": 753,
+      "cal_val_total": 1214,
+      "cal_val_normal": 962,
+      "cal_val_anomaly": 252,
+      "eligible_total": 4870,
+      "test_excluded_total": 484,
+      "test_excluded_normal": 231,
+      "test_excluded_anomaly": 253
+    },
+    "labels": {
+      "label_file_count": 4635,
+      "empty_label_count": 3630,
+      "non_empty_label_count": 1005,
+      "missing_label_background_count": 235
+    },
+    "source_image_id_unique_count": 4870,
+    "legacy_filename_collisions": {
+      "unique_colliding_targets": 63,
+      "duplicate_collision_count": 63,
+      "sample_collisions": [
+        [
+          "cal_val/bottle__good__000.png",
+          2
+        ],
+        [
+          "cal_val/bottle__good__004.png",
+          2
+        ],
+        [
+          "cal_val/bottle__good__010.png",
+          2
+        ],
+        [
+          "cal_val/bottle__good__016.png",
+          2
+        ],
+        [
+          "cal_val/bottle__good__018.png",
+          2
+        ],
+        [
+          "cal_val/cable__good__012.png",
+          2
+        ],
+        [
+          "cal_val/cable__good__020.png",
+          2
+        ],
+        [
+          "cal_val/cable__good__032.png",
+          2
+        ],
+        [
+          "cal_val/cable__good__040.png",
+          2
+        ],
+        [
+          "cal_val/capsule__good__002.png",
+          2
+        ]
+      ]
+    },
+    "revision5_collisions": {
+      "destination_filename_collisions": 0,
+      "destination_image_path_collisions": 0,
+      "destination_label_path_collisions": 0,
+      "test_images_opened_or_copied": 0
+    }
+  },
+  "dry_run": {
+    "runner": "yolo_protocol_b_seed42_rev5_runner",
+    "mode": "DRY_RUN_ONLY",
+    "materializer_version": "phase6c_revision5.non_destructive_materializer_v5",
+    "materializer_sha256": "9a7ab8013eb6d0ed2759aa1a61a6cd197bacb17e20dd629f6aaad4c61c8b9e92",
+    "rev2_preserved_sha256": "75012d8869116a0d5b3c0b07f1c8abf2d5fdc81c1b393a0cf0504b80b56bee2c",
+    "rev4_preserved_sha256": "afa92791c4a548f19b298c4d4a6d6d80446983300c78b8b6713403ff584c72af",
+    "preserved_failed_staging_exists": true,
+    "collision_audit": {
+      "schema_version": "phase6c_revision5.collision_audit.v1",
+      "materializer_version": "phase6c_revision5.non_destructive_materializer_v5",
+      "allowlist_key": "YOLO_PROTOCOL_B",
+      "manifest_relpath": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+      "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "counts": {
+        "train_total": 3656,
+        "train_normal": 2903,
+        "train_anomaly": 753,
+        "cal_val_total": 1214,
+        "cal_val_normal": 962,
+        "cal_val_anomaly": 252,
+        "eligible_total": 4870,
+        "test_excluded_total": 484,
+        "test_excluded_normal": 231,
+        "test_excluded_anomaly": 253
+      },
+      "labels": {
+        "label_file_count": 4635,
+        "empty_label_count": 3630,
+        "non_empty_label_count": 1005,
+        "missing_label_background_count": 235
+      },
+      "source_image_id_unique_count": 4870,
+      "legacy_filename_collisions": {
+        "unique_colliding_targets": 63,
+        "duplicate_collision_count": 63,
+        "sample_collisions": [
+          [
+            "cal_val/bottle__good__000.png",
+            2
+          ],
+          [
+            "cal_val/bottle__good__004.png",
+            2
+          ],
+          [
+            "cal_val/bottle__good__010.png",
+            2
+          ],
+          [
+            "cal_val/bottle__good__016.png",
+            2
+          ],
+          [
+            "cal_val/bottle__good__018.png",
+            2
+          ],
+          [
+            "cal_val/cable__good__012.png",
+            2
+          ],
+          [
+            "cal_val/cable__good__020.png",
+            2
+          ],
+          [
+            "cal_val/cable__good__032.png",
+            2
+          ],
+          [
+            "cal_val/cable__good__040.png",
+            2
+          ],
+          [
+            "cal_val/capsule__good__002.png",
+            2
+          ]
+        ]
+      },
+      "revision5_collisions": {
+        "destination_filename_collisions": 0,
+        "destination_image_path_collisions": 0,
+        "destination_label_path_collisions": 0,
+        "test_images_opened_or_copied": 0
+      }
+    },
+    "v4_dry_run": {
+      "runner": "yolo_protocol_b_runner_v4",
+      "mode": "DRY_RUN_ONLY",
+      "allowlist_key": "YOLO_PROTOCOL_B",
+      "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+      "protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+      "seed": 42,
+      "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+      "baseline_registry_pinned_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+      "locked_config_sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+      "coco_initializer_path": "yolo11s.pt",
+      "coco_initializer_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "expected_nc": 73,
+      "manifest_schema_adapter": {
+        "allowlist_key": "YOLO_PROTOCOL_B",
+        "protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+        "source_manifest_relpath": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+        "source_manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+        "header_columns": [
+          "protocol",
+          "split_claim",
+          "test_claim",
+          "physical_specimen_identity_status",
+          "source_image_id",
+          "exact_file_id",
+          "pixel_equiv_id",
+          "relative_path",
+          "sha256",
+          "pixel_sha256",
+          "category",
+          "defect_class",
+          "original_mvtec_split",
+          "csdei_v1_split",
+          "historical_exposure_status",
+          "eligible_patchcore_normal_train",
+          "eligible_patchcore_cal_val",
+          "eligible_yolo_train",
+          "eligible_yolo_val",
+          "eligible_final_eval",
+          "mask_available",
+          "yolo_label_available",
+          "yolo_label_valid",
+          "yolo_training_ready",
+          "provenance_status"
+        ],
+        "schema_variant": "YOLO_PROTOCOL_B_CSDEI_SPLIT_SCHEMA",
+        "total_rows": 5354,
+        "train_count": 3656,
+        "cal_val_count": 1214,
+        "test_count": 484,
+        "categories": [
+          "bottle",
+          "cable",
+          "capsule",
+          "carpet",
+          "grid",
+          "hazelnut",
+          "leather",
+          "metal_nut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ]
+      },
+      "expected_train_images": 3656,
+      "expected_cal_val_images": 1214,
+      "expected_test_excluded": 484,
+      "explicit_train_kwargs": {
+        "data": "C:\\PROJECTS\\Industrial-AI-QC\\experiments\\csdei_v1\\phase6C_runs\\datasets_protocol_b_train_val\\data.yaml",
+        "epochs": 120,
+        "imgsz": 640,
+        "multi_scale": false,
+        "batch": 4,
+        "nbs": 64,
+        "workers": 0,
+        "amp": true,
+        "cache": false,
+        "patience": 30,
+        "close_mosaic": 20,
+        "lr0": 0.01,
+        "lrf": 0.001,
+        "cos_lr": true,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "weight_decay": 0.0005,
+        "deterministic": true,
+        "seed": 42,
+        "device": 0,
+        "project": "C:\\PROJECTS\\Industrial-AI-QC\\experiments\\csdei_v1\\phase6C_runs\\yolo_protocol_b",
+        "name": "yolo11s_proto_b_seed42",
+        "exist_ok": false,
+        "save": true,
+        "save_period": 10,
+        "plots": true,
+        "val": true,
+        "rect": false
+      },
+      "seed_replication_gate_required": false,
+      "ram_gate": {
+        "required_min_avail_ram_gb": 4.0,
+        "measured_avail_ram_gb": 4.82,
+        "measured_total_ram_gb": 15.65,
+        "ram_override_permitted": false,
+        "passed": true,
+        "status": "PASS"
+      },
+      "training_executed": false,
+      "dataset_materialized": false,
+      "test_gate_opened": false
+    }
+  },
+  "protected_files_verification": {
+    "experiments/csdei_v1/phase6C_revision2/non_destructive_materializer_v2.py": {
+      "before_sha256": "75012d8869116a0d5b3c0b07f1c8abf2d5fdc81c1b393a0cf0504b80b56bee2c",
+      "after_sha256": "75012d8869116a0d5b3c0b07f1c8abf2d5fdc81c1b393a0cf0504b80b56bee2c",
+      "unchanged": true
+    },
+    "experiments/csdei_v1/phase6C_revision3/hardened_materializer.py": {
+      "before_sha256": "3cca5361559202a9e10da32d77f87632b53b4cdfb55fb79b13dbc771802e8a34",
+      "after_sha256": "3cca5361559202a9e10da32d77f87632b53b4cdfb55fb79b13dbc771802e8a34",
+      "unchanged": true
+    },
+    "experiments/csdei_v1/phase6C_revision4/yolo_protocol_b_runner_v4.py": {
+      "before_sha256": "afa92791c4a548f19b298c4d4a6d6d80446983300c78b8b6713403ff584c72af",
+      "after_sha256": "afa92791c4a548f19b298c4d4a6d6d80446983300c78b8b6713403ff584c72af",
+      "unchanged": true
+    },
+    "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv": {
+      "before_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "after_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "unchanged": true
+    },
+    "datasets_yolo/data.yaml": {
+      "before_sha256": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+      "after_sha256": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+      "unchanged": true
+    },
+    "experiments/csdei_v1/phase6C_revision1/final_approved_experiment_configs/config_lock_manifest.json": {
+      "before_sha256": "08e496352101e237a8b9ed3830a5c87c8ff1c2ee83a3b1812ad2139a16fccb9b",
+      "after_sha256": "08e496352101e237a8b9ed3830a5c87c8ff1c2ee83a3b1812ad2139a16fccb9b",
+      "unchanged": true
+    },
+    "experiments/csdei_v1/phase6C_revision1/final_approved_experiment_configs/yolo_protocol_b_config.yaml": {
+      "before_sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+      "after_sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+      "unchanged": true
+    },
+    "experiments/csdei_v1/phase6B_revision1/canonical_model_registry.json": {
+      "before_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+      "after_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+      "unchanged": true
+    },
+    "yolo11s.pt": {
+      "before_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "after_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "unchanged": true
+    }
+  },
+  "failed_staging_evidence": {
+    "staging_dir": "C:\\PROJECTS\\Industrial-AI-QC\\experiments\\csdei_v1\\phase6C_runs\\.datasets_protocol_b_train_val.staging_10cedfde87",
+    "exists": true,
+    "staging_status": {
+      "status": "FAILED_OR_INTERRUPTED_INCOMPLETE",
+      "allowlist_key": "YOLO_PROTOCOL_B",
+      "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+      "failed_at_utc": "2026-11-26T14:19:01+00:00",
+      "error": "Destination file already exists: C:\\PROJECTS\\Industrial-AI-QC\\experiments\\csdei_v1\\phase6C_runs\\.datasets_protocol_b_train_val.staging_10cedfde87\\images\\cal_val\\bottle__good__000.png",
+      "promotion_prohibited": true
+    },
+    "file_count": 117,
+    "files": [
+      {
+        "relpath": "images/cal_val/bottle__broken_large__000.png",
+        "bytes": 526002,
+        "sha256": "11a691a06a33dd78c5fcab6a822caa48c0d72f27f660e19f5abd9b5aa392b0eb"
+      },
+      {
+        "relpath": "images/cal_val/bottle__broken_large__005.png",
+        "bytes": 539791,
+        "sha256": "cb4dfa6e11f536aa8746834d41e27f86facf51fb8c92e421af7c6dc342a32553"
+      },
+      {
+        "relpath": "images/cal_val/bottle__broken_large__008.png",
+        "bytes": 526305,
+        "sha256": "0ded17a988dd56d1027d90402e0eff6030727b541c7c263bd77287a62a49b334"
+      },
+      {
+        "relpath": "images/cal_val/bottle__broken_large__015.png",
+        "bytes": 533893,
+        "sha256": "3237744b81d8c38e32188bd5b0ae5cabedf37560f721466bd4a8db9851fb10cc"
+      },
+      {
+        "relpath": "images/cal_val/bottle__broken_small__009.png",
+        "bytes": 543425,
+        "sha256": "d83afc9847c680e6b9f5c36f49ca19e1b1f275fc0358e4864ec1809d42df32c7"
+      },
+      {
+        "relpath": "images/cal_val/bottle__broken_small__010.png",
+        "bytes": 541147,
+        "sha256": "21cd62dad2af2a7841c2ed469ab0909385805fa67d4ee7ba4b8dd6417c6ea95c"
+      },
+      {
+        "relpath": "images/cal_val/bottle__broken_small__015.png",
+        "bytes": 532917,
+        "sha256": "ef423951e8f0bed66ab053c28ad709e68ef24af62b4650254c3d39aaa2bb48da"
+      },
+      {
+        "relpath": "images/cal_val/bottle__broken_small__020.png",
+        "bytes": 543533,
+        "sha256": "266ed29aeada42b0ff5160b41a754887301cef8a5aeec278af64e68a736b105a"
+      },
+      {
+        "relpath": "images/cal_val/bottle__contamination__007.png",
+        "bytes": 547657,
+        "sha256": "a3918b94553a8922b3c16d064ef73e9062710b35639a949c56d926037e4c0d0a"
+      },
+      {
+        "relpath": "images/cal_val/bottle__contamination__008.png",
+        "bytes": 531134,
+        "sha256": "35b9af10eaa1fe5525d6fb54ed3ddb069391d7dff93e8c6a6140272431115b00"
+      },
+      {
+        "relpath": "images/cal_val/bottle__contamination__011.png",
+        "bytes": 538558,
+        "sha256": "29b03be4b7ff17a2e32446c60ea7d7c6dbffc2ffe091f17455fdc528fb337317"
+      },
+      {
+        "relpath": "images/cal_val/bottle__contamination__012.png",
+        "bytes": 549648,
+        "sha256": "e3fbaab9071bb10ba574e33bd244f3ff61c5f7f8c50a6f13c714b1bde5a32e2c"
+      },
+      {
+        "relpath": "images/cal_val/bottle__contamination__018.png",
+        "bytes": 538498,
+        "sha256": "71c18397def5e402077a127a882dc3c871053b2796cf158aad1ff1a149a465dc"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__000.png",
+        "bytes": 533399,
+        "sha256": "9e7bfe658efe9b6db2607a96405b4ac6880936eaf93b89c85bcd311122ceb57b"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__002.png",
+        "bytes": 543186,
+        "sha256": "281e0b0dada22effec4fee5b09bef9a54feaef9d8d717aeb7947aa499ab9a1f8"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__004.png",
+        "bytes": 532480,
+        "sha256": "22e8a84b84435aa6e67266529d6a2f3b7a29f89e4701fd0a969031e517a12dea"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__006.png",
+        "bytes": 547565,
+        "sha256": "cb8b1201fa027fada3209cde87514b778231e5d0923c5517d40e78b2e0423e35"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__008.png",
+        "bytes": 536925,
+        "sha256": "c87eba626d55a28bcf5d046f8c1f5abf543d9eb9dd6c647181a26a29a58582b7"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__010.png",
+        "bytes": 530194,
+        "sha256": "b31ddd1a297e85ad505f8d8b1b2df94452ab22a5d5482f500db920635356f963"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__012.png",
+        "bytes": 541674,
+        "sha256": "12b90fbbb65590d8b1f48d1a5ffff440c45af785b26f23cebd20ad0b86d4ad50"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__014.png",
+        "bytes": 545095,
+        "sha256": "a71581c613032a4db9ac7fc3e5f1b73cf0015015ee6f5a08b2f92495e4c3e3e8"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__016.png",
+        "bytes": 534666,
+        "sha256": "5ff7596e9a7fec2b34166dba196022c09282d9b45df671aac6759bbc2995e561"
+      },
+      {
+        "relpath": "images/cal_val/bottle__good__018.png",
+        "bytes": 532817,
+        "sha256": "4f0c476b10508c8f163cba4a93f6272126e4b55b59df9d7ace36247ab72709df"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__001.png",
+        "bytes": 525657,
+        "sha256": "b5e6fd5f3f9ac5310f4fecc37f64d42eaa3326d3d3b327369d2d789752189a0f"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__003.png",
+        "bytes": 488569,
+        "sha256": "b4797ce35dd407629e29dd199cd6e497f0a706a1ddd72ace226f30858d3199c4"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__004.png",
+        "bytes": 549987,
+        "sha256": "ede2360ddfaba9c13112b6159f5fd3342226203719ba9f067c2ff16e3d4690e0"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__006.png",
+        "bytes": 523230,
+        "sha256": "7e1590d94352b6a5d9463d4b378721ac80335f512d78095c7126d3eae1799fae"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__007.png",
+        "bytes": 509912,
+        "sha256": "944292b41adbdcbc22c19027f3e0b02eae1cd9defa93bb41e4f4acb84047a3f2"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__009.png",
+        "bytes": 526646,
+        "sha256": "eb6b625a6b86299dbf335512cb3fee553f337892023560c7a5652fcbbb63d1e0"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__010.png",
+        "bytes": 512888,
+        "sha256": "cac8b9cc86de2513a673453689e927a2c70a86b2f4961df2e70d795aad9fc0c6"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__012.png",
+        "bytes": 537890,
+        "sha256": "d531152578b689d196411359c7e8db8f06ba865916e62d0bd7d4f9a81869b6db"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__013.png",
+        "bytes": 528160,
+        "sha256": "cdb49dee73c2b02e2e062fe890ad5b6babc6aa5d95c84ba35486631a105f8373"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__014.png",
+        "bytes": 544417,
+        "sha256": "e32c92da6a4689dfb9aa8e627da233b154d3f141c171aa6abfd32be4ac0589f8"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__017.png",
+        "bytes": 525652,
+        "sha256": "32a2c9cf43301567ccbb7c2e9a4eccff5a8e464de8a9c545885d6bfb28ab0315"
+      },
+      {
+        "relpath": "images/train/bottle__broken_large__019.png",
+        "bytes": 533750,
+        "sha256": "6807074bef09e3257c3bb516167264a9003ca666e1ddb65d7e306025a9cee695"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__000.png",
+        "bytes": 542362,
+        "sha256": "05b96e1102fba8cc19bf60e17d33a0830247df2bbba56cae3df100336392941e"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__001.png",
+        "bytes": 548455,
+        "sha256": "bc60260af053f2f84f71550dda6f2d88c9c8e427109a56249f0dc60e30bc9759"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__003.png",
+        "bytes": 541672,
+        "sha256": "c97b387cdafd8df6d1834dcd4bb284cb784969a5416dc067f6f2476592c1ee57"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__004.png",
+        "bytes": 543595,
+        "sha256": "6f57501c4ae23aac51f06c7ea4916d8977cf84664832cc7c542447624bd9c142"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__005.png",
+        "bytes": 535823,
+        "sha256": "1dcaf0ee6666df4b793de50d2371b400e468f5c3b39456f8af66e6a9593f7950"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__007.png",
+        "bytes": 542874,
+        "sha256": "648a8cb8babfa35f2574ae0dbff581db740cc6ff6ecb14806de29d5e4facb4a6"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__011.png",
+        "bytes": 545580,
+        "sha256": "0b864bfc835768c65992b235c435e397480cfadeed57ea3884e234a2b473a9c9"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__013.png",
+        "bytes": 534662,
+        "sha256": "b32208859b9262fa19ad2f01043ed13aac2cebaa4c85936ad489d68c719a2ea1"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__014.png",
+        "bytes": 543679,
+        "sha256": "c74fb6a0cfc32692175c6f97f337fa49a0146a2ccb66ffa308e90b8b95ce50d8"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__016.png",
+        "bytes": 540664,
+        "sha256": "72e0dfb0da261ee3b349dc34235f65c23bf6b2cbb8928a055348980c1f428bba"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__017.png",
+        "bytes": 554664,
+        "sha256": "437b1c2b5f0c055ee250ba1c4266725eae7c4e21293b0b13141e672f42a2d55b"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__018.png",
+        "bytes": 542184,
+        "sha256": "b145d2c83ef34456539118e18ba0a197277a9625320ed7248492b308856170af"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__019.png",
+        "bytes": 534066,
+        "sha256": "a6e0b07c9402eb7ce810955032a54d5b05cc60f30579b397e83eba6957390c34"
+      },
+      {
+        "relpath": "images/train/bottle__broken_small__021.png",
+        "bytes": 552037,
+        "sha256": "8fd65fc5519cf685764d5f87f3ad1cfe088e7c54e3a54ad68b5ab3df120a084d"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__000.png",
+        "bytes": 529339,
+        "sha256": "fe2e96a8cba624ace02985481197ee8ab112d2a2faa4b79f137ace2c452eb4ea"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__001.png",
+        "bytes": 538570,
+        "sha256": "2ddf5d0d53b2dc3d13286af69d668e9b572a360a87309bb91a4682dde8f2311a"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__002.png",
+        "bytes": 532333,
+        "sha256": "905880d6f1f7c33cce414116beae1bda241efff97ba78647e7c2b5d25a94dd05"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__003.png",
+        "bytes": 528956,
+        "sha256": "023c4e62fbe0b7f408245e85b8fc60259d826dedee67fdc5a41655b7fa494e4a"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__004.png",
+        "bytes": 525648,
+        "sha256": "8def2401278eb433c1a2fa0a78c79abfeea7a4d0b363e637e51c39cef34c073c"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__005.png",
+        "bytes": 550568,
+        "sha256": "606d939e295c39be7097829e33f82b1fea32006379817b5de2a0e0548a10b50e"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__009.png",
+        "bytes": 529292,
+        "sha256": "ee3e214406dac4a5334c37423f86495f6f4440569a8b9c4b4d778f7c015e35fc"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__010.png",
+        "bytes": 544297,
+        "sha256": "9cabee2946258e61422d092acdf82bdc9946d7b881dd8bfa4ed032b674be49fe"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__014.png",
+        "bytes": 538973,
+        "sha256": "503a4011f035f9a703bd435917d14118cb47ed4c4712b8f77f1f2dbb119c0d0a"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__017.png",
+        "bytes": 548792,
+        "sha256": "39353cd83649e95260e53e0ec2ac3985cc5d42732f721cc26f7027db616695c8"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__019.png",
+        "bytes": 535818,
+        "sha256": "883de514d58337d56397cd06cccf12e3954bdf3e2293833726c255d8f9071a3c"
+      },
+      {
+        "relpath": "images/train/bottle__contamination__020.png",
+        "bytes": 540016,
+        "sha256": "19dd90eb49a90512b56e9174da1fdd6e8a2ef40e590bfb8d76b1ca854c82f16b"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_large__000.txt",
+        "bytes": 39,
+        "sha256": "a3886fe00d412ad31cb71b3fc5d99f8d65ea2d9dafb681351250b1d8a3b9bc5e"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_large__005.txt",
+        "bytes": 39,
+        "sha256": "490ea7beff135a233719c5582c46f0e23cea162a7fc134aa982507ce2938659c"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_large__008.txt",
+        "bytes": 39,
+        "sha256": "d1bd34bc63144df7d7d1c9bfbef7c24732a658921555cfffc980b8a9c50a2a87"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_large__015.txt",
+        "bytes": 39,
+        "sha256": "65933a36a29e749e9345eb005b34a551308e742e5d21dbbc1501db8dccf0e687"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_small__009.txt",
+        "bytes": 39,
+        "sha256": "d9db0360aa3fae92b20a6ad0f71681075a1aba2b2db0796058a9a56d7ca2323d"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_small__010.txt",
+        "bytes": 39,
+        "sha256": "e95af119522cd0ae1968765ec84c77e2db79b93061deb140b66f493731051dd3"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_small__015.txt",
+        "bytes": 39,
+        "sha256": "f7ce928406b6e264b6cfcf0fb460aabce83fa81383acaa439c8f1c47967e8914"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__broken_small__020.txt",
+        "bytes": 39,
+        "sha256": "2e780b787d613d7be5a0f608e74d4dbc848b725b87bc7656894746020238e145"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__contamination__007.txt",
+        "bytes": 39,
+        "sha256": "08e90b23adfd27745206d332d93e9bebe7c9322b286fd15490b791e791ef05e4"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__contamination__008.txt",
+        "bytes": 78,
+        "sha256": "70223576a928ac1f362b65c2a331564cd446e41eeebbf95e2451302ba980baa1"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__contamination__011.txt",
+        "bytes": 39,
+        "sha256": "b8df0d11ad294162d3148d7ebc390a9d395cccd2bb2b2ea5726881829b7ef791"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__contamination__012.txt",
+        "bytes": 39,
+        "sha256": "61c5a9c91c9f53ce20101cc90dc6e5442653ebc5c8717f281d4c67b71f345a61"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__contamination__018.txt",
+        "bytes": 39,
+        "sha256": "2420366d1c044597b609b283e55892535e03bcde68df20a8e401734e7eb8fe9e"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__good__000.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__good__002.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__good__010.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relpath": "labels/cal_val/bottle__good__012.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__001.txt",
+        "bytes": 39,
+        "sha256": "1a9ffce49324771c1a33ffe9b38ade398e25433eefe3c41f3c515b11d4f710ad"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__003.txt",
+        "bytes": 39,
+        "sha256": "b9589cc3c2b20cbcc5e3b93c5f9eb728904d085fb814e5ec1eeb30503256bb2d"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__004.txt",
+        "bytes": 39,
+        "sha256": "2616c7fcf0ad268e7bed1c083651d8951e99558641a245e05833dee0effa5f4e"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__006.txt",
+        "bytes": 39,
+        "sha256": "142e7d8818930b631daeccb63bbbe7117f7dd056fe952c50e93f97ce20c2fd6c"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__007.txt",
+        "bytes": 39,
+        "sha256": "57f25ff7de5f35a401cb9f7600f19b137a91990a8a220519545ea790cbe6948a"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__009.txt",
+        "bytes": 39,
+        "sha256": "22dcbacfd402bbbac937c496c6d1d8c83a79c811ed6d5b1dadd5f80f56fa879a"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__010.txt",
+        "bytes": 39,
+        "sha256": "02483db26125529023651e12e4e8cf4a99c16ed212b33f22d30277cc3d0de36b"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__012.txt",
+        "bytes": 39,
+        "sha256": "e6d2bca53c3454e83bba56396893fe70f2655b9e7025695ed07bd04518c3a80a"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__013.txt",
+        "bytes": 39,
+        "sha256": "9a2a84c46b2e827f19acd99ad037f068d618cd6f66ef244c6815e220800eb540"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__014.txt",
+        "bytes": 39,
+        "sha256": "51ce3414e4ba448267fd9fa53e8ff2df139b3ea9e3332ced2fd49cec99c931d3"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__017.txt",
+        "bytes": 39,
+        "sha256": "fccd510e652771809c2398b013bb6f3173902cc43490bebb0898bd9654e6238a"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_large__019.txt",
+        "bytes": 39,
+        "sha256": "58e7beba059ae56d311bb492e849e381384b5bd9920a483bc962e71f3d13628f"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__000.txt",
+        "bytes": 39,
+        "sha256": "90bc0b9cc63058eeada134acfd9a88536213203ed76d6f68ce7e5086390050d2"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__001.txt",
+        "bytes": 117,
+        "sha256": "a61a89c47880a8258ef83fe8d72b5a669634c3e546f220673835672ec6f7d1ee"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__003.txt",
+        "bytes": 39,
+        "sha256": "8fe124930804694a6873e8e85e98f4462e8c60048bac970d8ff78911b2908e39"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__004.txt",
+        "bytes": 78,
+        "sha256": "9d07cd8671de31e880a592efb29c510f509393e6e2c7b1b0896307ed3d76af24"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__005.txt",
+        "bytes": 39,
+        "sha256": "f0760d876e35c4f05304b87da3618f8518999ff6e3788b3b1673da590b87f80e"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__007.txt",
+        "bytes": 39,
+        "sha256": "8191960fca788062eb5e2bd5024ee63bdb9002d2dbc0393809d537015574df56"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__011.txt",
+        "bytes": 78,
+        "sha256": "e0dd2aa9457559aafa323d4212e0f729df390e0fb852d7c3ace99be390974f7d"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__013.txt",
+        "bytes": 39,
+        "sha256": "d81cd995cfbb9b0ab2a5e7024bea2343ef6c070a2b4420e0a9f2216ea2430fed"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__014.txt",
+        "bytes": 39,
+        "sha256": "498b8a878dad5ed33fca99ab78730794eeb57f70f87c6fc296519aec9df5a726"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__016.txt",
+        "bytes": 39,
+        "sha256": "9e43551386a3bb878f69d0e4c698899d61ea0e3d521c7e7adf0be67ddbde396e"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__017.txt",
+        "bytes": 39,
+        "sha256": "cca84070ae2f8adc2165fbea2568aa3f70bee50fbb2a82c68df24e6a0445f2b9"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__018.txt",
+        "bytes": 39,
+        "sha256": "fa1b30c1f43b21938d78138bda88d27836e5746b6b4d48104e9413b036ef889d"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__019.txt",
+        "bytes": 39,
+        "sha256": "292e96ea3fe1abd662d6254331140173ba682296700374c603ae8f7a09351fcd"
+      },
+      {
+        "relpath": "labels/train/bottle__broken_small__021.txt",
+        "bytes": 39,
+        "sha256": "98d2ecac9c80ed4698fa70a225e5cf682bdc83866a7e3b715a843334af9e1503"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__000.txt",
+        "bytes": 39,
+        "sha256": "48daccd31ee5aa9daa3c240ac19dea306be43e1092ef188f8ee6c0f47f600a37"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__001.txt",
+        "bytes": 39,
+        "sha256": "d51d74ee44b94af2a7bf821af4c1c4210a81e0f102380c5ad3e1a245428f2112"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__002.txt",
+        "bytes": 39,
+        "sha256": "c372a51bb07f38f198ef14e4b737edfb5f6768c1b331fae9625b24d4bea0d70f"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__003.txt",
+        "bytes": 39,
+        "sha256": "51617d081eecacf0a64c1e158230d95153ac4421557feac21eef81a7d54b66e3"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__004.txt",
+        "bytes": 39,
+        "sha256": "68377598e892720e792e773a042d308bca4c34c5797534cca7df77e91d4b846a"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__005.txt",
+        "bytes": 39,
+        "sha256": "2be9844bc4a6b467ca8a6f905a3fd0e540db449d78c5476e7b25fc8e88110171"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__009.txt",
+        "bytes": 39,
+        "sha256": "c8ec425882f04e6c0749c7a91965f14fb8d10a1508cb782f88c294493197debc"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__010.txt",
+        "bytes": 39,
+        "sha256": "26340d11d3498d60099aa8314e0fdb354cd97971d81002f926baf15697e0e236"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__014.txt",
+        "bytes": 39,
+        "sha256": "a16f1296380313e7e99505d77a0286ad50c61d4c68f2fff7a9d1e79f379a701e"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__017.txt",
+        "bytes": 39,
+        "sha256": "73dd0ba212d9efcc1a01aae2d678a2c89f337de3ed72e59a19e192336551c226"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__019.txt",
+        "bytes": 39,
+        "sha256": "a6ad5f97d4d4e69297f53e568203c44b6258ff02e083883141544c44bcf13661"
+      },
+      {
+        "relpath": "labels/train/bottle__contamination__020.txt",
+        "bytes": 39,
+        "sha256": "4855eb34904621e3d827a52a4bdd40495be0fdb01258571cf31c5b814a43456f"
+      },
+      {
+        "relpath": "STAGING_STATUS.json",
+        "bytes": 439,
+        "sha256": "e67d9574e0fe5c6b28180abf0ebf20f7831a9694359520054bd36713c6fa29a8"
+      }
+    ]
+  },
+  "baseline_intact": true,
+  "baseline_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "a1_models": 15,
+  "a2_models": 15,
+  "a2_thresholds": 14,
+  "toothbrush_in_a2_thresholds": false,
+  "hardware_preflight": {
+    "python_version": "3.12.0",
+    "python_executable": "C:\\PROJECTS\\Industrial-AI-QC\\venv\\Scripts\\python.exe",
+    "torch_version": "2.5.1+cu121",
+    "ultralytics_version": "8.4.84",
+    "anomalib_version": "2.5.0",
+    "avail_ram_gb": 4.827,
+    "total_ram_gb": 15.649,
+    "ram_gate_pass": true,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "free_vram_mb": 3305.7,
+    "total_vram_mb": 4095.5,
+    "vram_gate_pass": true,
+    "real_cuda_matmul_checksum": -819.3228,
+    "free_disk_gb": 149.87,
+    "gpu_lock_exists": false,
+    "workspace_exists_already": false
+  }
+}

@@ -1,0 +1,65 @@
+"""
+PatchCore Score Scaler
+======================
+
+Loads category-specific MinMax scalers and
+normalizes PatchCore anomaly scores to 0-100.
+
+Author: Srinath
+"""
+
+import logging
+from pathlib import Path
+from typing import Any
+import joblib
+
+from scripts.registry.calibration import RuntimeMode
+from scripts.registry.canonical_registry import QuarantinedArtifactError
+
+logger = logging.getLogger(__name__)
+
+
+class ScoreScaler:
+
+    def __init__(
+        self,
+        mode: RuntimeMode | str = RuntimeMode.LEGACY_DEMO,
+        scaler_dir: Path | None = None,
+    ):
+        self.project_root = Path(__file__).resolve().parents[2]
+        self.mode = RuntimeMode(mode)
+        self._legacy_scaler_dir = (self.project_root / "models" / "scalers").resolve()
+        self.scaler_dir = (scaler_dir or self._legacy_scaler_dir).resolve()
+        self.cache = {}
+
+    def load(self, category: str) -> Any:
+        if self.mode == RuntimeMode.CLEAN_RESEARCH and self.scaler_dir == self._legacy_scaler_dir:
+            raise QuarantinedArtifactError(
+                f"Legacy scaler '{category}_scaler.pkl' in models/scalers/ is quarantined "
+                "(LEGACY_TEST_TUNED_NOT_ELIGIBLE_FOR_CLEAN_EVALUATION) in CLEAN_RESEARCH mode."
+            )
+        if self.mode == RuntimeMode.LEGACY_DEMO and self.scaler_dir == self._legacy_scaler_dir:
+            logger.warning(
+                "LEGACY_DEMO mode: loading test-tuned scaler '%s_scaler.pkl' (not eligible for clean research).",
+                category,
+            )
+
+        if category not in self.cache:
+            scaler_path = self.scaler_dir / f"{category}_scaler.pkl"
+            if not scaler_path.exists():
+                raise FileNotFoundError(
+                    f"Scaler not found:\n{scaler_path}"
+                )
+            self.cache[category] = joblib.load(scaler_path)
+
+        return self.cache[category]
+
+    def normalize(self, score: float, category: str) -> float:
+
+        scaler = self.load(category)
+
+        value = scaler.transform([[score]])[0][0]
+
+        value = max(0, min(100, value))
+
+        return float(value)

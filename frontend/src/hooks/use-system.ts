@@ -3,6 +3,7 @@ import { apiClient } from '@/lib/api-client'
 import {
   categoriesResponseSchema,
   healthResponseSchema,
+  modelsResponseSchema,
 } from '@/lib/schemas/api'
 
 export function useHealthQuery() {
@@ -12,8 +13,8 @@ export function useHealthQuery() {
       const { data } = await apiClient.get('/health')
       return healthResponseSchema.parse(data)
     },
-    staleTime: 30_000,
-    retry: 2,
+    staleTime: 15_000,
+    retry: 1,
   })
 }
 
@@ -23,18 +24,31 @@ export function useCategoriesQuery() {
     queryFn: async () => {
       const { data } = await apiClient.get('/categories')
       const parsed = categoriesResponseSchema.parse(data)
-      
-      const filteredCategories = Object.fromEntries(
-        Object.entries(parsed.categories).filter(([_, info]) => info.trained)
+      const availableCategories = Object.fromEntries(
+        Object.entries(parsed.categories).filter(([, info]) => info.available && info.trained),
       )
 
       return {
         ...parsed,
-        total: Object.keys(filteredCategories).length,
-        categories: filteredCategories
+        total: Object.keys(availableCategories).length,
+        allTotal: parsed.total,
+        allCategories: parsed.categories,
+        categories: availableCategories,
       }
     },
-    staleTime: 5 * 60_000,
-    retry: 2,
+    staleTime: 60_000,
+    retry: 1,
+  })
+}
+
+export function useModelsQuery() {
+  return useQuery({
+    queryKey: ['system', 'models'],
+    queryFn: async () => {
+      const { data } = await apiClient.get('/models')
+      return modelsResponseSchema.parse(data)
+    },
+    staleTime: 60_000,
+    retry: 1,
   })
 }

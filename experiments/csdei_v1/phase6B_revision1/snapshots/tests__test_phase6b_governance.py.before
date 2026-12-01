@@ -1,0 +1,273 @@
+"""Unit & governance tests for Phase 6B canonical registry, quarantine, preprocessing, calibration & YOLO loader."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+import torch
+from PIL import Image
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from scripts.inference import inference_patchcore
+from scripts.registry.calibration import (
+    DEFAULT_NORMAL_CALIBRATION_POLICY,
+    RuntimeMode,
+    classify_anomaly_score,
+    compute_normal_quantile_threshold,
+)
+from scripts.registry.canonical_registry import (
+    CanonicalModelRegistry,
+    QuarantinedArtifactError,
+    RegistryIntegrityError,
+    is_backup_artifact_path,
+    sha256_file,
+    validate_registry_entry,
+)
+from scripts.registry.model_registry import ModelRegistry
+from scripts.registry.preprocessing import build_patchcore_transform, get_preprocessing_config
+from scripts.utils.scaler import ScoreScaler
+
+PHASE6B_DIR = PROJECT_ROOT / "experiments" / "csdei_v1" / "phase6B"
+REGISTRY_JSON = PHASE6B_DIR / "canonical_model_registry.json"
+
+
+def _make_mini_registry(tmp_path: Path, entry_overrides: dict | None = None) -> tuple[Path, Path]:
+    ckpt = tmp_path / "dummy_model.pt"
+    ckpt.write_bytes(b"clean-dummy-weights-v1")
+    entry = {
+        "model_id": "test_clean_patchcore_bottle",
+        "model_family": "patchcore",
+        "architecture": "Patchcore(wide_resnet50_2)",
+        "model_version": "v1",
+        "checkpoint_path": "dummy_model.pt",
+        "checkpoint_sha256": sha256_file(ckpt),
+        "category": "bottle",
+        "dataset_id": "mvtec_ad_raw:bottle",
+        "dataset_manifest_hash": "abc123",
+        "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+        "training_split": "train",
+        "calibration_split": "cal_val",
+        "evaluation_split": "test",
+        "training_seed": "42",
+        "input_resolution": "256x256",
+        "preprocessing_configuration": "patchcore_mvtec_256_rgb_v1",
+        "class_mapping_hash": "binary",
+        "scaler_reference": {"path": None, "eligibility": "CLEAN_NONE"},
+        "threshold_reference": {"path": "clean_thresh.json", "eligibility": "CALIBRATED_NORMAL_ONLY"},
+        "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+        "training_provenance": "unit_test",
+        "artifact_eligibility": "VALID_MEMORY_BANK_CHECKPOINT",
+        "creation_timestamp": "2026-11-25T00:00:00+00:00",
+        "software_versions": {"python": "3.12.0"},
+    }
+    if entry_overrides:
+        entry.update(entry_overrides)
+    reg_file = tmp_path / "reg.json"
+    reg_file.write_text(json.dumps({"models": [entry]}), encoding="utf-8")
+    return reg_file, ckpt
+
+
+def test_sha256_correctness_against_live_registry() -> None:
+    reg = CanonicalModelRegistry(REGISTRY_JSON, mode=RuntimeMode.CLEAN_RESEARCH)
+    entry = reg.get_entry("runs__detect__runs__mvtec__yolo11s_mvtec73_v2-6__weights__best.pt")
+    live_sha = sha256_file(PROJECT_ROOT / entry["checkpoint_path"])
+    assert live_sha == entry["checkpoint_sha256"]
+    assert len(live_sha) == 64
+
+
+def test_missing_checkpoint_rejected_no_fallback(tmp_path: Path) -> None:
+    reg_file, ckpt = _make_mini_registry(tmp_path)
+    ckpt.unlink()
+    reg = CanonicalModelRegistry(reg_file, mode=RuntimeMode.CLEAN_RESEARCH, project_root=tmp_path)
+    with pytest.raises(FileNotFoundError, match="no fallback allowed"):
+        reg.resolve_checkpoint("test_clean_patchcore_bottle")
+
+
+def test_checkpoint_hash_mismatch_rejected(tmp_path: Path) -> None:
+    reg_file, ckpt = _make_mini_registry(tmp_path)
+    ckpt.write_bytes(b"tampered-weights")
+    reg = CanonicalModelRegistry(reg_file, mode=RuntimeMode.CLEAN_RESEARCH, project_root=tmp_path)
+    with pytest.raises(RegistryIntegrityError, match="SHA-256 mismatch"):
+        reg.resolve_checkpoint("test_clean_patchcore_bottle")
+
+
+def test_backup_checkpoint_excluded_everywhere() -> None:
+    assert is_backup_artifact_path("models/patchcore/toothbrush_backup_k5/model.pt")
+    assert is_backup_artifact_path("models/checkpoints/best_epoch9_backup.pt")
+    assert is_backup_artifact_path("models/old_model.old")
+
+    mr = ModelRegistry(mode=RuntimeMode.LEGACY_DEMO)
+    assert "toothbrush_backup_k5" not in mr.list_available()
+
+    creg = CanonicalModelRegistry(REGISTRY_JSON, mode=RuntimeMode.CLEAN_RESEARCH)
+    assert all("backup" not in mid.lower() for mid in creg.list_model_ids(include_excluded=False))
+    with pytest.raises(RegistryIntegrityError, match="excluded backup artifact"):
+        creg.resolve_checkpoint("models__checkpoints__best_epoch9_backup.pt")
+
+
+def test_invalid_registry_entry_rejected() -> None:
+    with pytest.raises(RegistryIntegrityError, match="missing required fields"):
+        validate_registry_entry({"model_id": "incomplete"})
+
+
+def test_legacy_threshold_and_scaler_rejected_in_clean_research() -> None:
+    mr = ModelRegistry(mode=RuntimeMode.CLEAN_RESEARCH)
+    with pytest.raises(QuarantinedArtifactError, match="LEGACY_TEST_TUNED_NOT_ELIGIBLE_FOR_CLEAN_EVALUATION"):
+        mr.get_threshold("bottle", mode=RuntimeMode.CLEAN_RESEARCH)
+    with pytest.raises(QuarantinedArtifactError, match="LEGACY_TEST_TUNED_NOT_ELIGIBLE_FOR_CLEAN_EVALUATION"):
+        mr.get_all_thresholds(mode=RuntimeMode.CLEAN_RESEARCH)
+
+    scaler = ScoreScaler(mode=RuntimeMode.CLEAN_RESEARCH)
+    with pytest.raises(QuarantinedArtifactError, match="LEGACY_TEST_TUNED_NOT_ELIGIBLE_FOR_CLEAN_EVALUATION"):
+        scaler.load("bottle")
+
+
+def test_secondary_threshold_and_contaminated_artifacts_quarantined() -> None:
+    creg = CanonicalModelRegistry(REGISTRY_JSON, mode=RuntimeMode.CLEAN_RESEARCH)
+    with pytest.raises(QuarantinedArtifactError):
+        creg.resolve_checkpoint("models__checkpoints__best_masks_v1.pt")
+    with pytest.raises(QuarantinedArtifactError):
+        creg.resolve_checkpoint("models__patchcore__bottle__model.pt", require_threshold_calibration=True)
+    with pytest.raises(QuarantinedArtifactError):
+        creg.resolve_checkpoint("models__patchcore__toothbrush__model.pt")
+
+
+def test_clean_research_vs_legacy_demo_modes(tmp_path: Path) -> None:
+    # CLEAN_RESEARCH rejects predict_image without clean threshold/scaler
+    sample = PROJECT_ROOT / "datasets" / "bottle" / "test" / "good" / "000.png"
+    with pytest.raises(QuarantinedArtifactError):
+        inference_patchcore.predict_image(
+            category="bottle",
+            image_path=str(sample),
+            output_dir=str(tmp_path),
+            mode=RuntimeMode.CLEAN_RESEARCH,
+        )
+
+    # LEGACY_DEMO allows reading legacy threshold explicitly and tags output
+    mr_legacy = ModelRegistry(mode=RuntimeMode.LEGACY_DEMO)
+    assert isinstance(mr_legacy.get_threshold("bottle"), float)
+
+
+def test_protocol_compatibility_enforcement(tmp_path: Path) -> None:
+    reg_file_a1, _ = _make_mini_registry(
+        tmp_path,
+        {
+            "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+            "threshold_reference": {"path": None, "eligibility": "NONE"},
+        },
+    )
+    creg = CanonicalModelRegistry(reg_file_a1, mode=RuntimeMode.CLEAN_RESEARCH, project_root=tmp_path)
+    # Threshold-free allowed on A1
+    creg.resolve_checkpoint(
+        "test_clean_patchcore_bottle",
+        split_protocol="PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+        require_threshold_calibration=False,
+    )
+    # Threshold-dependent blocked on A1
+    with pytest.raises(RegistryIntegrityError, match="threshold-free only"):
+        creg.resolve_checkpoint(
+            "test_clean_patchcore_bottle",
+            split_protocol="PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+            require_threshold_calibration=True,
+        )
+    # Protocol mismatch blocked
+    with pytest.raises(RegistryIntegrityError, match="cannot evaluate cleanly"):
+        creg.resolve_checkpoint(
+            "test_clean_patchcore_bottle",
+            split_protocol="CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+        )
+
+
+def test_calibration_boundaries_ties_and_toothbrush_limitation() -> None:
+    assert DEFAULT_NORMAL_CALIBRATION_POLICY.metric_name == "normal_false_reject_rate"
+
+    # n=18 -> k = ceil(19 * 0.95) = ceil(18.05) = 19 > 18 -> NOT_CALIBRATABLE
+    res_18 = compute_normal_quantile_threshold([0.1 * i for i in range(18)], alpha=0.05)
+    assert res_18.status == "NOT_CALIBRATABLE_AT_TARGET_ALPHA"
+    assert res_18.threshold is None
+
+    # Toothbrush in Protocol A2 has n=12 -> k=13 > 12 -> NOT_CALIBRATABLE
+    res_tb = compute_normal_quantile_threshold([0.1 * i for i in range(12)], alpha=0.05)
+    assert res_tb.status == "NOT_CALIBRATABLE_AT_TARGET_ALPHA"
+    assert res_tb.order_statistic_k == 13
+
+    # n=19 -> k = ceil(20 * 0.95) = 19 <= 19 -> calibratable (selects max = 19th order statistic)
+    res_19 = compute_normal_quantile_threshold([float(i) for i in range(1, 20)], alpha=0.05)
+    assert res_19.status == "CALIBRATED_NORMAL_ONLY"
+    assert res_19.threshold == 19.0
+
+    # Tied calibration scores & strict inequality check (n=39 -> k = ceil(40 * 0.95) = 38)
+    tied = [0.25] * 38 + [0.50]
+    res_tied = compute_normal_quantile_threshold(tied, alpha=0.05)
+    assert res_tied.order_statistic_k == 38
+    assert res_tied.threshold == 0.25
+    assert classify_anomaly_score(0.25, res_tied.threshold) == "Normal"
+    assert classify_anomaly_score(0.250001, res_tied.threshold) == "Anomaly"
+
+
+def test_preprocessing_configuration_consistency() -> None:
+    from anomalib.models import Patchcore
+    from torchvision.transforms.v2 import ToDtype, ToImage
+
+    cfg = get_preprocessing_config("patchcore_mvtec_256_rgb_v1")
+    inf_transform = build_patchcore_transform(cfg.config_id)
+    anomalib_pp = Patchcore.configure_pre_processor(
+        image_size=(cfg.resize_height, cfg.resize_width),
+        center_crop_size=cfg.center_crop_size,
+    )
+
+    sample = Image.open(PROJECT_ROOT / "datasets" / "bottle" / "test" / "good" / "000.png").convert("RGB")
+    t_inf = inf_transform(sample).unsqueeze(0)
+    # Anomalib PreProcessor.on_*_batch_start uses anomalib_pp.transform on float [0, 1] BCHW tensors
+    # (PreProcessor.forward uses export_transform with antialias=False only for ONNX export).
+    t_raw = ToDtype(torch.float32, scale=True)(ToImage()(sample)).unsqueeze(0)
+    t_anom = anomalib_pp.transform(t_raw)
+    assert torch.allclose(t_inf, t_anom, atol=1e-6)
+
+
+def test_yolo_dataset_loader_smoke_test_isolated(tmp_path: Path) -> None:
+    smoke_json = PHASE6B_DIR / "yolo_loader_smoke_test_result.json"
+    assert smoke_json.is_file()
+    data = json.loads(smoke_json.read_text(encoding="utf-8"))
+    assert data["status"] == "PASS"
+    assert data["normal_empty_ok"] is True
+    assert data["normal_missing_ok"] is True
+    assert data["anom_valid_ok"] is True
+
+    # Also verify live YOLODataset in pytest using tmp_path for YOLO_CONFIG_DIR
+    cfg_dir = tmp_path / "yolo_cfg"
+    cfg_dir.mkdir()
+    os.environ["YOLO_CONFIG_DIR"] = str(cfg_dir)
+    from ultralytics.data.dataset import YOLODataset
+
+    img_dir = tmp_path / "ds" / "images" / "train"
+    lbl_dir = tmp_path / "ds" / "labels" / "train"
+    img_dir.mkdir(parents=True)
+    lbl_dir.mkdir(parents=True)
+    shutil.copy2(PROJECT_ROOT / "datasets/bottle/train/good/000.png", img_dir / "n_empty.png")
+    (lbl_dir / "n_empty.txt").write_text("", encoding="utf-8")
+    shutil.copy2(PROJECT_ROOT / "datasets/bottle/train/good/001.png", img_dir / "n_missing.png")
+    shutil.copy2(PROJECT_ROOT / "datasets/bottle/test/broken_large/000.png", img_dir / "a_valid.png")
+    src_lbl = PROJECT_ROOT / "datasets_yolo/labels/train/bottle__broken_large__000.txt"
+    if not src_lbl.is_file():
+        src_lbl = PROJECT_ROOT / "datasets_yolo/labels/val/bottle__broken_large__000.txt"
+    shutil.copy2(src_lbl, lbl_dir / "a_valid.txt")
+
+    ds = YOLODataset(
+        img_path=str(img_dir),
+        imgsz=640,
+        augment=False,
+        data={"path": str(tmp_path / "ds"), "train": "images/train", "val": "images/train", "names": {i: f"c{i}" for i in range(73)}},
+        task="detect",
+    )
+    assert len(ds) == 3
+    by_name = {Path(lb["im_file"]).name: len(lb["bboxes"]) for lb in ds.labels}
+    assert by_name == {"n_empty.png": 0, "n_missing.png": 0, "a_valid.png": 1}

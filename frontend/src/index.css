@@ -1,13 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 @import './styles/tokens.css';
 
 @theme inline {
   --color-surface-base: var(--surface-base);
   --color-surface-card: var(--surface-card);
+  --color-surface-subtle: var(--surface-subtle);
   --color-ink-primary: var(--ink-primary);
   --color-ink-secondary: var(--ink-secondary);
   --color-line-border: var(--line-border);
   --color-accent-industrial: var(--accent-industrial);
+  --color-accent-industrial-foreground: var(--accent-industrial-foreground);
+  --color-brand-primary: var(--brand-primary);
   --color-status-pass: var(--status-pass);
   --color-status-fail: var(--status-fail);
   --color-status-warning: var(--status-warning);

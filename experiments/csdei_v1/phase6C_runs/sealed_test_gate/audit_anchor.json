@@ -1,0 +1,9 @@
+{
+  "body": {
+    "latest_seq": 26,
+    "latest_event_sha256": "00315f6de29966ab39cc259435f49c6bc874f371e805094358ba9471057a0e96",
+    "latest_event_hmac": "01659b1f23208e62aef472c1153c7b5a500c5b96119ede1d03cd4657f359997b",
+    "updated_at_utc": "2026-11-30T10:55:33+00:00"
+  },
+  "anchor_hmac": "0fe7b2771eed7b349ea9c0797125d000660809c354d043f7f79d066a19c885db"
+}

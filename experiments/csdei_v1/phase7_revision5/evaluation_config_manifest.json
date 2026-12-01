@@ -1,0 +1,133 @@
+{
+  "schema_version": "phase7_revision5.evaluation_config_manifest.v1",
+  "yolo_protocol_b": {
+    "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+    "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "num_classes": 73,
+    "class_mapping_sha256": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+    "locked_evaluation_settings": {
+      "eval_imgsz": 640,
+      "eval_conf": 0.001,
+      "eval_iou": 0.6,
+      "eval_rect": true,
+      "eval_augment": false,
+      "evaluate_each_seed_independently": true,
+      "ensemble_authorized": false,
+      "use_last_pt_prohibited": true
+    },
+    "metrics_required": [
+      "precision",
+      "recall",
+      "mAP50",
+      "mAP50-95",
+      "per_class_ap",
+      "confusion_matrix",
+      "per_class_detection_counts",
+      "fp_fn_summary"
+    ],
+    "ensemble_prohibited": true
+  },
+  "patchcore_a1": {
+    "experiment_id": "phase6c_patchcore_a1_mvtec_ref_v1",
+    "split_protocol": "PROTOCOL_A1_STANDARD_MVTEC_REFERENCE",
+    "categories_count": 15,
+    "evaluation_mode": "THRESHOLD_FREE_ONLY",
+    "preprocessing": {
+      "config_id": "patchcore_mvtec_256_rgb_v1",
+      "resize_height": 256,
+      "resize_width": 256,
+      "interpolation": "BILINEAR",
+      "antialias": true,
+      "channel_order": "RGB",
+      "tensor_dtype": "float32",
+      "input_range": [
+        0.0,
+        1.0
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "crop_or_padding": "none",
+      "center_crop_size": null,
+      "matches_anomalib_default": true
+    },
+    "metrics_required": [
+      "image_auroc",
+      "image_auprc",
+      "pixel_auroc",
+      "pixel_aupro_fpr030"
+    ],
+    "pixel_aupro_fpr_limit": 0.3
+  },
+  "patchcore_a2": {
+    "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+    "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+    "categories_count": 15,
+    "valid_thresholds_count": 14,
+    "not_calibratable_categories": [
+      "toothbrush"
+    ],
+    "preprocessing": {
+      "config_id": "patchcore_mvtec_256_rgb_v1",
+      "resize_height": 256,
+      "resize_width": 256,
+      "interpolation": "BILINEAR",
+      "antialias": true,
+      "channel_order": "RGB",
+      "tensor_dtype": "float32",
+      "input_range": [
+        0.0,
+        1.0
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "crop_or_padding": "none",
+      "center_crop_size": null,
+      "matches_anomalib_default": true
+    },
+    "threshold_free_metrics": [
+      "image_auroc",
+      "image_auprc",
+      "pixel_auroc",
+      "pixel_aupro_fpr030"
+    ],
+    "threshold_dependent_metrics_14_calibratable": [
+      "normal_false_reject_rate",
+      "miss_rate_far",
+      "f1",
+      "precision",
+      "recall",
+      "accuracy"
+    ],
+    "decision_rule": "score > threshold",
+    "pixel_aupro_fpr_limit": 0.3
+  },
+  "disclosures": {
+    "protocol_b_split_claim": "Protocol B is image-disjoint only, not confirmed physical-specimen-disjoint.",
+    "protocol_b_historical_exposure": "All 484 Protocol B sealed test images have disclosed historical project exposure in Phase 6A (prior_train_overlap=355, prior_val_overlap=130). Excluded from Phase 6C train/cal_val; do not report as unseen external generalization data.",
+    "seed123_rng_limitation": "YOLO Seed 123 paused after Epoch 78 and resumed from Epoch 79 via last.pt without serialized Python/NumPy/PyTorch/CUDA RNG states or EarlyStopping patience history.",
+    "patchcore_a1_policy": "PatchCore Protocol A1 is strictly threshold-free evaluation only.",
+    "patchcore_a2_toothbrush_policy": "PatchCore Protocol A2 toothbrush is NOT_CALIBRATABLE_AT_TARGET_ALPHA (n_cal_normal=12 < 19); operating-point threshold evaluation is blocked.",
+    "metric_separation_policy": "YOLO object-detection metrics (Protocol B) and PatchCore anomaly-detection metrics (Protocols A1/A2) evaluate different splits and tasks and are not interchangeable."
+  }
+}

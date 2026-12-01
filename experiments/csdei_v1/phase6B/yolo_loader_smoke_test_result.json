@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "ultralytics_version": "8.4.84",
+  "yolo_config_dir": "C:\\PROJECTS\\Industrial-AI-QC\\experiments\\csdei_v1\\phase6B\\_yolo_smoke_tmp\\yolo_cfg",
+  "total_images_loaded": 3,
+  "loaded_items": {
+    "anom_valid.png": {
+      "num_boxes": 1,
+      "num_cls": 1,
+      "shape": [
+        900,
+        900
+      ]
+    },
+    "normal_empty.png": {
+      "num_boxes": 0,
+      "num_cls": 0,
+      "shape": [
+        900,
+        900
+      ]
+    },
+    "normal_missing.png": {
+      "num_boxes": 0,
+      "num_cls": 0,
+      "shape": [
+        900,
+        900
+      ]
+    }
+  },
+  "normal_empty_ok": true,
+  "normal_missing_ok": true,
+  "anom_valid_ok": true
+}

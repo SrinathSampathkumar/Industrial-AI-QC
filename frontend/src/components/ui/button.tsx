@@ -9,12 +9,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-accent-industrial text-white hover:bg-accent-industrial/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]',
+          'bg-accent-industrial text-accent-industrial-foreground hover:bg-accent-industrial/85 active:bg-accent-industrial/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] disabled:opacity-40',
         secondary:
-          'border border-line-border bg-surface-card text-ink-primary hover:bg-surface-base shadow-sm',
-        ghost: 'text-ink-primary hover:bg-surface-base',
+          'border border-line-border bg-surface-card text-ink-primary hover:bg-surface-base shadow-sm disabled:opacity-45',
+        ghost: 'text-ink-primary hover:bg-surface-base disabled:opacity-45',
         destructive:
-          'bg-status-fail text-white hover:bg-status-fail/90',
+          'bg-status-fail text-white hover:bg-status-fail/90 disabled:opacity-45',
       },
       size: {
         default: 'h-9 px-4',

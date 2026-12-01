@@ -1,209 +1,295 @@
-import { useHealthQuery, useCategoriesQuery } from '@/hooks/use-system'
+import { Link } from 'react-router-dom'
+import { Package, Server, ShieldAlert, Cpu, Scan, Layers, Info, AlertTriangle } from 'lucide-react'
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useCurrentUser } from '@/hooks/use-auth'
 import { Badge } from '@/components/ui/badge'
-import { Package, Server, ShieldAlert, AlertTriangle, TrendingUp, Cpu } from 'lucide-react'
-import { Sparkline } from '@/components/ui/sparkline'
+import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
 import { BarChart } from '@/components/ui/bar-chart'
-import { formatRoleLabel, formatCategoryName } from '@/lib/utils'
 import { DefectBadges } from '@/components/ui/defect-badges'
-
-// Mock data for charts and stats
-const MOCK_TODAY_STATS = {
-  total: 1245,
-  pass: 1201,
-  fail: 44,
-  yieldRate: 96.5,
-}
-
-const MOCK_SPARKLINE_DATA = [92, 94, 93, 96, 95, 96.5, 96.2, 96.8, 97.1, 96.5]
-const MOCK_BAR_DATA = [
-  { label: '6AM', value: 120 },
-  { label: '8AM', value: 250 },
-  { label: '10AM', value: 380 },
-  { label: '12PM', value: 410 },
-  { label: '2PM', value: 390 },
-  { label: '4PM', value: 420 },
-]
-
-const MOCK_RECENT_DEFECTS = [
-  { id: '1', category: 'bottle', type: 'broken_large', time: 'Just now', severity: 'high' },
-  { id: '2', category: 'leather', type: 'cut', time: '2m ago', severity: 'medium' },
-  { id: '3', category: 'cable', type: 'bent_wire', time: '15m ago', severity: 'high' },
-  { id: '4', category: 'metal_nut', type: 'scratch', time: '42m ago', severity: 'low' },
-  { id: '5', category: 'toothbrush', type: 'missing_bristle', time: '1h ago', severity: 'medium' },
-]
+import { useCurrentUser } from '@/hooks/use-auth'
+import { useHealthQuery, useCategoriesQuery, useModelsQuery } from '@/hooks/use-system'
+import { useAnalyticsQuery } from '@/hooks/use-analytics'
+import { deriveSystemStatus } from '@/lib/status-helpers'
+import { formatRoleLabel, formatCategoryName } from '@/lib/utils'
 
 export function DashboardPage() {
   const user = useCurrentUser()
   const role = user?.role || 'operator'
 
-  const { data: health, isLoading: isLoadingHealth } = useHealthQuery()
+  const { data: health, isLoading: isLoadingHealth, isError: isHealthError } = useHealthQuery()
   const { data: categories, isLoading: isLoadingCategories } = useCategoriesQuery()
+  const { data: models } = useModelsQuery()
+  const { data: analytics, isLoading: isLoadingAnalytics } = useAnalyticsQuery(7, 'all')
 
-  // Reusable Widgets
-  const HeroKPIWidget = () => (
-    <Card className="col-span-full md:col-span-2 lg:col-span-4 bg-ink-primary text-surface-card overflow-hidden relative">
-      <CardContent className="p-6 md:p-10 flex flex-col md:flex-row items-center justify-between z-10 relative">
-        <div className="space-y-2 text-center md:text-left mb-6 md:mb-0">
-          <p className="text-sm font-medium text-surface-card/70 uppercase tracking-widest">Today's Yield Rate</p>
-          <div className="text-5xl md:text-7xl font-bold tracking-tight">{MOCK_TODAY_STATS.yieldRate}%</div>
-          <div className="flex items-center justify-center md:justify-start gap-2 text-sm text-status-pass mt-2">
-            <TrendingUp className="h-4 w-4" />
-            <span>+1.2% from yesterday</span>
-          </div>
-        </div>
-        <div className="w-full md:w-1/2 h-24">
-          <Sparkline data={MOCK_SPARKLINE_DATA} color="var(--status-pass)" strokeWidth={3} />
-        </div>
-      </CardContent>
-    </Card>
-  )
+  const sysStatus = deriveSystemStatus(health, {
+    isLoading: isLoadingHealth,
+    isError: isHealthError,
+  })
 
-  const SystemStatusWidget = () => (
-    <Card className="col-span-full md:col-span-1 lg:col-span-2">
-      <CardHeader>
-        <CardTitle className="text-base">System Status</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex items-center justify-between border-b border-line-border pb-3">
-          <div className="flex items-center gap-3">
-            <Server className="h-4 w-4 text-ink-secondary" />
-            <span className="text-sm font-medium">Backend API</span>
-          </div>
-          {isLoadingHealth ? <Skeleton className="h-4 w-12" /> : (
-            <Badge variant={health?.status === 'healthy' ? 'pass' : 'fail'}>
-              {health?.status || 'Offline'}
-            </Badge>
-          )}
-        </div>
-        <div className="flex items-center justify-between border-b border-line-border pb-3">
-          <div className="flex items-center gap-3">
-            <Package className="h-4 w-4 text-ink-secondary" />
-            <span className="text-sm font-medium">Active Models</span>
-          </div>
-          {isLoadingCategories ? <Skeleton className="h-4 w-8" /> : (
-            <span className="text-sm font-semibold">{categories?.total || 0}</span>
-          )}
-        </div>
-        <div className="flex items-center justify-between pb-1">
-          <div className="flex items-center gap-3">
-            <Cpu className="h-4 w-4 text-ink-secondary" />
-            <span className="text-sm font-medium">GPU Inference</span>
-          </div>
-          <span className="text-sm font-semibold text-status-pass">Online</span>
-        </div>
-      </CardContent>
-    </Card>
-  )
+  const isOffline = !sysStatus.backendReachable && !isLoadingHealth
+  const availableCategoriesCount = categories?.total ?? 0
+  const residentModels = health?.selected_model_loaded ?? []
+  const yoloAvailableCount = models?.yolo_models.filter((m) => m.available_for_demo || m.clean_research_eligible).length ?? 0
 
-  const RecentActivityWidget = () => (
-    <Card className="col-span-full lg:col-span-3">
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <div className="space-y-1">
-          <CardTitle className="text-base">Recent Defects</CardTitle>
-          <CardDescription>Live anomaly feed</CardDescription>
-        </div>
-        <div className="h-2 w-2 rounded-full bg-status-fail animate-pulse-slow" />
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-3 mt-2">
-          {MOCK_RECENT_DEFECTS.map((defect, i) => (
-            <div 
-              key={defect.id} 
-              className="flex items-center justify-between p-3 rounded-md bg-surface-base border border-line-border opacity-0 animate-[fade-in-up_0.4s_ease-out_forwards]"
-              style={{ animationDelay: `${i * 0.1}s` }}
-            >
-              <div className="flex items-center gap-3">
-                <div className={`p-1.5 rounded-sm ${defect.severity === 'high' ? 'bg-status-fail/10 text-status-fail' : 'bg-status-warning/10 text-status-warning'}`}>
-                  {defect.severity === 'high' ? <ShieldAlert className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}
-                </div>
-                <div>
-                  <div className="pt-1">
-                    <DefectBadges defects={defect.type} />
-                  </div>
-                  <p className="text-xs text-ink-secondary mt-1">{formatCategoryName(defect.category)}</p>
-                </div>
-              </div>
-              <div className="text-right">
-                <p className="text-xs font-medium text-ink-secondary">{defect.time}</p>
-                <Badge variant={defect.severity === 'high' ? 'fail' : 'warning'} className="mt-1 text-[10px] px-1.5 py-0">
-                  {defect.severity}
-                </Badge>
-              </div>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  )
+  const dailyBars =
+    analytics?.daily_trend.map((d) => ({
+      label: d.date.slice(5),
+      value: d.pass + d.fail + d.unthresholded,
+    })) ?? []
 
-  const VolumeChartWidget = () => (
-    <Card className="col-span-full md:col-span-1 lg:col-span-2 flex flex-col">
-      <CardHeader className="pb-2">
-        <CardTitle className="text-base">Inspection Volume</CardTitle>
-        <CardDescription>Processed today: {MOCK_TODAY_STATS.total.toLocaleString()}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-1 flex items-end">
-        <BarChart data={MOCK_BAR_DATA} height={100} />
-      </CardContent>
-    </Card>
-  )
-
-  // Layout logic based on role
   return (
-    <div className="space-y-6 max-w-[1400px]">
-      <div className="flex items-end justify-between">
+    <div className="space-y-6 pb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Operations Center</h1>
           <p className="mt-1 text-sm text-ink-secondary">
-            {user ? `Logged in as ${formatRoleLabel(user.role)}` : 'Loading workspace…'}
+            Logged in as {formatRoleLabel(role)}
+            {user?.assignedStation ? ` • ${user.assignedStation}` : ''}
           </p>
         </div>
-        <div className="hidden md:flex items-center gap-2">
-          <Badge variant="pass" className="gap-1.5 px-2.5 py-1 text-xs">
-            <div className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-            Live
-          </Badge>
-        </div>
+
+        <Badge variant={sysStatus.apiBadgeVariant} className="w-fit gap-2 py-1.5 px-3">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              sysStatus.pipelineReady
+                ? 'bg-status-pass'
+                : sysStatus.backendReachable
+                  ? 'bg-status-warning'
+                  : 'bg-status-fail'
+            }`}
+          />
+          {isLoadingHealth ? 'Checking Backend...' : sysStatus.apiBadgeLabel}
+        </Badge>
       </div>
 
-      <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
-        {(role === 'manager' || role === 'supervisor' || role === 'admin' || role === 'operator') && (
-          <HeroKPIWidget />
-        )}
-        
-        {role === 'operator' && (
-          <>
-            <RecentActivityWidget />
-            <div className="col-span-full lg:col-span-4 grid gap-6 md:grid-cols-2">
-              <SystemStatusWidget />
-              <VolumeChartWidget />
-            </div>
-          </>
-        )}
+      {health?.benchmark_demo_mode && (
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-[var(--radius-md)] border border-line-border bg-surface-card p-3.5 text-sm"
+        >
+          <Info className="h-4 w-4 text-ink-secondary mt-0.5 shrink-0" />
+          <div className="space-y-0.5">
+            <p className="font-medium text-ink-primary">Benchmark Demonstration Mode Active</p>
+            <p className="text-xs text-ink-secondary">
+              {health.benchmark_disclosure}
+            </p>
+          </div>
+        </div>
+      )}
 
-        {(role === 'quality_engineer' || role === 'admin') && (
-          <>
-            <div className="col-span-full lg:col-span-4 grid gap-6 md:grid-cols-2">
-              <SystemStatusWidget />
-              <VolumeChartWidget />
-              {/* Additional Quality Metrics could go here */}
-            </div>
-            <RecentActivityWidget />
-          </>
-        )}
+      {isOffline && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-[var(--radius-md)] border border-status-fail/30 bg-status-fail/10 p-3.5 text-sm text-status-fail"
+        >
+          <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
+          <div>
+            <p className="font-medium">Backend Offline</p>
+            <p className="text-xs opacity-90">{sysStatus.statusExplanation}</p>
+          </div>
+        </div>
+      )}
 
-        {(role === 'manager' || role === 'supervisor') && (
-          <>
-            <div className="col-span-full lg:col-span-4 grid gap-6 md:grid-cols-2">
-              <VolumeChartWidget />
-              <SystemStatusWidget />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+        {/* Yield / Inspection Summary Hero */}
+        <Card className="col-span-full lg:col-span-4 bg-surface-card">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="text-base">Real Inspection Summary (Last 7 Days)</CardTitle>
+              <CardDescription>Computed solely from persisted application inspection records</CardDescription>
             </div>
-            <RecentActivityWidget />
-          </>
-        )}
+            <Button asChild size="sm">
+              <Link to="/inspect">
+                <Scan className="h-4 w-4 mr-1.5" />
+                Inspect Image
+              </Link>
+            </Button>
+          </CardHeader>
+          <CardContent>
+            {isLoadingAnalytics ? (
+              <div className="space-y-3">
+                <Skeleton className="h-12 w-40" />
+                <Skeleton className="h-24 w-full" />
+              </div>
+            ) : isOffline ? (
+              <EmptyState
+                className="min-h-[180px] border-none bg-transparent"
+                icon={Server}
+                title="Telemetry unavailable"
+                description="Connect the FastAPI backend to load recorded inspection volume and yield metrics."
+              />
+            ) : !analytics || analytics.empty ? (
+              <EmptyState
+                className="min-h-[180px] border-none bg-transparent"
+                icon={Scan}
+                title="No inspections recorded yet"
+                description="Run a real inspection under Manual Inspection to populate live volume, yield, and defect metrics."
+              />
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div className="rounded-md border border-line-border bg-surface-base p-4">
+                  <p className="text-xs text-ink-secondary uppercase tracking-wider">Total Runs</p>
+                  <p className="text-2xl font-bold mt-1">{analytics.kpis.total_inspections}</p>
+                </div>
+                <div className="rounded-md border border-line-border bg-surface-base p-4">
+                  <p className="text-xs text-ink-secondary uppercase tracking-wider">Pass Rate</p>
+                  <p className="text-2xl font-bold mt-1 text-status-pass">
+                    {analytics.kpis.pass_rate != null ? `${analytics.kpis.pass_rate}%` : 'N/A'}
+                  </p>
+                </div>
+                <div className="rounded-md border border-line-border bg-surface-base p-4">
+                  <p className="text-xs text-ink-secondary uppercase tracking-wider">Fail / Unthresh.</p>
+                  <p className="text-2xl font-bold mt-1">
+                    {analytics.kpis.fail_count} / {analytics.kpis.unthresholded_count}
+                  </p>
+                </div>
+                <div className="rounded-md border border-line-border bg-surface-base p-4">
+                  <p className="text-xs text-ink-secondary uppercase tracking-wider">Avg Proc. Time</p>
+                  <p className="text-2xl font-bold mt-1">
+                    {analytics.kpis.avg_processing_time_s != null ? `${analytics.kpis.avg_processing_time_s}s` : 'N/A'}
+                  </p>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Truthful System Readiness Widget */}
+        <Card className="col-span-full lg:col-span-2">
+          <CardHeader>
+            <CardTitle className="text-base">System & Model Readiness</CardTitle>
+            <CardDescription>{sysStatus.statusExplanation}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <div className="flex items-center justify-between border-b border-line-border pb-2.5">
+              <div className="flex items-center gap-2.5">
+                <Server className="h-4 w-4 text-ink-secondary" />
+                <span className="font-medium">Backend API</span>
+              </div>
+              {isLoadingHealth ? (
+                <Skeleton className="h-4 w-16" />
+              ) : (
+                <Badge variant={sysStatus.apiBadgeVariant}>
+                  {sysStatus.backendReachable ? health?.status : 'Offline'}
+                </Badge>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between border-b border-line-border pb-2.5">
+              <div className="flex items-center gap-2.5">
+                <Package className="h-4 w-4 text-ink-secondary" />
+                <span className="font-medium">PatchCore Categories</span>
+              </div>
+              {isLoadingCategories ? (
+                <Skeleton className="h-4 w-12" />
+              ) : (
+                <span className="font-semibold">
+                  {sysStatus.patchcoreReady ? `${availableCategoriesCount} Ready` : 'Unavailable'}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between border-b border-line-border pb-2.5">
+              <div className="flex items-center gap-2.5">
+                <Layers className="h-4 w-4 text-ink-secondary" />
+                <span className="font-medium">YOLO11s Models</span>
+              </div>
+              <span className="font-semibold">
+                {sysStatus.yoloReady ? `${yoloAvailableCount || 'Ready'}` : 'Unavailable'}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between border-b border-line-border pb-2.5">
+              <div className="flex items-center gap-2.5">
+                <Cpu className="h-4 w-4 text-ink-secondary" />
+                <span className="font-medium">GPU Inference</span>
+              </div>
+              <span
+                className={`font-semibold text-xs text-right ${
+                  sysStatus.gpuOperational
+                    ? 'text-status-pass'
+                    : sysStatus.backendReachable
+                      ? 'text-ink-secondary'
+                      : 'text-status-fail'
+                }`}
+              >
+                {sysStatus.gpuLabel}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between pt-0.5 text-xs text-ink-secondary">
+              <span>Resident in Memory (Lazy)</span>
+              <span className="font-mono text-ink-primary truncate max-w-[170px]" title={residentModels.join(', ') || 'None'}>
+                {residentModels.length > 0 ? residentModels.join(', ') : 'None (unloaded)'}
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Daily Volume */}
+        <Card className="col-span-full md:col-span-1 lg:col-span-3 flex flex-col">
+          <CardHeader>
+            <CardTitle className="text-base">Daily Inspection Volume</CardTitle>
+            <CardDescription>
+              {analytics && !analytics.empty
+                ? `${analytics.kpis.total_inspections} total recorded inspections`
+                : 'No volume history yet'}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex-1 flex flex-col justify-end min-h-[200px]">
+            {dailyBars.length > 0 ? (
+              <div className="h-48">
+                <BarChart data={dailyBars} />
+              </div>
+            ) : (
+              <EmptyState
+                className="min-h-[160px] border-none bg-transparent"
+                icon={Package}
+                title="No daily volume data"
+                description="Recorded daily inspection counts will appear here after your first inspection."
+              />
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Recent Findings */}
+        <Card className="col-span-full lg:col-span-3">
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <div className="space-y-1">
+              <CardTitle className="text-base">Recent Non-Pass / Unthresholded Findings</CardTitle>
+              <CardDescription>Latest recorded FAIL or UNTHRESHOLDED runs</CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent>
+            {!analytics || analytics.empty || analytics.recent_defects.length === 0 ? (
+              <EmptyState
+                className="min-h-[160px] border-none bg-transparent"
+                icon={ShieldAlert}
+                title="No recorded findings"
+                description="Recent anomalous or unthresholded inspection records will appear here."
+              />
+            ) : (
+              <div className="space-y-3 mt-2">
+                {analytics.recent_defects.map((defect) => (
+                  <div
+                    key={defect.id}
+                    className="flex items-center justify-between gap-3 p-3 rounded-md bg-surface-base border border-line-border"
+                  >
+                    <div className="min-w-0">
+                      <DefectBadges defects={defect.defect_type} />
+                      <p className="text-xs text-ink-secondary mt-1 truncate">
+                        {formatCategoryName(defect.category)} • {new Date(defect.timestamp).toLocaleString()}
+                      </p>
+                    </div>
+                    <Badge variant={defect.status === 'FAIL' ? 'fail' : 'warning'}>{defect.status}</Badge>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </div>
   )

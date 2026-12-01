@@ -1,0 +1,14 @@
+{
+  "seed": 456,
+  "selection_split": "cal_val",
+  "cal_val_images": 1214,
+  "epochs_completed": 120,
+  "best_epoch": 104,
+  "val/precision(B)": 0.6136771435829714,
+  "val/recall(B)": 0.7365719755659725,
+  "val/mAP50(B)": 0.7233187737484262,
+  "val/mAP50-95(B)": 0.4823079220622052,
+  "expected_nc": 73,
+  "test_split_accessed": false,
+  "recorded_at_utc": "2026-11-30T04:25:24+00:00"
+}

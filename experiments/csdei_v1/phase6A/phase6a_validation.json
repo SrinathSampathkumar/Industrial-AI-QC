@@ -1,0 +1,12 @@
+{
+  "total_lineage_images": 24604,
+  "missing_image_paths": 0,
+  "protocol_a_count": 5354,
+  "protocol_a_official_test_leaked": 0,
+  "protocol_b_count": 5354,
+  "protocol_b_specimen_cross_split_leakage": 0,
+  "protocol_b_pixel_cross_split_leakage": 0,
+  "protocol_b_anomalous_invalid_yolo_labels": 0,
+  "protocol_b_anomalous_missing_masks": 0,
+  "all_checks_passed": true
+}

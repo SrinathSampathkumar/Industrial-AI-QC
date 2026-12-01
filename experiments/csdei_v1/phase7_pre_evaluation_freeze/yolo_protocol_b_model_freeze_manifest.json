@@ -1,0 +1,136 @@
+{
+  "schema_version": "phase7.yolo_model_freeze_manifest.v1",
+  "created_at_utc": "2026-11-30T05:50:11+00:00",
+  "status": "FROZEN_PRE_TEST_EVALUATION",
+  "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+  "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+  "split_claim": "IMAGE_DISJOINT_NOT_SPECIMEN_DISJOINT",
+  "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "locked_config_path": "experiments/csdei_v1/phase6C_revision1/final_approved_experiment_configs/yolo_protocol_b_config.yaml",
+  "locked_config_sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+  "manifest_path": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+  "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+  "class_mapping_path": "datasets_yolo/data.yaml",
+  "class_mapping_sha256": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+  "num_classes": 73,
+  "locked_evaluation_settings": {
+    "eval_imgsz": 640,
+    "eval_conf": 0.001,
+    "eval_iou": 0.6,
+    "eval_rect": true,
+    "eval_augment": false,
+    "evaluate_each_seed_independently": true,
+    "ensemble_authorized": false,
+    "use_last_pt_prohibited": true
+  },
+  "frozen_models": [
+    {
+      "seed": 42,
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed42__v1",
+      "frozen_checkpoint_role": "best_pt_selected_on_cal_val_ONLY",
+      "best_checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed42/weights/best.pt",
+      "best_checkpoint_sha256": "a133166da78756dbacc4d8d770e4ac12903a856e1671a0530fe68dade8b38d46",
+      "best_epoch": 91,
+      "last_checkpoint_path_not_for_eval": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed42/weights/last.pt",
+      "last_checkpoint_sha256": "f351d7e7391c3f3fa22e3f26b901bbf4ce4ea2f885a112a63a31430623f94cdf",
+      "verified_num_classes": 73,
+      "selection_record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_e8e5260e8f",
+      "selection_record_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed42/checkpoint_selection_record.json",
+      "selection_record_internal_sha256": "8a99e8b5895d1a0083c44f5e9d6631bdfc0fd908921e47d43fd339c82ca5cb55",
+      "selection_record_file_sha256": "318db56a0e48078a2226a3014b06d28807f2fb3c137e890303036c50ada49720",
+      "cal_val_summary_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed42/cal_val_validation_summary.json",
+      "cal_val_summary_sha256": "f3f5e4b384a8708c221640c9e646c76f43740612847dc11da279e4c9498ea484",
+      "cal_val_metrics": {
+        "precision": 0.701685513344962,
+        "recall": 0.695031370145567,
+        "mAP50": 0.7450940608731019,
+        "mAP50-95": 0.49600101331191404
+      },
+      "run_registry_path": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_yolo11s_protocol_b_clean_v1_seed42_run_registry.json",
+      "run_registry_sha256": "cf97526c9de55fdd3daf5bf57e60e960db87dc3b3e1342ff7f53156c6e95ba41",
+      "initialization_provenance": {
+        "mode": "CONTINUOUS_FRESH_73_CLASS_INIT",
+        "initializer_path": "yolo11s.pt",
+        "initializer_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+      },
+      "reproducibility_note": "Continuous uninterrupted 120-epoch training initialized from generic COCO yolo11s.pt."
+    },
+    {
+      "seed": 123,
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed123__v1",
+      "frozen_checkpoint_role": "best_pt_selected_on_cal_val_ONLY",
+      "best_checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/best.pt",
+      "best_checkpoint_sha256": "c3065e4bf850e5f1c14ed723a6fba00fa2e8c72c720b17c0c564fbd8d4a35f38",
+      "best_epoch": 95,
+      "last_checkpoint_path_not_for_eval": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/last.pt",
+      "last_checkpoint_sha256": "b6948e3d8d5230a5f23c516af5739e1397ed461296a62e7ef4b301513954a9b5",
+      "verified_num_classes": 73,
+      "selection_record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_37fecf2535",
+      "selection_record_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/checkpoint_selection_record.json",
+      "selection_record_internal_sha256": "93fb762d861fd5a7b56fb98b2d5a07d16f3eef47272d4cc3b05fa14b42a5b09e",
+      "selection_record_file_sha256": "d6493163e086bd7c1e49686ccc672a59bb03240eefb410ed45fc5682a84732c0",
+      "cal_val_summary_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/cal_val_validation_summary.json",
+      "cal_val_summary_sha256": "a4579f54f0f660d3ab9de311f2ba0a355045e9a6c36e09b811dbe7a4a4f6be8f",
+      "cal_val_metrics": {
+        "precision": 0.5949926333567876,
+        "recall": 0.7592884548475808,
+        "mAP50": 0.71118209914489,
+        "mAP50-95": 0.47743625845097204
+      },
+      "run_registry_path": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_yolo11s_protocol_b_clean_v1_seed123_run_registry.json",
+      "run_registry_sha256": "7976608cde9cb85391d5d43acd8f0210919d626221b7eafef2951bc87c7f5772",
+      "initialization_provenance": {
+        "mode": "INITIALIZED_FROM_COCO_THEN_RESUMED_EPOCH_79",
+        "initializer_path": "yolo11s.pt",
+        "initializer_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+        "resumed_from_epoch": 78,
+        "rng_state_saved_in_resume_ckpt": false
+      },
+      "reproducibility_note": "Paused cleanly after Epoch 78 and resumed from Epoch 79 via last.pt. Optimizer (AdamW), GradScaler, EMA, best_fitness, and cosine LR schedule were restored, but Ultralytics last.pt does not serialize Python/NumPy/PyTorch/CUDA RNG states or EarlyStopping patience state."
+    },
+    {
+      "seed": 456,
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed456__v1",
+      "frozen_checkpoint_role": "best_pt_selected_on_cal_val_ONLY",
+      "best_checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed456/weights/best.pt",
+      "best_checkpoint_sha256": "932d5fcaf92431853910fbf8a00a7a3115a04fdecb7015c8222f0dee6e62890a",
+      "best_epoch": 104,
+      "last_checkpoint_path_not_for_eval": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed456/weights/last.pt",
+      "last_checkpoint_sha256": "fcb57204aa13deb65c3c5518cfdda214acbcf621950f392b891ebed50c7bad8d",
+      "verified_num_classes": 73,
+      "selection_record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_0e5c6a9df2",
+      "selection_record_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed456/checkpoint_selection_record.json",
+      "selection_record_internal_sha256": "aae9e9eb3b981477f5195bd70af25aa64746b84cd3be95695400fc07bad96ecd",
+      "selection_record_file_sha256": "4cb894a95587bc1453f3943d095d631cf840b0515eb4979b6843e320ec45e5ab",
+      "cal_val_summary_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed456/cal_val_validation_summary.json",
+      "cal_val_summary_sha256": "9ce371bd0ad69761527e87f0d2cb60f2c58c9bc3e9c4887c0a938e504cdfc6ba",
+      "cal_val_metrics": {
+        "precision": 0.6136771435829714,
+        "recall": 0.7365719755659725,
+        "mAP50": 0.7233187737484262,
+        "mAP50-95": 0.4823079220622052
+      },
+      "run_registry_path": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_yolo11s_protocol_b_clean_v1_seed456_run_registry.json",
+      "run_registry_sha256": "4a1a665bf4f709fc9efcd9f0566339ce079fa8073eb68cd96ed6f05e7c5c9a29",
+      "initialization_provenance": {
+        "mode": "CONTINUOUS_FRESH_73_CLASS_INIT",
+        "initializer_path": "yolo11s.pt",
+        "initializer_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+      },
+      "reproducibility_note": "Continuous uninterrupted 120-epoch training initialized from generic COCO yolo11s.pt."
+    }
+  ],
+  "historical_limitations": {
+    "split_claim": "Image-disjoint only; physical-specimen identity not available.",
+    "historical_test_exposure": {
+      "exposed_test_images": 484,
+      "total_test_images": 484,
+      "prior_train_overlap": 355,
+      "prior_val_overlap": 130,
+      "prior_test_overlap": 484
+    },
+    "replication_scope": "Three repeated training seeds on the same image-disjoint train/cal_val split, not independent datasets.",
+    "seed123_resume_rng_limitation": "Seed 123 resumed from Epoch 79 without saved RNG state."
+  },
+  "test_gate_opened": false
+}

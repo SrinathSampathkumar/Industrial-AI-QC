@@ -66,6 +66,10 @@ class _PatchcoreTestDouble:
 
     def __init__(self, category: str) -> None:
         self.category = category
+        self.pre_processor = None
+
+    def parameters(self):
+        return iter([torch.zeros(1, dtype=torch.float32)])
 
     def __call__(self, image_tensor: torch.Tensor) -> SimpleNamespace:
         _, _, height, width = image_tensor.shape
@@ -81,6 +85,13 @@ class _PatchcoreTestDouble:
 
 class _ScoreScalerTestDouble:
     """Avoid joblib/scikit-learn artifact loading in the fast contract suite."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        self.provenance_cache: dict = {}
+
+    def load(self, category: str, **kwargs):
+        del category, kwargs
+        return self
 
     def normalize(self, score: float, category: str) -> float:
         del category
@@ -99,13 +110,16 @@ def fast_patchcore_pipeline(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> 
         loaded_categories.append(category)
         return _PatchcoreTestDouble(category)
 
-    def isolated_predict(category: str, image_path: str) -> dict:
+    def isolated_predict(category: str, image_path: str, **kwargs) -> dict:
+        kwargs.setdefault("mode", "LEGACY_DEMO")
         return inference_patchcore.predict_image(
             category=category,
             image_path=image_path,
             output_dir=str(tmp_path / "heatmaps"),
+            **kwargs,
         )
 
+    monkeypatch.setenv("INDUSTRIAL_QC_RUNTIME_MODE", "LEGACY_DEMO")
     monkeypatch.setattr(ModelRegistry, "is_trained", fake_is_trained)
     monkeypatch.setattr(ModelRegistry, "load", fake_load)
     monkeypatch.setattr(inference_patchcore, "ScoreScaler", _ScoreScalerTestDouble)

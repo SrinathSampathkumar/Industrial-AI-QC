@@ -1,8 +1,8 @@
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { loginFormSchema, type LoginFormValues } from '@/lib/schemas/api'
+import { zodV4Resolver } from '@/lib/schemas/zod-resolver'
 import { useLoginMutation } from '@/hooks/use-auth'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -24,7 +24,7 @@ export function LoginPage() {
     (location.state as { from?: string } | null)?.from ?? '/dashboard'
 
   const form = useForm<LoginFormValues>({
-    resolver: zodResolver(loginFormSchema),
+    resolver: zodV4Resolver(loginFormSchema),
     defaultValues: {
       email: '',
       password: '',
@@ -143,12 +143,17 @@ export function LoginPage() {
             </p>
 
             {import.meta.env.VITE_AUTH_MODE !== 'api' && (
-              <p className="rounded-[var(--radius-md)] border border-line-border bg-surface-base p-3 text-xs text-ink-secondary">
-                Dev sign-in: <span className="font-mono">operator@plant.local</span>{' '}
-                / <span className="font-mono">Password1!</span> (other roles use the
-                same password — see{' '}
-                <code className="font-mono">src/lib/auth/dev-auth.ts</code>).
-              </p>
+              <div className="rounded-[var(--radius-md)] border border-line-border bg-surface-base p-3 text-xs text-ink-secondary space-y-1">
+                <p className="font-medium text-ink-primary">
+                  Local Demo Authentication Only (Client-Side)
+                </p>
+                <p>
+                  Uses <code className="font-mono">localStorage</code> for interface role switching (not production security).
+                  Accounts: <span className="font-mono">admin@plant.local</span> or{' '}
+                  <span className="font-mono">operator@plant.local</span> /{' '}
+                  <span className="font-mono">Password1!</span>.
+                </p>
+              </div>
             )}
           </form>
 

@@ -1,0 +1,73 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "toothbrush",
+  "model_id": "phase6c_rev1__patchcore_a2__toothbrush__v1",
+  "checkpoint_sha256": "18324b331188ee51da9628bd865c04eced056f36a396d2733a8863b147a21cdd",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 12,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_003",
+      "source_sha256": "6367bb821a62c5ef3d6869ecce459c3fb078c1e77162478ea61d47f3792b74ac",
+      "score": 28.71066665649414
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_011",
+      "source_sha256": "43515f65d3676e37ac3be6bd0f3365ed1c539d0aabbb0139dd282e6b4549cf65",
+      "score": 30.388402938842773
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_014",
+      "source_sha256": "76be1c5eb9bfe78c3c4ac8bfc0929bd779f347d0b97cded634456a0389f7a062",
+      "score": 29.038997650146484
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_016",
+      "source_sha256": "20661718848952cf7d4debdf97fc2f899736241fdedcc7fce237fe68a6cf9aba",
+      "score": 31.3283748626709
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_022",
+      "source_sha256": "5420f1939bfdf5bde163099bd078c44d57462e01eaf0e37349058acbef16ac41",
+      "score": 29.91922950744629
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_028",
+      "source_sha256": "6fac63159596835116229964b74af3d5848c72832dd3c1dca7ba24bdcd488c4e",
+      "score": 30.127519607543945
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_033",
+      "source_sha256": "4b2167c641a5140b6c60cde2274257844448abd83cf6c6a173ce221bd2c893ce",
+      "score": 32.351287841796875
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_040",
+      "source_sha256": "0dc90c4e1a0dab6b4d716a66a3e17a88dcecf7e22e48705655f4046981bf48b4",
+      "score": 31.487266540527344
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_050",
+      "source_sha256": "f803f519bf9c0f14e9b11727afe4c2dbab539aa7bd1850ec33a4440b246ab1e1",
+      "score": 33.13699722290039
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_052",
+      "source_sha256": "0c151eaa9a43f57fea055976c438d75113ae46bc0bcb9ad7eaf21c7ecbe924ec",
+      "score": 29.662137985229492
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_056",
+      "source_sha256": "ea706e338c46a2d7037b5dac4ad990adc797ba73bae7bcdeacc21fe50c85ed56",
+      "score": 34.575401306152344
+    },
+    {
+      "image_id": "spec_mvtec_toothbrush_train_good_057",
+      "source_sha256": "a31aa65ec5654993890efc6d84040ab14ac2e097d06bf2fb927e9e8e200fcce9",
+      "score": 29.857213973999023
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T08:58:34+00:00"
+}

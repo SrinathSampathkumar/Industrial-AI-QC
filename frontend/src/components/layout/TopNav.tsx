@@ -15,15 +15,22 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { ProductLineSwitcher } from '@/components/layout/ProductLineSwitcher'
 import { useCurrentUser, useLogout } from '@/hooks/use-auth'
 import { useHealthQuery } from '@/hooks/use-system'
+import { deriveSystemStatus } from '@/lib/status-helpers'
 import { formatRoleLabel } from '@/lib/utils'
 import { applyThemeClass, useThemeStore, type ThemeMode } from '@/store/theme-store'
+import { useSettingsStore } from '@/store/settings'
 
 export function TopNav({ onMobileMenuClick }: { onMobileMenuClick?: () => void }) {
   const user = useCurrentUser()
   const logout = useLogout()
-  const { data: health } = useHealthQuery()
+  const { data: health, isLoading: isHealthLoading, isError: isHealthError } = useHealthQuery()
   const mode = useThemeStore((s) => s.mode)
   const setMode = useThemeStore((s) => s.setMode)
+  const updateSettings = useSettingsStore((s) => s.updateSettings)
+  const sysStatus = deriveSystemStatus(health, {
+    isLoading: isHealthLoading,
+    isError: isHealthError,
+  })
 
   const initials = useMemo(() => {
     if (!user?.name) return '?'
@@ -38,6 +45,7 @@ export function TopNav({ onMobileMenuClick }: { onMobileMenuClick?: () => void }
   const setTheme = (next: ThemeMode) => {
     setMode(next)
     applyThemeClass(next)
+    updateSettings({ theme: next })
   }
 
   return (
@@ -67,8 +75,8 @@ export function TopNav({ onMobileMenuClick }: { onMobileMenuClick?: () => void }
       <div className="ml-auto flex items-center gap-2">
         <ProductLineSwitcher />
 
-        <Badge variant={health?.pipeline_ready ? 'pass' : 'warning'}>
-          API {health?.pipeline_ready ? 'ready' : 'checking'}
+        <Badge variant={sysStatus.apiBadgeVariant} title={sysStatus.statusExplanation}>
+          {sysStatus.apiBadgeLabel}
         </Badge>
 
         <Button

@@ -1,19 +1,22 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useCategoriesQuery } from '@/hooks/use-system'
 import { useProductLineStore } from '@/store/product-line-store'
-import { cn } from '@/lib/utils'
+import { cn, formatCategoryName } from '@/lib/utils'
 
 export function ProductLineSwitcher() {
-  const { data, isLoading } = useCategoriesQuery()
+  const { data, isLoading, isError } = useCategoriesQuery()
   const activeLine = useProductLineStore((s) => s.activeLine)
   const setActiveLine = useProductLineStore((s) => s.setActiveLine)
 
-  const categories = data
-    ? Object.keys(data.categories).sort()
-    : []
+  const categories = useMemo(
+    () => (data ? Object.keys(data.categories).sort() : []),
+    [data],
+  )
 
   useEffect(() => {
-    if (!activeLine && categories.length > 0) {
+    if (categories.length === 0 && activeLine) {
+      setActiveLine(null)
+    } else if (!activeLine && categories.length > 0) {
       setActiveLine(categories[0] ?? null)
     }
   }, [activeLine, categories, setActiveLine])
@@ -27,18 +30,20 @@ export function ProductLineSwitcher() {
           isLoading && 'opacity-60',
         )}
         value={activeLine ?? ''}
-        onChange={(event) =>
-          setActiveLine(event.target.value || null)
-        }
-        disabled={isLoading || categories.length === 0}
+        onChange={(event) => setActiveLine(event.target.value || null)}
+        disabled={isLoading || isError || categories.length === 0}
         aria-label="Select active product line"
       >
-        {categories.length === 0 ? (
-          <option value="">No categories</option>
+        {isLoading ? (
+          <option value="">Loading...</option>
+        ) : isError ? (
+          <option value="">API unavailable</option>
+        ) : categories.length === 0 ? (
+          <option value="">No models configured</option>
         ) : (
           categories.map((category) => (
             <option key={category} value={category}>
-              {category.replace(/_/g, ' ')}
+              {formatCategoryName(category)}
             </option>
           ))
         )}

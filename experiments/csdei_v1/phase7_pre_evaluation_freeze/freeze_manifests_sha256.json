@@ -1,0 +1,9 @@
+{
+  "created_at_utc": "2026-11-30T05:50:11+00:00",
+  "manifests": {
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/yolo_protocol_b_model_freeze_manifest.json": "b84c6a50781c7a0f08f86a073369186bcd5c4042338b74b2c14625e5fbf63822",
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/patchcore_a1_a2_model_freeze_manifest.json": "7d623b46ee28104189197e9731a231f9b29716359458afb594058190afaea1b7",
+    "experiments/csdei_v1/phase7_pre_evaluation_freeze/phase7_pre_evaluation_plan.json": "7d259c91766b3f347424377847ca38f08971a9884c48640f56104c03279005ae"
+  },
+  "test_gate_opened": false
+}

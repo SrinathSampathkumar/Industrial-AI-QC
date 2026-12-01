@@ -1,0 +1,42 @@
+{
+  "mvtec_total_accounted_a1": 5354,
+  "mvtec_total_accounted_a2": 5354,
+  "mvtec_total_accounted_b": 5354,
+  "a1_train_count": 3629,
+  "a1_cal_count": 0,
+  "a1_test_count": 1725,
+  "a1_official_test_leaked": 0,
+  "a2_train_count": 2903,
+  "a2_cal_count": 726,
+  "a2_test_count": 1725,
+  "a2_train_cal_overlap": 0,
+  "a2_official_test_leaked": 0,
+  "b_split_counts": {
+    "cal_val": 1214,
+    "train": 3656,
+    "test": 484
+  },
+  "b_pixel_cross_split_leakage": 0,
+  "b_exact_sha_cross_split_leakage": 0,
+  "b_terminology_claims_valid": true,
+  "legacy_patchcore_artifacts_quarantined": 34,
+  "legacy_patchcore_any_permitted": false,
+  "historical_test_exposure": {
+    "total_protocol_b_test_images": 484,
+    "used_in_prior_train": 355,
+    "used_in_prior_val": 130,
+    "used_in_prior_test": 484,
+    "unique_union_exposed": 484,
+    "train_and_val_overlap": 76
+  },
+  "yolo_normal_label_states": {
+    "LABEL_EXISTS_EMPTY": 3786,
+    "LABEL_DOES_NOT_EXIST": 310
+  },
+  "yolo_anomalous_label_states": {
+    "LABEL_EXISTS_NON_EMPTY": 1258
+  },
+  "yolo_anomalous_invalid_count": 0,
+  "ultralytics_background_semantics_verified": true,
+  "all_checks_passed": true
+}

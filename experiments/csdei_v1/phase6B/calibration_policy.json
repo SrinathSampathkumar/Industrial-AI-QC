@@ -1,0 +1,110 @@
+{
+  "schema_version": "phase6b.calibration_policy.v1",
+  "generated_at_utc": "2026-11-25T12:44:39+00:00",
+  "policy": {
+    "policy_id": "normal_only_conformal_quantile_alpha05_v1",
+    "calibration_method": "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE",
+    "metric_name": "normal_false_reject_rate",
+    "alpha": 0.05,
+    "order_statistic_rule": "k = ceil((n + 1) * (1 - alpha)) over ascending normal calibration scores",
+    "comparison_rule": "Anomaly iff score > threshold (strict inequality)",
+    "tie_handling": "Boundary ties (score == threshold) are classified as Normal to preserve finite-sample <= alpha false-reject coverage.",
+    "insufficient_sample_status": "NOT_CALIBRATABLE_AT_TARGET_ALPHA",
+    "no_silent_pooling": true,
+    "no_fallback_quantile_method": true
+  },
+  "minimum_n_for_alpha_0_05": 19,
+  "protocol_a2_category_sample_feasibility": {
+    "bottle": {
+      "protocol_a2_normal_cal_n": 42,
+      "order_statistic_k_at_alpha_0_05": 41,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "cable": {
+      "protocol_a2_normal_cal_n": 45,
+      "order_statistic_k_at_alpha_0_05": 44,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "capsule": {
+      "protocol_a2_normal_cal_n": 44,
+      "order_statistic_k_at_alpha_0_05": 43,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "carpet": {
+      "protocol_a2_normal_cal_n": 56,
+      "order_statistic_k_at_alpha_0_05": 55,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "grid": {
+      "protocol_a2_normal_cal_n": 53,
+      "order_statistic_k_at_alpha_0_05": 52,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "hazelnut": {
+      "protocol_a2_normal_cal_n": 78,
+      "order_statistic_k_at_alpha_0_05": 76,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "leather": {
+      "protocol_a2_normal_cal_n": 49,
+      "order_statistic_k_at_alpha_0_05": 48,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "metal_nut": {
+      "protocol_a2_normal_cal_n": 44,
+      "order_statistic_k_at_alpha_0_05": 43,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "pill": {
+      "protocol_a2_normal_cal_n": 53,
+      "order_statistic_k_at_alpha_0_05": 52,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "screw": {
+      "protocol_a2_normal_cal_n": 64,
+      "order_statistic_k_at_alpha_0_05": 62,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "tile": {
+      "protocol_a2_normal_cal_n": 46,
+      "order_statistic_k_at_alpha_0_05": 45,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "toothbrush": {
+      "protocol_a2_normal_cal_n": 12,
+      "order_statistic_k_at_alpha_0_05": 13,
+      "calibratable_at_alpha_0_05": false,
+      "status": "NOT_CALIBRATABLE_AT_TARGET_ALPHA"
+    },
+    "transistor": {
+      "protocol_a2_normal_cal_n": 43,
+      "order_statistic_k_at_alpha_0_05": 42,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "wood": {
+      "protocol_a2_normal_cal_n": 49,
+      "order_statistic_k_at_alpha_0_05": 48,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    },
+    "zipper": {
+      "protocol_a2_normal_cal_n": 48,
+      "order_statistic_k_at_alpha_0_05": 47,
+      "calibratable_at_alpha_0_05": true,
+      "status": "ELIGIBLE_WHEN_SCORES_COMPUTED"
+    }
+  },
+  "note": "No thresholds or scalers were fitted in Phase 6B; feasibility derived strictly from Protocol A2 sample counts."
+}

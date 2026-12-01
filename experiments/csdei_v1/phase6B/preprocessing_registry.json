@@ -1,0 +1,35 @@
+{
+  "schema_version": "phase6b.preprocessing_registry.v1",
+  "generated_at_utc": "2026-11-25T12:44:39+00:00",
+  "configs": {
+    "patchcore_mvtec_256_rgb_v1": {
+      "config_id": "patchcore_mvtec_256_rgb_v1",
+      "resize_height": 256,
+      "resize_width": 256,
+      "interpolation": "BILINEAR",
+      "antialias": true,
+      "channel_order": "RGB",
+      "tensor_dtype": "float32",
+      "input_range": [
+        0.0,
+        1.0
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "crop_or_padding": "none",
+      "center_crop_size": null,
+      "matches_anomalib_default": true
+    }
+  },
+  "training_caller": "scripts/training/train_patchcore.py -> Patchcore.configure_pre_processor(...)",
+  "inference_caller": "scripts/inference/inference_patchcore.py -> build_patchcore_transform('patchcore_mvtec_256_rgb_v1')",
+  "parity_status": "UNIFIED_SINGLE_SOURCE_OF_TRUTH"
+}

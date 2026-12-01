@@ -1,0 +1,101 @@
+schema_version: "phase6c_revision1.patchcore_config.v1"
+experiment_id: "phase6c_patchcore_a2_normal_cal_v1"
+phase: "6C_REVISION1"
+status: "LOCKED_PRE_EXECUTION"
+
+governance:
+  runtime_mode: "CLEAN_RESEARCH"
+  split_protocol: "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE"
+  canonical_registry_path: "experiments/csdei_v1/phase6B_revision1/canonical_model_registry.json"
+  canonical_registry_sha256: "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d"
+  registered_model_id_template: "phase6c_rev1__patchcore_a2__{category}__v1"
+  registered_threshold_id_template: "phase6c_rev1__thresh_a2__{category}__v1"
+  overwrite_guard:
+    overwrite: false
+    exist_ok: false
+    fail_if_output_exists: true
+    preserve_legacy_models_dir: "models/patchcore/"
+
+dataset:
+  manifest_path: "experiments/csdei_v1/phase6A_revision1/protocol_a2_normal_calibrated.csv"
+  manifest_sha256: "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29"
+  materialized_train_workspace: "experiments/csdei_v1/phase6C_runs/datasets_a2_train_cal/"
+  real_file_copies_only: true
+  forbid_links_or_junctions: true
+  counts:
+    train_normal_images: 2903
+    calibration_normal_images: 726
+    official_test_images: 1725
+    categories: 15
+
+model:
+  model_family: "patchcore"
+  backbone: "wide_resnet50_2"
+  pretrained_backbone: "ImageNet_TV_DEFAULT"
+  layers:
+    - "layer2"
+    - "layer3"
+  coreset_sampling_ratio: 0.1
+  num_neighbors: 9
+  seed: 42
+  preprocessing_configuration_id: "patchcore_mvtec_256_rgb_v1"
+  val_split_mode: "none"
+  test_split_mode: "none"
+  must_not_substitute_a1_memory_banks: true
+
+calibration:
+  enabled: true
+  policy_id: "normal_only_conformal_quantile_alpha05_v1"
+  calibration_method: "NORMAL_ONLY_ORDER_STATISTIC_CONFORMAL_QUANTILE"
+  score_representation: "RAW_ANOMALY_SCORES_ONLY"
+  scaler_policy: "NO_MINMAX_OR_ROBUST_SCALER"
+  metric_name: "normal_false_reject_rate"
+  target_normal_false_reject_rate: 0.05
+  order_statistic_rule: "k = ceil((n + 1) * (1 - alpha))"
+  comparison_rule: "Anomaly iff score > threshold (strict inequality; ties -> Normal)"
+  minimum_n_for_alpha_0_05: 19
+  no_silent_pooling: true
+  no_fallback_quantile_method: true
+  not_calibratable_categories:
+    toothbrush:
+      cal_normal_n: 12
+      required_k: 13
+      status: "NOT_CALIBRATABLE_AT_TARGET_ALPHA"
+      operating_point_eval: "BLOCKED"
+
+evaluation:
+  sealed_test_gate_required: true
+  single_frozen_test_pass: true
+  threshold_free_metrics:
+    - "image_auroc"
+    - "image_auprc"
+    - "pixel_auroc"
+    - "pixel_aupro_fpr030"
+  threshold_dependent_metrics_14_calibratable_categories:
+    - "normal_false_reject_rate"
+    - "miss_rate_far"
+    - "f1"
+    - "precision"
+    - "recall"
+    - "accuracy"
+  bootstrap_ci_resamples: 1000
+
+resources:
+  device_policy: "cuda"
+  no_silent_cpu_fallback: true
+  max_parallel_gpu_jobs: 1
+  max_resident_models: 1
+  sequential_category_execution: true
+  clear_cuda_cache_between_categories: true
+  train_batch_size: 8
+  eval_batch_size: 8
+  num_workers: 0
+  amp: false
+
+outputs:
+  root_dir: "experiments/csdei_v1/phase6C_runs/patchcore_a2/"
+  per_category_dir_template: "experiments/csdei_v1/phase6C_runs/patchcore_a2/{category}/"
+  thresholds_dir: "experiments/csdei_v1/phase6C_runs/patchcore_a2/thresholds/"
+  predictions_csv: "experiments/csdei_v1/phase6C_runs/patchcore_a2/raw_predictions_a2.csv"
+  summary_csv: "experiments/csdei_v1/phase6C_runs/patchcore_a2/metrics_a2_calibrated.csv"
+  registry_updates_json: "experiments/csdei_v1/phase6C_runs/patchcore_a2/registry_entries_a2.json"

@@ -1,0 +1,223 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "bottle",
+  "model_id": "phase6c_rev1__patchcore_a2__bottle__v1",
+  "checkpoint_sha256": "0ad3941080d5ad49b2cd971f699b64e8502e7ed75596d157f749616c2664cefb",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 42,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_bottle_train_good_000",
+      "source_sha256": "8a25eb07475a5102f4823fefd82662dd65f8f2a0a333bf958124ceeee38f0e38",
+      "score": 31.559677124023438
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_004",
+      "source_sha256": "e322ab1ce2714be77610b25209d5ce91df9ef3f434403cf3dc5041f469d2ade3",
+      "score": 23.325620651245117
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_009",
+      "source_sha256": "935dd12766cf96bbdeb48ba5801a896cbd7047212f601077d1adef0db9a6ae57",
+      "score": 23.927082061767578
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_010",
+      "source_sha256": "ad500d6c2c625ecc17f8b276a597f76ce5cabfece6326fd39682b5d6b9192db0",
+      "score": 21.99324607849121
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_016",
+      "source_sha256": "92a6d4b311360bcd5c96ae630a377ea2ebcb29d9b9a39e2f0c1c3ad1f1b88a9a",
+      "score": 22.06342887878418
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_018",
+      "source_sha256": "83b1d0683d6c9dbf41ab72464838991bbb931dff24d644cd8e4bf7582ef784ce",
+      "score": 25.00306510925293
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_021",
+      "source_sha256": "92fe0a4a396df3bc95852130a063c241486dccb21ac54017145265a1a5dd72f2",
+      "score": 22.467451095581055
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_022",
+      "source_sha256": "f8e1ece1086cc7e75dcacffdb7ac5485f767a7a53cb2f92033fc29f58e2708ba",
+      "score": 24.48691177368164
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_026",
+      "source_sha256": "8c9ae9da77c9a3add73dae83d25abbd444ee9445d4e4c6f1d27d946421fa6542",
+      "score": 23.732717514038086
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_031",
+      "source_sha256": "47980ffc9411c7ef921b750051640587d829f34b2326e08144b0ac3a5e28c106",
+      "score": 25.080219268798828
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_037",
+      "source_sha256": "3575e4f0785d679737e5d870d4ab308be47ea1565c0b4b6c8d76af502f9a080b",
+      "score": 23.881746292114258
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_038",
+      "source_sha256": "905e9e23f2c982de65f7687ad31d35c750f4812cf681b7263b6cd072548d474d",
+      "score": 27.771448135375977
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_042",
+      "source_sha256": "034e70851f06468c7c48fee1845a890074f96887beaa08c0d72b86b10aa4343c",
+      "score": 29.786863327026367
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_044",
+      "source_sha256": "4ec7f7015c79583007984f83a57df369c6f81551d095386d3c3e9a4554be3aee",
+      "score": 23.91622543334961
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_052",
+      "source_sha256": "af57768856d61b24bfdd780989cc5a6623a14c3fd66be2d755af16560fe0e8db",
+      "score": 21.97821617126465
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_053",
+      "source_sha256": "60b6cc8478b5638a07677159ddb2d9310eafb8ec86458661ad9163693a0dbab8",
+      "score": 25.470266342163086
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_055",
+      "source_sha256": "7e2044cf73cb8df6b2d728553ab2a5d0366e93374beabe22a3e412ddd9d9907e",
+      "score": 26.443288803100586
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_070",
+      "source_sha256": "3689f72faebef73b1697dd8cf5e62614d06c305c84befe0655eefd0e6a4f7d45",
+      "score": 21.1484317779541
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_071",
+      "source_sha256": "ae1e456faaa780be0379f6ae80207d27be94369deef26e26d4cc9a62fc0dc872",
+      "score": 25.058788299560547
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_072",
+      "source_sha256": "e5f4084f3a58ea10d75f9baa674e830ab07658920d10dcd90f25d332fdc650c8",
+      "score": 24.716575622558594
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_083",
+      "source_sha256": "2ad85b709cd69e57a816f46ef33da97056a47ed4311a4c6b1d81878bf169fe4e",
+      "score": 24.734758377075195
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_086",
+      "source_sha256": "b440fd1c2dc1b8621dae3697a59b75be7046675045c8bc91715f755962435738",
+      "score": 24.752696990966797
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_097",
+      "source_sha256": "c56961852e48d230edf7edb841f5ca8644cf0c37c6669ac9e604fb674b6e4ada",
+      "score": 28.04666519165039
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_108",
+      "source_sha256": "c2af50f74c6d58638e645a9fb055ab56439d0e67a4da8daa63d00e61220c47b0",
+      "score": 22.631023406982422
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_110",
+      "source_sha256": "319d8fecca8a1c0f16a3e809598c8fead6716184b74d29a43a8de4dd0d4d6408",
+      "score": 22.52216911315918
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_116",
+      "source_sha256": "4ddfaaeec9edb8483cd037577e3f78a1642737f2894189b128327c3bf19fa485",
+      "score": 29.61577796936035
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_117",
+      "source_sha256": "94ce4a1ae16cea15ec2cd49deb1fde4461ad3b17956019c428904d1480fac2c2",
+      "score": 26.088712692260742
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_123",
+      "source_sha256": "3b43b81d89c9e3ba46c91ba2eef5c86c932626d91e8ed1ecf53b2a657075f0cd",
+      "score": 24.124614715576172
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_132",
+      "source_sha256": "fb22cbb08c73151c8aa89c415d88b23688dccf394444243f04e9c192f2de83b1",
+      "score": 36.29135513305664
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_134",
+      "source_sha256": "ce3d2d784e15987c508213c87ea538e4dd82639856ce1ffd5701b175143249d4",
+      "score": 25.15453338623047
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_142",
+      "source_sha256": "a814867244980bcb110736f1dde7dcca3eb17e710f0a7bae4d2b1f5efe06f005",
+      "score": 21.006589889526367
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_143",
+      "source_sha256": "ec15d8a9a4d1a476b96e03ffbaf3607362f6f80f42c6f968a17d7984c63d3794",
+      "score": 23.082555770874023
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_147",
+      "source_sha256": "effbfa26216c3804c353abf7fa8a15b802612706fc929d6176bef6ce17882652",
+      "score": 24.9302978515625
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_160",
+      "source_sha256": "041466aef5f025bef0f0f39a73caae2ba4bc78fbfc1158391bb45fdd98deaa62",
+      "score": 29.37032127380371
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_162",
+      "source_sha256": "867f712355bb3b48debff36ae7aa6959a04c2886ce1fee7dbde8966302ac8b61",
+      "score": 23.98701286315918
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_174",
+      "source_sha256": "2fc95a18e00634fd3ccb286cf04ce92f945d817368caf7865462434103f820b8",
+      "score": 21.870704650878906
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_178",
+      "source_sha256": "2f0bb978b83cf3bd2ff5f991a2978343d9604090d7255ff27557ab3888e49692",
+      "score": 24.52730941772461
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_182",
+      "source_sha256": "74d3e9c93703ce8d8e75cc27bacd72a7cb6ae3b02c3ef24594dc557a22af335e",
+      "score": 24.73066520690918
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_192",
+      "source_sha256": "465ba527bdf40e00325285abe7b6028813661a7420a59e3dadd287c0290c8f87",
+      "score": 23.289676666259766
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_197",
+      "source_sha256": "852d1cf77861a48bfd88ebc23a0667fc062786e527ecbd385cfa5692213c96dc",
+      "score": 25.687170028686523
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_206",
+      "source_sha256": "d8c79bc8793403ad4a731bfda783b34126396f27ded0268392c2eea6ba6d3280",
+      "score": 23.911304473876953
+    },
+    {
+      "image_id": "spec_mvtec_bottle_train_good_208",
+      "source_sha256": "87bd5efa31f4d982b18104060c2a105c3981fa91f47b28b6be8fac2170b1b80d",
+      "score": 25.468355178833008
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T06:08:52+00:00"
+}

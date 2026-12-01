@@ -1,0 +1,253 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "zipper",
+  "model_id": "phase6c_rev1__patchcore_a2__zipper__v1",
+  "checkpoint_sha256": "44e4ebd9543fcedee3f89ece2adb1b810a4ff580ebd44facef8eb65e61179221",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 48,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_zipper_train_good_000",
+      "source_sha256": "42e15bf4d9672ad7b0fa08e99110aa9b9715b9c1889a820220db101cf76fec29",
+      "score": 19.69771385192871
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_006",
+      "source_sha256": "0968b61639e29abc2882dc2de52842dc7a1352a594672fffcf11a0cc7111e708",
+      "score": 22.643442153930664
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_012",
+      "source_sha256": "892761c98dd3928fff8018e2a52d10ca027eba9b55057c01ad385d9906b0bdbd",
+      "score": 24.9256534576416
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_014",
+      "source_sha256": "c4820a6a264c846698599674cc78ed02eb25059930998c488e7102e52431a8ad",
+      "score": 21.315425872802734
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_018",
+      "source_sha256": "847fca636123a2a2de33b79d16163c3801e86d3b7404bb6c094fdc15e8200461",
+      "score": 21.447336196899414
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_019",
+      "source_sha256": "c3303be0ace83a02e72e75c8de771f84931efd8c08232a39102db033e7e79924",
+      "score": 21.778724670410156
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_034",
+      "source_sha256": "080ca315e1b9553dc7baf978dc9aebb275d735d5215728fd97943df93ac70c77",
+      "score": 25.29988670349121
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_035",
+      "source_sha256": "51e37e51c761877e9911361cf9bfec531ec2d36fca6921e30b23c3c26ef2da8e",
+      "score": 26.26215362548828
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_039",
+      "source_sha256": "8f9816a921dd8ad608d48d04319370944df8ea27655c1c51fd95884572dde21a",
+      "score": 26.37765884399414
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_043",
+      "source_sha256": "8cd32b5c80e95ffd905ec35eb933b27e0ba1e67a84365a2d1b0092302593707e",
+      "score": 22.411827087402344
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_052",
+      "source_sha256": "d2559e4d080a78bf6e0531428f91e115be95a6d8ceb99741c7c7ed3cf8396ec4",
+      "score": 20.267684936523438
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_054",
+      "source_sha256": "33d1ed15c6c965f2c2c57ddd8ab4ffa21c164f5da9a169e53b6d880081b17f7a",
+      "score": 19.977310180664062
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_055",
+      "source_sha256": "7c2fe27df0863e936bc323f85626951a1e0764b0830f1e897bf77f843d0a7574",
+      "score": 20.04478645324707
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_060",
+      "source_sha256": "0adf47e8cfaabf3a6ab0c047c8e2690f3d57f90c7ad4f767379c4a3a06feebaf",
+      "score": 22.45170021057129
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_068",
+      "source_sha256": "1b0885f69453de2583a72e053da785f782a6e749c5e227a6996e0f4a924e143a",
+      "score": 21.370922088623047
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_071",
+      "source_sha256": "1f681c1e17de323b7ab641967313bc985aaa7738cc110bdc861938f31a1591f4",
+      "score": 22.276111602783203
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_072",
+      "source_sha256": "c10cf0172d18dad3be8e493fa604f8008a70d63dc3221e04714674f1ee75ef38",
+      "score": 24.69321060180664
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_079",
+      "source_sha256": "33796858c8bd9db86f1f61a23f492a321e8ce409058cb3a37baa02d35f6cd365",
+      "score": 19.811817169189453
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_083",
+      "source_sha256": "7424eb85eded2e1df10c37c893a7b38d87550a5caeb3630cd0e63726272f57f0",
+      "score": 23.41359519958496
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_088",
+      "source_sha256": "13c2f7ccbd22c90c0147f4095434d7800e5107a5c54e7e400b01423a7337f1f8",
+      "score": 22.425148010253906
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_094",
+      "source_sha256": "57563be87fb6894d8d4e5b300e5fbd410319e1f631b8f359a218637e6e363c76",
+      "score": 21.260608673095703
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_098",
+      "source_sha256": "07ef8dbf0c4128b43d6badb03863ee696a54c09915720d5c1f94807668cccf20",
+      "score": 20.97721290588379
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_100",
+      "source_sha256": "0123a1e008626d71bda9f8ba9badfe36d5c2b278143fa851c40ec94d77a4e2f5",
+      "score": 19.88686180114746
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_104",
+      "source_sha256": "d0b7740f92d90f0a1da95b87ed4e31fb0ea1fed7b9f36bca280f1b57a6db9116",
+      "score": 21.166240692138672
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_116",
+      "source_sha256": "20213f418d63cfc878865e10332731e05ca53199b54b1110ad9af8e75f3e1c50",
+      "score": 24.571199417114258
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_121",
+      "source_sha256": "bd1a260b46536329b186c8be55852ab9804515747e7d9b883c091851f2183ba3",
+      "score": 24.977773666381836
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_123",
+      "source_sha256": "cbb7c5522cfab7ff5333cc225c3494f0891fc993711b2f5db8dc73a03f629aaa",
+      "score": 21.10978126525879
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_124",
+      "source_sha256": "492e383831a2e41f9ab38e932ca851e6c90b6008b91eb677eb890e05dbd0931a",
+      "score": 27.089702606201172
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_128",
+      "source_sha256": "972c08dd6ad3c1cef2a4e90b9509ca9b96a8780b1114bc2ae55bb3d6d0a35adc",
+      "score": 20.57366180419922
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_133",
+      "source_sha256": "ddd28f9d50150ca6fede190358211b8587f92e3a095ceba260ac13f4a4488ccf",
+      "score": 22.041772842407227
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_139",
+      "source_sha256": "15ca47a7e3ef3ad16cbe46e809f0202157ee44746d585c7974dccd6f5df538cf",
+      "score": 22.221336364746094
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_142",
+      "source_sha256": "e99bb00519cde3104d752708bd41e0565012f4bd04db1b0829873c213be978e8",
+      "score": 27.497716903686523
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_153",
+      "source_sha256": "4b04fbab64989f0643150d422e760c612a480a850e040cacd3bc0091f38a1646",
+      "score": 24.910018920898438
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_159",
+      "source_sha256": "4db168177cb1900bfa86a5a792e17d1fd484b3a1bb899b3070c5c43cf453b973",
+      "score": 19.20467185974121
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_166",
+      "source_sha256": "eaebe83aafbe3238d5a7d902f210ede6fd69ede660b9dddc857c54fca5871c62",
+      "score": 20.446430206298828
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_168",
+      "source_sha256": "0b38e824d4c9076b532c36597a959e100dcda1fb7315b5a1a26480ed04d04b61",
+      "score": 20.811542510986328
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_170",
+      "source_sha256": "adac0ae3dd9d50eb64ccc1fdfd2b54e2d1eec7a58ed13f693ce23a92792edc1b",
+      "score": 21.297155380249023
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_181",
+      "source_sha256": "2d132e2a535732bb3551ad8cc1448c98f5bf1af794e91b73ca0a95433b2b6161",
+      "score": 22.473854064941406
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_193",
+      "source_sha256": "1196b2c32e5b8a03cbe61e5342bfb2c4eed56265d19993199dad9c63a0b16fa7",
+      "score": 19.609323501586914
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_196",
+      "source_sha256": "2d2dc83ef5729e13089779ea7eede549a98ff38cdd54e953ccc535eb96f12544",
+      "score": 22.734426498413086
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_197",
+      "source_sha256": "b72d7181725a33cddf64b8b9f6020605364fa8f52597f77325a3f958d87883a0",
+      "score": 23.924213409423828
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_202",
+      "source_sha256": "e99c86be9939d97fc2f0a31cf4df234c3e781d94ac20e30a3d22bfeafebf2a01",
+      "score": 20.733251571655273
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_204",
+      "source_sha256": "75d753ce2d3ebc1483b1b9bbdc2c50169fb9f4f34fba6acf4be0c92d193a5473",
+      "score": 23.225839614868164
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_206",
+      "source_sha256": "4263c980ee73344fd793b616489f416308fed89b4e2a623599fb433689319280",
+      "score": 23.160655975341797
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_213",
+      "source_sha256": "030bd99dac759c13da7043ac1a3e69730a0d30aef0809443cce6080f7ba805df",
+      "score": 21.345720291137695
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_222",
+      "source_sha256": "ef92cefbd50ed103abc20ab1fbfbc00cbad3aef82c3c71df20c4eb0cd89ca5e1",
+      "score": 22.539024353027344
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_226",
+      "source_sha256": "c7a9b310d7165efe198b596534d8a5a4058e001db12dbb33ae3467603809362d",
+      "score": 22.66669273376465
+    },
+    {
+      "image_id": "spec_mvtec_zipper_train_good_231",
+      "source_sha256": "37f57f223667eb5bbab694abd496d9de75fc84909b0ebc6163c86f335839ed54",
+      "score": 22.873414993286133
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T09:05:54+00:00"
+}

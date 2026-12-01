@@ -1,0 +1,13 @@
+{
+  "category": "leather",
+  "status": "CALIBRATED_NORMAL_ONLY",
+  "n_cal_normal": 49,
+  "order_statistic_k": 48,
+  "alpha": 0.05,
+  "decision_rule": "score > threshold",
+  "threshold_value": 27.492919921875,
+  "cal_val_scores_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/leather/cal_val_scores.json",
+  "cal_val_scores_sha256": "65778afc29a98b4fd5455c48d862bea55e61c6d7c36cf57d9244b314f55fd6f9",
+  "observed_cal_val_false_reject_rate": 0.02040816326530612,
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29"
+}

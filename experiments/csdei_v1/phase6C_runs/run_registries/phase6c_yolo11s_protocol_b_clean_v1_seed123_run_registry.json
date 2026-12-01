@@ -1,0 +1,94 @@
+{
+  "schema_version": "phase6c_revision3.run_registry.v1",
+  "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+  "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+  "parent_baseline_registry_hash": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "experiment_config_hash": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+  "created_at_utc": "2026-11-28T10:54:54+00:00",
+  "models": [
+    {
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed123__v1",
+      "model_family": "yolo",
+      "architecture": "YOLO11s",
+      "model_version": "phase6c_rev5_1_seed123",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/best.pt",
+      "checkpoint_sha256": "c3065e4bf850e5f1c14ed723a6fba00fa2e8c72c720b17c0c564fbd8d4a35f38",
+      "category": "mvtec_73",
+      "num_classes": 73,
+      "dataset_id": "phase6a_rev1:protocol_b",
+      "dataset_manifest_hash": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+      "training_split": "train",
+      "calibration_split": "cal_val",
+      "evaluation_split": "test",
+      "training_seed": 123,
+      "input_resolution": "640x640",
+      "preprocessing_configuration": "yolo_ultralytics_letterbox",
+      "class_mapping_hash": "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87",
+      "scaler_reference": null,
+      "threshold_reference": null,
+      "calibration_method": "cal_val_best_pt_selection",
+      "training_provenance": {
+        "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+        "runner": "phase6c_revision5_1.resume_yolo_protocol_b_seed123_v5_1",
+        "materializer_version": "phase6c_revision5.non_destructive_materializer_v5",
+        "last_checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/last.pt",
+        "last_checkpoint_sha256": "b6948e3d8d5230a5f23c516af5739e1397ed461296a62e7ef4b301513954a9b5",
+        "resumed_from_epoch": 78,
+        "resumed_from_last_pt_sha256": "47c8ed35b3a2db557fa04b0e726930594cd2d2bbaff655393e7276374fe201b6",
+        "epochs_completed": 120,
+        "best_epoch": 95,
+        "seed": 123
+      },
+      "artifact_eligibility": "CLEAN_TRAINED_CHECKPOINT",
+      "creation_timestamp": "2026-11-28T10:54:54+00:00",
+      "software_versions": {
+        "python": "3.12.0",
+        "torch": "2.5.1+cu121"
+      }
+    }
+  ],
+  "thresholds": [],
+  "records": [
+    {
+      "schema_version": "phase6c_revision3.checkpoint_selection_record.v1",
+      "record_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_37fecf2535",
+      "experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+      "split_protocol": "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY",
+      "model_id": "phase6c_rev1__yolo11s_proto_b__seed123__v1",
+      "checkpoint_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/weights/best.pt",
+      "checkpoint_sha256": "c3065e4bf850e5f1c14ed723a6fba00fa2e8c72c720b17c0c564fbd8d4a35f38",
+      "config_sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+      "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+      "selection_metric": "val/mAP50-95(B)",
+      "selection_value": 0.47743625845097204,
+      "best_epoch": 95,
+      "cal_val_status": "COMPLETED_CAL_VAL",
+      "cal_val_result_artifact_path": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/yolo11s_proto_b_seed123/cal_val_validation_summary.json",
+      "cal_val_result_artifact_sha256": "a4579f54f0f660d3ab9de311f2ba0a355045e9a6c36e09b811dbe7a4a4f6be8f",
+      "calibration_record_id": null,
+      "calibration_record_sha256": null,
+      "created_at_utc": "2026-11-28T10:54:54+00:00",
+      "record_sha256": "93fb762d861fd5a7b56fb98b2d5a07d16f3eef47272d4cc3b05fa14b42a5b09e"
+    }
+  ],
+  "chain": [
+    {
+      "seq": 1,
+      "prev_chain_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "model",
+      "item_id": "phase6c_rev1__yolo11s_proto_b__seed123__v1",
+      "item_sha256": "d3308de226d12b8b7ab3ae5c0cf21b069d373af9b28decd5e4a45e4d89f28eed",
+      "chain_sha256": "332d65641d38f55bc96b6e3b913628f643755467ae0327025f914bbf439ddd93"
+    },
+    {
+      "seq": 2,
+      "prev_chain_hash": "332d65641d38f55bc96b6e3b913628f643755467ae0327025f914bbf439ddd93",
+      "kind": "record",
+      "item_id": "sel_phase6c_yolo11s_protocol_b_clean_v1_37fecf2535",
+      "item_sha256": "f108bc28242437cad096c5aac79ea6f4528a62d5fc641be353dfc766fe20a9f4",
+      "chain_sha256": "22dc2c56b793c4d9c6929089e3dbc269a5f8baf09425faabbaa4c842b073f944"
+    }
+  ]
+}

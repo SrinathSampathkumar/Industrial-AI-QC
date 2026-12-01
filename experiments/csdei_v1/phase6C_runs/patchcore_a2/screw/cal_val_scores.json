@@ -1,0 +1,333 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "screw",
+  "model_id": "phase6c_rev1__patchcore_a2__screw__v1",
+  "checkpoint_sha256": "a2083cadb156c18fd4eeaf6fa507a83becf788fbd497a899d50e4bb78eca5e05",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 64,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_screw_train_good_008",
+      "source_sha256": "2cf134054f4fe8411876b14536ac436e6c1425254aff8020cef0a44b8dbbabfe",
+      "score": 27.887126922607422
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_013",
+      "source_sha256": "ab1a29335b9259ab7590790c387e1fb0f746072d9c50e84abab2e417f766e3f1",
+      "score": 27.29524803161621
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_015",
+      "source_sha256": "bf09f98aca29bf7854a6da46890a45302d871fb40df47e24926619899d197ea8",
+      "score": 30.541175842285156
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_018",
+      "source_sha256": "20b69f1cbb1c0d99691c668c60ad60e07086c3cb8ed630fb294e7257e9f974a9",
+      "score": 28.758867263793945
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_019",
+      "source_sha256": "363e3fd56fa41ed12874c34007d2ee06be0d124160755a314bc66e3d823b2398",
+      "score": 33.21600341796875
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_020",
+      "source_sha256": "881d225059b75e76dd49a0f152ca2c3db2e289a19352f627f6df1560e05d8a80",
+      "score": 27.041717529296875
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_022",
+      "source_sha256": "0bd44a2e4e92624905b6d19edade88124acca5f96419a53efa5afe99259d012b",
+      "score": 27.069717407226562
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_023",
+      "source_sha256": "eaa25e656fee5be80a89d04602f2714112a59724bc70afc9cd060b726d8f4acf",
+      "score": 27.634990692138672
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_032",
+      "source_sha256": "a3efeb7c65f9909c1dcae5e322e2988600455a284a50e4c96fe4c58001ebaefe",
+      "score": 29.25655174255371
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_033",
+      "source_sha256": "482a2304ecb5a8c31e3f91b12f7c86cd1122c06ade72ac78c33138dad4574728",
+      "score": 28.001846313476562
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_037",
+      "source_sha256": "ef6f8f957467015b34f4d8ed1495dd2fdc9879f2004f985960094cbd63d077c1",
+      "score": 28.04568862915039
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_038",
+      "source_sha256": "ccde498171a1a5e5c651a4d1fe5409ce5984d9adea3cae690e8bead63777aae1",
+      "score": 28.22737693786621
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_039",
+      "source_sha256": "1c62867cfdc4fcc3af33dedb9b5225d412eb4145a996143e7a805f2ae2271961",
+      "score": 28.818357467651367
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_040",
+      "source_sha256": "bb5e6873beae314af10c37e46d13aa44eaec0bf06d4fcc652b2e301dbcd29e3e",
+      "score": 28.520599365234375
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_049",
+      "source_sha256": "4e1c1087231c832aa79e60b88bcd5d183bfe80975366e1193ce46df9881c63b1",
+      "score": 28.43703269958496
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_057",
+      "source_sha256": "75db0e56a2b9c973d75dad3a57e2484b8a3e677a774e480f49f8079d93d1d38b",
+      "score": 29.18300437927246
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_064",
+      "source_sha256": "1ebdbff6baf8319c4e36157ae39e7dcb59024c59cb78cc284296d4235461a5db",
+      "score": 28.64560890197754
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_065",
+      "source_sha256": "7b6d49132809b7bf71a2f23092584bd024bea71cbc2b38abb544df0b7733e06b",
+      "score": 28.081867218017578
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_078",
+      "source_sha256": "2b05ea2c5f7aa6cbdebe968fc99c68e55e41cdda4e7218025c2e66fbc7e1a0f3",
+      "score": 26.78116798400879
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_093",
+      "source_sha256": "2ece26d8016a2e58ad29fa58530326e1bf996d1c73b85bf6e3298f062fcfee54",
+      "score": 30.219676971435547
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_096",
+      "source_sha256": "18dc3583e56080a50ff85926289b894969fa66ce2165704d5a0481a87f57799c",
+      "score": 32.071388244628906
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_098",
+      "source_sha256": "7f797bd21c3c8223fc531e6eb273b62b1f355256a577562fcd5f2acf33e31f26",
+      "score": 28.79796028137207
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_099",
+      "source_sha256": "00ff25448b60d4e49be2a5ee191a38e2a632fa9fb4088d46fa506866dfbbe0cc",
+      "score": 27.049833297729492
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_120",
+      "source_sha256": "dd237dfd7124108df461a56f22caf73c8a72927986627bf491753ad3a717f4e8",
+      "score": 29.264554977416992
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_123",
+      "source_sha256": "d8da4ca6f97fd5e50467c0a0906d42604a335be71c389b6a6b64442d52dc0c5f",
+      "score": 26.737804412841797
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_124",
+      "source_sha256": "0f9dd668483182d2d8680ffd4ba15023ecbf4d93863e1da7747a61e4cdaa0b2e",
+      "score": 29.26201820373535
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_129",
+      "source_sha256": "71d17348ac28eeb5d68bc8e41ceeb6af2dc1088eefcc21ec1f900ff42ca03175",
+      "score": 28.10759162902832
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_130",
+      "source_sha256": "96a7dcc28ff50a4dc82cbe92cc55d1f83acb2858d47b4b08244ef57a52266658",
+      "score": 29.589622497558594
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_135",
+      "source_sha256": "6b6e00676d41dc48e2b1705eb218015a1c381c22f5e8e0dc7f9aaf525f403e77",
+      "score": 25.520444869995117
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_138",
+      "source_sha256": "71d1e981a1a3167ffbbd5497549247e874408142f0acba5a5165d77e74ce68d0",
+      "score": 26.754323959350586
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_139",
+      "source_sha256": "7764b7bbe739bc4e97074e8501cb872f5707533ceaab5b7911acddc2a5a4bf49",
+      "score": 26.044601440429688
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_142",
+      "source_sha256": "3f72dae917f9ee7c8e280425f31a49ad4caa5989696117e8beab4546f4b3aa78",
+      "score": 27.935060501098633
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_145",
+      "source_sha256": "7b27660db74c39ac745ea51545b7944dd6c23024cf1c52031a442426505471cd",
+      "score": 26.797103881835938
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_149",
+      "source_sha256": "19d32a5cf9400ba137a60ff970c12a82d325297a407c70ad2127d4996a2b51a3",
+      "score": 25.682361602783203
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_158",
+      "source_sha256": "741d65d8b7521a4f01bacb2243d832861e9a00f68c3b519ec5dca69b32bbf293",
+      "score": 30.53818702697754
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_170",
+      "source_sha256": "547da6cb98f7424c5688c0940cdf3e98fe4ea673d8b1f300f719d576f55b095f",
+      "score": 27.842756271362305
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_176",
+      "source_sha256": "62f8da3bfdfec5108fe201b5a4889cda2e605290c4de61c66e43d85393f766d2",
+      "score": 27.165090560913086
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_180",
+      "source_sha256": "67749cc35c69b59f5a7314e7705d880aad05c7594a52215ec189640cdcdeb7b9",
+      "score": 30.399206161499023
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_183",
+      "source_sha256": "0c8d67177de4d7539fcea4629301708ce1b1883ae643a226c8965ae1882aeafe",
+      "score": 32.95022964477539
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_187",
+      "source_sha256": "79677769b4e3a5b432941401b7dc1879c629e1ec80a19178fb8f92cdc69cc524",
+      "score": 30.001419067382812
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_194",
+      "source_sha256": "a6c209731e64db6e1cb26ba20d278aa16b6aea222f7321cc650735406061e774",
+      "score": 29.882282257080078
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_201",
+      "source_sha256": "cbec3dc4d79eef48fcffdb92d152c6bdadbbde75dc7758350a5ba66d2be054e8",
+      "score": 29.082866668701172
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_207",
+      "source_sha256": "53659e56062ec01135931a13af966ddd0556b20bcf861ce78af05e1a9142de74",
+      "score": 26.404836654663086
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_218",
+      "source_sha256": "17e28b64729dae672608b65e55244ea469a95585cee585d15feffd4c70613982",
+      "score": 30.001535415649414
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_220",
+      "source_sha256": "9a98239649eccfeda1a09e40f9969356817921c5f735b79cf287f5064e3c7e8b",
+      "score": 34.23033142089844
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_221",
+      "source_sha256": "51e29a5149753723062680718959b67ed84132edebdfd46c10f4d0cb8584f9fc",
+      "score": 28.07073402404785
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_226",
+      "source_sha256": "abe2584d1bf87cc6a29b8435f56fa1c3c09685bc66e74c257c1e00ca8c5bcada",
+      "score": 29.970165252685547
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_231",
+      "source_sha256": "c1b88f3f6c83ad369fdf64bee216ed83acba504f100a2388adc92ae566daa7b7",
+      "score": 28.56980323791504
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_233",
+      "source_sha256": "181e748e830dfe857dc53cdbe362d75cc57136c10b029f884a4b34e090a29862",
+      "score": 33.292545318603516
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_239",
+      "source_sha256": "397ee200c8d47b1526694f46c12a739f50e64599082e152469f092b4e6cad24f",
+      "score": 29.152667999267578
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_243",
+      "source_sha256": "3fb5d64a78011c6229dbe566ef2470abdcc95d658b9f838d978e8915ff93b6ff",
+      "score": 30.146398544311523
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_250",
+      "source_sha256": "fef1989e18b66dcc0b556400d1cc4a30069f45aa1cee0e492d5891bd2d7e7a57",
+      "score": 30.837726593017578
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_252",
+      "source_sha256": "5dce74e88c31f0703f1d81bd30014ff8c5bd7d76a23272cdf2c627ec52a39e98",
+      "score": 29.575149536132812
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_256",
+      "source_sha256": "2cfe5c06e7cf1869cc78bba47a703976087eebc3d86f15c5e1be217b98194e92",
+      "score": 31.417978286743164
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_260",
+      "source_sha256": "fce4b319d0ed7f14b651384dcfdf23b4c57490a21098d5bf3541912fc2b034f9",
+      "score": 29.78459930419922
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_261",
+      "source_sha256": "e3b3b3e9a7743da8397634a5f134d564e8436d84829fa556271688d783eda7e5",
+      "score": 29.846338272094727
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_268",
+      "source_sha256": "d47bcd3fd0553a75fc44a0aa111d56471a3289b40cb0c26364a561a10d986f01",
+      "score": 33.11838150024414
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_269",
+      "source_sha256": "123941b6162ba30199ffca57d451ad9afb8782bd6245a572ce2b8624cce7125e",
+      "score": 29.17084503173828
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_271",
+      "source_sha256": "33fcecce6f6589a4ad28187888de081c86c6b7190a12a2790b41525f75349393",
+      "score": 28.45941162109375
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_301",
+      "source_sha256": "2339c60a0c877d6c5de4c97a928905c66b932a428560a244105bdd08474fa1f1",
+      "score": 28.843456268310547
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_302",
+      "source_sha256": "62078ed244992140bab53b097e997d48d0158d1e5538ccf9a02afd437211a018",
+      "score": 28.563100814819336
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_303",
+      "source_sha256": "01227e903e605d3d492eb0283ad3948af16d2f780709bd9818a7a84a843f781a",
+      "score": 29.569595336914062
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_311",
+      "source_sha256": "2366a020c495fbf5010c65342b84e0509c0d0e07f9cb891d8fb072d819ea3f4c",
+      "score": 30.42217445373535
+    },
+    {
+      "image_id": "spec_mvtec_screw_train_good_318",
+      "source_sha256": "6f08718a956cf5d1fd1b345e09229a4bb3e50531d615c7d6e96ca5d64096d889",
+      "score": 29.838964462280273
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T08:55:58+00:00"
+}

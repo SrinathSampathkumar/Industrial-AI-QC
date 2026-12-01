@@ -1,0 +1,19 @@
+{
+  "schema_version": "phase6c_revision1.config_lock.v1",
+  "locked_at_utc": "2026-11-25T16:57:54+00:00",
+  "immutable": true,
+  "configs": {
+    "patchcore_a1_config.yaml": {
+      "sha256": "e6dd2cf48f87e5363802210d18fa8cc69a26abef5c7eeba5bca3d50ced0bfbe6",
+      "bytes": 2815
+    },
+    "patchcore_a2_config.yaml": {
+      "sha256": "d2d8d3cbf1f33f8c86cd4ebb4110f3cb5c2d84e2e8d5b04c94c618add18ec331",
+      "bytes": 3547
+    },
+    "yolo_protocol_b_config.yaml": {
+      "sha256": "e900269ac5ae3824ee77343b777471392006bbcb878e02d473f12cd7966f9517",
+      "bytes": 4042
+    }
+  }
+}

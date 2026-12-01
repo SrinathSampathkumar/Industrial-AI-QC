@@ -1,0 +1,258 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "leather",
+  "model_id": "phase6c_rev1__patchcore_a2__leather__v1",
+  "checkpoint_sha256": "4dfd30d328d654c8e64ceacd94d5662330dc224c89f3ad33197e5283ff4abde4",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 49,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_leather_train_good_001",
+      "source_sha256": "110fc5bfbe7b7a76a0bd5040ea6a21d0c07ba00ae937bcd188a39a9a9d926e9f",
+      "score": 23.573381423950195
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_006",
+      "source_sha256": "24c0b3102f817ee60432729504ef422ba7c91aa47ba6f1531bbf612f21da55fa",
+      "score": 25.7423038482666
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_013",
+      "source_sha256": "98ab73d82731925b9eed79884b4b506fce9c07d0295cdfed2f2b2050920da7bc",
+      "score": 23.543699264526367
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_022",
+      "source_sha256": "981ab14eac0c136fdcf8290675e0af7ed19760e1a41432f991d62c0c68038b91",
+      "score": 23.368759155273438
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_027",
+      "source_sha256": "b1810c0735cba8bd1eb3f1f58b9cfd986a617e78c91d1e3b9e60728d9701bf88",
+      "score": 24.115528106689453
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_033",
+      "source_sha256": "355e1225e36bb426cb4cdbe288c8213b21e80b8819075c78fe9b11e4b0f3359c",
+      "score": 24.231657028198242
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_042",
+      "source_sha256": "bdc5e6c437b9f32848dae1b7ed908b0e3bce5a8bcf41b5100c0109c4c107c759",
+      "score": 24.384382247924805
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_044",
+      "source_sha256": "57c45cd6c8372fc61cd5402cd0f3a0470b422644d5a051510f2d1797a9adc64e",
+      "score": 26.21809959411621
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_048",
+      "source_sha256": "1dbafaa7abd2b0da234f6d40faf5762e11332531d3ded6ae1767a6f128aaeb1e",
+      "score": 27.304443359375
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_051",
+      "source_sha256": "420b37483acd341581ddfb4de6905893a72942022a86a0f67c934fbea8d85dc2",
+      "score": 28.241100311279297
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_055",
+      "source_sha256": "4c3262e76c7f8677e4940d3e33c60551b7e7697390544e7ee950cb38dbda61dd",
+      "score": 24.24073028564453
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_074",
+      "source_sha256": "e4bfb98dd871c94cb9a8befd03808985d7e9037769eda1612d478726f6a36471",
+      "score": 24.880935668945312
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_078",
+      "source_sha256": "9255346b0a1b39823ee97d59ba6cdc6cc9b1d8f06ea48d57a5c0313adce0700c",
+      "score": 23.584197998046875
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_083",
+      "source_sha256": "a818b9fd29212310f7e553ea0e5615156ecca5cc1df02ea1e984fa5abf9c78f4",
+      "score": 25.021608352661133
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_084",
+      "source_sha256": "3c03b03f1b226c8b9f3d5760aa9e4d58d3cd664334379a34d3c45d8dd19c028a",
+      "score": 24.28464126586914
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_091",
+      "source_sha256": "c6607963b7844c5359606a4a30f4a0e400fb4f00a4e7bfeba641685343ef7c15",
+      "score": 26.388818740844727
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_095",
+      "source_sha256": "a16109e26ba51c818a207c7bfbae4baf365cb613717eb090a1c02c236ed6cf5f",
+      "score": 24.029754638671875
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_097",
+      "source_sha256": "3689624d5261efe86aa7c82ae4eeab8f62d59cfa8609b192140623f3dfa82154",
+      "score": 25.19110870361328
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_104",
+      "source_sha256": "9a4404f82b7199c1c0d12419154dd79a9219313ebc5acad3e133d55bb2213812",
+      "score": 24.192970275878906
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_107",
+      "source_sha256": "8ac1ccf3b7b220e9b411fca70937c592abd0c2d3b71a2ce6b1e58b2b42e3a511",
+      "score": 25.354707717895508
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_110",
+      "source_sha256": "dc86447ea6a0bd0ea7a224db0253f0719e5a7d514fbc73906d2646154bc323e2",
+      "score": 24.795961380004883
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_112",
+      "source_sha256": "7d97e1be1fe887808f24c3a66117bce75f97b171730ebf817a4a20a5668bff8c",
+      "score": 24.203319549560547
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_121",
+      "source_sha256": "7b38325a28e4430f24c74d3d9578d1b3dc9f94b4016774447302dd5617fad5c5",
+      "score": 23.78391456604004
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_123",
+      "source_sha256": "8a6de297449278280f555720af75cba349e8965809f45240834c0f551c163e25",
+      "score": 24.939067840576172
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_125",
+      "source_sha256": "53bdeca1591bafde8e986a3412240ad360ffc54867da9a9fcc0de0cc907bddbb",
+      "score": 24.280685424804688
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_126",
+      "source_sha256": "724526376a6502b2ffdd354b8bf04494896fd263aa150cf84f34f6d1281c6c77",
+      "score": 24.656757354736328
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_127",
+      "source_sha256": "d9986cfb2e0d37b0284b6b43c44f2e834ab379a82aca887893d0535bbebdbd25",
+      "score": 25.23615264892578
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_137",
+      "source_sha256": "1c8eac5b35b555c2baa8fe63e19a8a436a0a84b202b30c80999b6239938f01df",
+      "score": 25.62999725341797
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_145",
+      "source_sha256": "aaaa37dfdf5b12fb83702c5f8fb91c70e0b7511d8d3f508b278ba77726b9ed77",
+      "score": 25.402376174926758
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_147",
+      "source_sha256": "ecaeb5ce6d5887a7ce53cdc51aa42e803d5483e98ef8204457a88305fdae7bd7",
+      "score": 26.555864334106445
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_149",
+      "source_sha256": "804a9d65d05632f0873249a3befcc21893093e88e336a575e5a07d05384040d8",
+      "score": 25.226686477661133
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_152",
+      "source_sha256": "01689b7e1923a1a196c722bbcd014dd5287b52769bbc1e3517bfc4917601eb95",
+      "score": 26.769201278686523
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_158",
+      "source_sha256": "8e02e26bafab4b44eb2076f8adf102226e5e92a44ceeda8abf943bac1512a780",
+      "score": 27.073627471923828
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_159",
+      "source_sha256": "b3335c41cb3ddc2a6fbb0b7457cb66aefee4d83e3c49b1f9c3def96783ac56ff",
+      "score": 26.082550048828125
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_165",
+      "source_sha256": "1691e66557ed599f70073ca53ca715fea41e5f50a7a3c48e2470ed2542ef11ce",
+      "score": 23.70254898071289
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_166",
+      "source_sha256": "74dc6033fdfdc8e0057ce2b78594dd340241e3897b0118ced4318e73404e4bd9",
+      "score": 25.624595642089844
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_171",
+      "source_sha256": "26234d5ce93b41a7d52a0924f0ed916aa9c2dfbbc51496a1ed6e3a83b6f77d0e",
+      "score": 27.492919921875
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_184",
+      "source_sha256": "52f8eba5401dd6b23e43d6a2a8671dece4c002e5809e9dc6a8c1b0949911d98a",
+      "score": 23.280786514282227
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_185",
+      "source_sha256": "aa991486f9e74a1bae2898f8389922fb0d92238ae49ad024da045df0100febc8",
+      "score": 24.964046478271484
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_186",
+      "source_sha256": "5895add774fff839d4a56961bccdf899992f2d64450d5b3afb9dc5ad7ebd9c81",
+      "score": 24.602556228637695
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_187",
+      "source_sha256": "8a4d90ba64dcf74982b68dddcf791ce1c7e6a562c3b8ad335df28660a0d17647",
+      "score": 25.975364685058594
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_189",
+      "source_sha256": "bf49d41ec00f073236a31d07fef292b70328e3bd2a535607e010606e1fcb904c",
+      "score": 24.861705780029297
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_210",
+      "source_sha256": "c732bd061321a1e71cd52148acd1cde5ba372f16f6242c8e4d969e1e4e3b6e45",
+      "score": 25.586265563964844
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_212",
+      "source_sha256": "30ad539688f44bf428581e5f011a8d75391da1b7278fbfadd423f4cecd8e4fe8",
+      "score": 26.141254425048828
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_216",
+      "source_sha256": "683acc787455e60962d2a46925036c3a5c7847fea890aafcfd9d88a7e10affae",
+      "score": 24.50321388244629
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_228",
+      "source_sha256": "8981fa4539cdbbe4860f22360d0d6d013d21b49a9671555b93f49eab194172ab",
+      "score": 23.525876998901367
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_234",
+      "source_sha256": "ca5e7b2eaa0b85675d74516ce83753d667997b061b8271778a860f9b9174c2fd",
+      "score": 23.26480484008789
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_238",
+      "source_sha256": "f89c1f58d0b5e3273945753af276f66f7aac20c62525e52702cf18f22899b98c",
+      "score": 25.063894271850586
+    },
+    {
+      "image_id": "spec_mvtec_leather_train_good_239",
+      "source_sha256": "c61e326091ed378439bc84670bcc7bde4059c7a39f7df204035d6d59ff0d09e2",
+      "score": 27.055002212524414
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T07:58:44+00:00"
+}

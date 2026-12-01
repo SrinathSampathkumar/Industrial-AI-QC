@@ -1,0 +1,238 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "cable",
+  "model_id": "phase6c_rev1__patchcore_a2__cable__v1",
+  "checkpoint_sha256": "4a9d55e971892c7adc09feca12d1dc794e62c16a5f1e82fd17f99fe4efcad582",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 45,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_cable_train_good_003",
+      "source_sha256": "3ec3a5455355965dd8a473fb50a96caa78477a8f284811f0451feda36ea5e39d",
+      "score": 41.531070709228516
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_011",
+      "source_sha256": "d56b5ec55b358802940abf7e0b5d9265860488200b05cdb728aeba8026a19706",
+      "score": 39.47591781616211
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_012",
+      "source_sha256": "3d5793ce2ce8d42ec80dce86542a7775ba7d7994d6d8b5c83a73a550ef365312",
+      "score": 43.41360092163086
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_015",
+      "source_sha256": "e37325979c21718b5d7ed3c456211ff73a876f113c4a281047834379fe6c71fb",
+      "score": 36.458465576171875
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_020",
+      "source_sha256": "26a5e4c97fc71d4a0b4328fc2d3dc80ca6e7dd552137c054d615159c958614f0",
+      "score": 38.44894027709961
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_032",
+      "source_sha256": "0ab7b8c0f30ac2435715889bd0cc68d96001931d6de67d4b4850edb301b199e5",
+      "score": 42.34266662597656
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_035",
+      "source_sha256": "e8bcf2c2f95f7fd95291df93324322371e92a19e938bcd7685206fcf683d7a98",
+      "score": 39.522640228271484
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_040",
+      "source_sha256": "cdb7a4adb112bbead06a3039ee4ae97bf804cb74a68a8b564cb728e739f4dda7",
+      "score": 43.42435836791992
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_043",
+      "source_sha256": "f5e6091c04ee522be55b7016e92ac2197d45713eff537fba36aba1bc955f931e",
+      "score": 39.16929244995117
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_064",
+      "source_sha256": "7702f39a9f6565cb8fc90e47684a1869acfab445e6fe558a0ef2116efa347525",
+      "score": 38.21519470214844
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_065",
+      "source_sha256": "b9492703c01ca7191193ab4d469150095fd50dbb0d901d3b739b903158d4709d",
+      "score": 41.11572265625
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_072",
+      "source_sha256": "ffc2ccdb7d987890bb9dfbe950f5f74103416e2a49ac30ab82b84e830837fa07",
+      "score": 42.3255729675293
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_075",
+      "source_sha256": "83186282f5b4c2805251f6aa4926bed514b48177bc7020efdee45cfe46fc11b6",
+      "score": 40.926795959472656
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_080",
+      "source_sha256": "bc84e9acc4a483be849a4ff0319ed9b776e45af12791fa213b80fef8c6fa4244",
+      "score": 44.995216369628906
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_083",
+      "source_sha256": "a4c06f52ab1861c64a2e0d6b026df4b4f6fa56f29c31b93789db648bea695669",
+      "score": 40.328853607177734
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_096",
+      "source_sha256": "4dab3cb05851ad2647629e78c1d92e533148e12e834c293b28c399c48f0ec2dc",
+      "score": 38.76634216308594
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_098",
+      "source_sha256": "30437238ad324382a99267bf363d4c71ac9fe8b1fb30d725602d02633110c5d2",
+      "score": 40.84552764892578
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_102",
+      "source_sha256": "b1e563ea5fe73b67150f077ef500cb63299cce44c76201cb440f1010af8f701c",
+      "score": 37.674095153808594
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_103",
+      "source_sha256": "2428b534db3a489589963468dd5fd0be928d78b379a89d5b4a922fbfc94d90dc",
+      "score": 41.33572769165039
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_119",
+      "source_sha256": "538f6b431782d2f708fa95dcc01de4a197ef4da76f5429c7b033bdd8b9cef336",
+      "score": 39.9501953125
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_122",
+      "source_sha256": "a6848b9dbbcf4a65f2811a79e58914eabdf9c0aa262a65a5ed6f4d57776e6752",
+      "score": 38.214111328125
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_127",
+      "source_sha256": "dc5dffff6a1f7aa1692cbcf9fbd6b122d0e4b972853d69bc5f79c24bf7c8090e",
+      "score": 40.5327262878418
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_129",
+      "source_sha256": "1dd5169cd0b76906fca387116d70003d12eb2b0de1ff1c64f4df024c841c9df5",
+      "score": 41.377689361572266
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_133",
+      "source_sha256": "0d6461b56076ea6fa9f8c8ae939304cf4a23711f1c3c6ef977096084f1d4ce1e",
+      "score": 42.02853775024414
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_144",
+      "source_sha256": "3934d92da1b38628bafd7aa9b87eeeab78a927e850c44536e26647f6f33c39c2",
+      "score": 40.84567642211914
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_148",
+      "source_sha256": "c90ebc8e7d0995646f30259f181e52cab2fd0a9612a24eb9eb39f048a149dd7c",
+      "score": 37.399654388427734
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_159",
+      "source_sha256": "1d569b27bc5b237a6e20b217270b7a4c1489017b25051c2a3a6eb78caacbb591",
+      "score": 39.77678298950195
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_162",
+      "source_sha256": "2e7304603ed921e74c60493691293ffa946f41226afdf1ec947a0c3c735e1067",
+      "score": 39.81752395629883
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_164",
+      "source_sha256": "bfc07c43cc4cd9529222d79bdfe730bf9256b95f0c43f14ff87c50620a1d848a",
+      "score": 37.461952209472656
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_165",
+      "source_sha256": "60d5c37d2a646f8e2df66ebee52e9f164724624f7956223bee0784c0fe3282b9",
+      "score": 39.8935661315918
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_167",
+      "source_sha256": "80b117ab500ff8358e04bb4e8bdc1ce063b088a5990015749c8f6514dfb971df",
+      "score": 39.43986511230469
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_176",
+      "source_sha256": "3cfd9ee31b2ed44130058905a1d6cbff827abbf9455e34f65f69c43b34f30848",
+      "score": 35.700992584228516
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_181",
+      "source_sha256": "70b535503f5d79a1ea3d67b339af3762fa17f1d8b43c34a6522fc6ad7ee50890",
+      "score": 38.5444221496582
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_182",
+      "source_sha256": "95126c5f45c10678457de711e2e6f25d3462c8e5b67566cec585c00fab9c07f2",
+      "score": 41.09488296508789
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_184",
+      "source_sha256": "c4ef7b8eb0e2ca71c018938db5d6920ffb28b11a34f3895d0e9cc665afc39368",
+      "score": 40.9370231628418
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_187",
+      "source_sha256": "9d2e024770b9632fd33e13a75c89d844a73122f94976ec233d82f9f459af82eb",
+      "score": 42.70853805541992
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_190",
+      "source_sha256": "54d02d39b938fa6bf25653d16bfb2db0e37c388893a0493c09da08b3e3bc3d3c",
+      "score": 45.90176773071289
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_194",
+      "source_sha256": "59432576fb090de2c798c5fcfcb92844c21baf5945fa5b83d88bf5e6e922bc51",
+      "score": 43.11989974975586
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_201",
+      "source_sha256": "073ecd16ac4cc0efaa611f31b74c970b29713edd4df57c153c96a58e8cbcc076",
+      "score": 40.3526725769043
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_202",
+      "source_sha256": "69886ae52f22789e836ef562c9cc0b8ce82a1c1ddac34be7a16f145989d01c3e",
+      "score": 42.759796142578125
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_205",
+      "source_sha256": "aa4c33c70fd91381fdca61eaba65d3cdb66a317aa509334035742067b3bd9953",
+      "score": 38.12001419067383
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_210",
+      "source_sha256": "abef53fae32c3eec2d0ca67d6d13ccf834b05df2bbe1c76e7fbacaef27fd1f2f",
+      "score": 40.742652893066406
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_211",
+      "source_sha256": "644db6444a896dbe38cb27b679c5f8d793042361f09166382614c841e1044fac",
+      "score": 39.42942810058594
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_213",
+      "source_sha256": "5b8b5eb7ccff39e7cc7b252af7d157a9e88bac69e55b1574a902944bbdcf44d9",
+      "score": 41.600425720214844
+    },
+    {
+      "image_id": "spec_mvtec_cable_train_good_218",
+      "source_sha256": "ff66c33bc9c5b3abb994eb7973f3da7ac471362d7c7f2a487147e00babfeea64",
+      "score": 43.154911041259766
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T06:15:22+00:00"
+}

@@ -1,0 +1,228 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "transistor",
+  "model_id": "phase6c_rev1__patchcore_a2__transistor__v1",
+  "checkpoint_sha256": "e1789a50cdd73447d8dd3032abcad6a4a70e2b08c8c435e011132bf478d8a266",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 43,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_transistor_train_good_002",
+      "source_sha256": "7e29cfe96f5183455a3f0298f4b29fd1879908887224cb79a2aab7bb102db828",
+      "score": 37.21549987792969
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_015",
+      "source_sha256": "1dc99854d3262cdd0e63bc009dc0e84bb6a606863a649ff75b355dfb33e57fff",
+      "score": 32.9992790222168
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_016",
+      "source_sha256": "54a24bf2b36351b94a13ff74b4349c3076646fc1209ecb1d20b8c63d2be1eefb",
+      "score": 35.246891021728516
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_018",
+      "source_sha256": "10f56d31352c484ecccfdae4c71326fb25560321597d95766fb420534947fc42",
+      "score": 31.9960880279541
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_021",
+      "source_sha256": "7d36833cb9128e9611b3bbf4a28f47f96f483b987e2f45b0ee5fef739bba0950",
+      "score": 33.24608612060547
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_034",
+      "source_sha256": "654fcb231a43f21dd3d57e8089dc123537bdb32a8fb0d3fbcac39e746f1aa515",
+      "score": 31.703109741210938
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_037",
+      "source_sha256": "7540e405fd9c155edea89be4ceb7cbdebce3b34a6284c55e1eee23fad9651e4b",
+      "score": 35.60106658935547
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_040",
+      "source_sha256": "96d72517fb9da655ce021b809daf7107bf7c86c1a80efaa26cebad0f350183fe",
+      "score": 32.72856903076172
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_063",
+      "source_sha256": "a0220bdb2824340a802db0bc18d49b118647426955b36079efe2ee5c48bd4eeb",
+      "score": 39.70552444458008
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_066",
+      "source_sha256": "e69eb8681a53cdf785e7e850c4bc1f166185f3f6be836d48ca1c6a4b2793b17d",
+      "score": 33.40752410888672
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_068",
+      "source_sha256": "5c1d467eb2f3afa1b2fd660c0495c0d15ace37567a165ed838c71b0cf7528b10",
+      "score": 32.21391677856445
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_069",
+      "source_sha256": "7973f0dcb3e104afa54c92716eea413442370c6991f320ee037f95f02f088fe0",
+      "score": 31.15132713317871
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_080",
+      "source_sha256": "4fc604df887bfb28f1568b943c774d00472c3624cc3d3f13bf027e9b38d46013",
+      "score": 32.21913528442383
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_085",
+      "source_sha256": "5e3fa57517fa1742fabef8e8e5d0d89987fab3f74226b79172b6a304262ef7dd",
+      "score": 39.271636962890625
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_088",
+      "source_sha256": "45bb2abdba66c26618e1d855642bc6c2202f674657ec67ab76c472fbf193627a",
+      "score": 31.721908569335938
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_098",
+      "source_sha256": "84efd9154364b6ed32c872e1bd45ccf552088806b8e711368e5204c1a1da4f7e",
+      "score": 35.92167663574219
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_099",
+      "source_sha256": "ba64ad5fec07d13050448e5436439e5255c9f576b1e150ca46143449c895eadf",
+      "score": 34.10874938964844
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_104",
+      "source_sha256": "0d0b6f6b61c7727357760ad4876cf15c3a9cc4646c8a4d0a17749443779faa81",
+      "score": 33.6920051574707
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_105",
+      "source_sha256": "2d616ff5a5cf5def7db0d61cd7a3b5cad57db988458cc4572ac6002a6a5843d8",
+      "score": 32.95109558105469
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_108",
+      "source_sha256": "ce65e2dc7e77f1ea89ca816a89f27866bb2224a098da137d41f27e5517b9cadc",
+      "score": 35.72703170776367
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_123",
+      "source_sha256": "654c18e7e92c26121fdd636bb3643af1b223ac1ecc2afce34cb719de79788ec5",
+      "score": 37.68870544433594
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_125",
+      "source_sha256": "cc0b91813d6b44285415c49131763ec74c2502a3d634ec0333c3dae5ee84049b",
+      "score": 35.06507873535156
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_126",
+      "source_sha256": "501741ba6a78d60af427b1c97e8488f79277ce848c65fdb70ed677d3a2adfc71",
+      "score": 33.282623291015625
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_128",
+      "source_sha256": "c30189e98235462641ad0f7b8b255e6eace8a2742dec91b8b4c34d89f00f77ec",
+      "score": 34.976104736328125
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_130",
+      "source_sha256": "2bad72d5f2e0a905253c485fa29b0480cbe84b0ead1de475970268c5651aa662",
+      "score": 35.08757400512695
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_134",
+      "source_sha256": "3fa0303411612644c444b2bd1ccb0982189e2940cf160b5442feac3695ba646c",
+      "score": 31.853628158569336
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_139",
+      "source_sha256": "ccb657f4de6c0e50067e828d5f10de6add50ebfc596b236231f0b7dbbd78c36e",
+      "score": 30.638427734375
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_150",
+      "source_sha256": "fdfea457e9af8a9f052d28581d78d1e73e539c65106f31bed389116694d94c82",
+      "score": 32.8835563659668
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_151",
+      "source_sha256": "45b726003dbe39f15fd3f75440e17e7940dfce23bc0df6ba0492562708f0cfa1",
+      "score": 30.622398376464844
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_165",
+      "source_sha256": "8f7f89bffd1924dd1552ee32b79240c3dc9762141ecf9481d796b4bfa6230fc6",
+      "score": 31.74835968017578
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_166",
+      "source_sha256": "10c00c4f8ec29ba229c249fa6a43371760af3d40eb47d75f72ceb5cb6ced6ba4",
+      "score": 32.34944534301758
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_167",
+      "source_sha256": "190f3f3a100b0b977ce379380e4b0ab303408510fe3393cd892c73847e84cbf7",
+      "score": 31.452531814575195
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_168",
+      "source_sha256": "fcfa648e4b91996d857ce665855583568ed53e31d6e574e76107ccf10ad102ee",
+      "score": 30.903717041015625
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_173",
+      "source_sha256": "925f0568de55da7e101189148f9dfa632cc88df28ff17ebb16e3fc7466653c08",
+      "score": 31.60408592224121
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_175",
+      "source_sha256": "41d56618bb1480cfd3c674c8b87121bac7a13cb9313b3f7a72b6eecae5758f9d",
+      "score": 34.597835540771484
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_177",
+      "source_sha256": "1d4ff2500069a0ae97dd29edb8849a3817bbd87333c1f97ac2f5c0bb2e95fbd6",
+      "score": 33.6911506652832
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_186",
+      "source_sha256": "ef7d3d86493d4ebfccdae57e2038b2eec6de53e14e5c973e025a4fcaaa0d56b5",
+      "score": 34.692161560058594
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_198",
+      "source_sha256": "623b7a691225bf80aa53d87059a9059ea61295c08bba26fe6317e20c61575732",
+      "score": 36.042877197265625
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_203",
+      "source_sha256": "8cd15aeb34ef0204333c29356132aeb33e36cf4a8f9c038aea93914bb3f3e533",
+      "score": 31.90602684020996
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_205",
+      "source_sha256": "f69bd6c441f08ab1ea0341a4af76e6b70022aab3e39580b48be28c8e4f868a07",
+      "score": 33.141475677490234
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_206",
+      "source_sha256": "56b2db665228613a3c4c738ed7935d18ba008d2c7f18ee17433cf679f13860fe",
+      "score": 34.89564514160156
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_207",
+      "source_sha256": "0882b06411b0d23d19b7fe10478deb0854dc7c7d8b96df7da2796582fd531c2c",
+      "score": 31.335742950439453
+    },
+    {
+      "image_id": "spec_mvtec_transistor_train_good_212",
+      "source_sha256": "d9547ed779de5e3a22cce9f4a9ca05ea26f055f063d50eebe287f42d42c6a777",
+      "score": 33.079654693603516
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T09:00:37+00:00"
+}

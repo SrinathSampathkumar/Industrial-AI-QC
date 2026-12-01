@@ -1,0 +1,233 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "metal_nut",
+  "model_id": "phase6c_rev1__patchcore_a2__metal_nut__v1",
+  "checkpoint_sha256": "202b3e3d893013d7028dd83cb88481f73ea132fb549a69baca3d2de619c5a52a",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 44,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_002",
+      "source_sha256": "cdfeb493f7d1b6b3c78b7e2e72a2267056f3b549913d2154ea67a6e9d45bca31",
+      "score": 35.124847412109375
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_008",
+      "source_sha256": "5687ef973d78e670cb86dc4f5ed2ca5361e272930f27a50988bddd2cac66a1aa",
+      "score": 32.415374755859375
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_010",
+      "source_sha256": "a2be9c3f02db290c2ee520dd55ff8455e643b1b6b19562b9e934edeb6d6982cf",
+      "score": 33.73486328125
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_013",
+      "source_sha256": "b5960c12e99ff53aada21142d868ed3b5e6dab2708b14cdc9e50bd91b77314c4",
+      "score": 34.38962173461914
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_016",
+      "source_sha256": "51359f0e47f707502c6a5abba600da10d8e93ddc0bb5b8109e290f14fe10071b",
+      "score": 33.2236213684082
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_018",
+      "source_sha256": "b28d859a2cf435aedcd30dfca263bd450a0c5c682a41b1fdc7a688dfb09933dd",
+      "score": 33.12870407104492
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_020",
+      "source_sha256": "93925b4a26e767567315cd14851deb6e6bcaaf09f896123d1b42a43b36881899",
+      "score": 37.625267028808594
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_025",
+      "source_sha256": "bc1d36b2612e2825e64e6966d261fd166ef5b4452388421c35057c04b1705bee",
+      "score": 34.20896911621094
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_031",
+      "source_sha256": "8494eb7b5b3b5fbb774a384625b84d997d3cb89ea694e93df607865c19b2bdba",
+      "score": 40.356327056884766
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_032",
+      "source_sha256": "e3492ec923d77736cfa8c0ed82652f7be5c0b2d0b77d40a94e75470b3cde9a83",
+      "score": 34.73715591430664
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_039",
+      "source_sha256": "c6d2624e524e5f0e7328e155b82614baf5706d296fc7cd69526ca7b0c6392a4b",
+      "score": 34.146148681640625
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_046",
+      "source_sha256": "d31be3a27b84aa9a1418fee66a570e9e85df6205e325a72f44d79d8aefb65507",
+      "score": 34.19343566894531
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_051",
+      "source_sha256": "fd896cec023ea7c4a0bd5f48763d31722497ee187907f8ea72fcc6a4db2b6004",
+      "score": 35.03963088989258
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_052",
+      "source_sha256": "57d8efbc68adb70b1342765bc55c33c51d613b2db8bde415b563649625e356fa",
+      "score": 33.86933517456055
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_058",
+      "source_sha256": "956fecb0a3e94b75f55b3e36a764ef9a1a32953ff2148616d503ce498fe1760d",
+      "score": 40.405235290527344
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_062",
+      "source_sha256": "3ea96ea6afe84ff9ff551bf0a267e11a4a208ac6559957c4971f2be74b61ea91",
+      "score": 36.7086296081543
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_064",
+      "source_sha256": "2df33534d618f0c6cf20693852440d15c17c705abbb588ab66282af4a069f620",
+      "score": 35.84721374511719
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_075",
+      "source_sha256": "aab85d03c67fed7497858f3886d0ee84b1568e8c1dfd0591544fbcddaa4b39f0",
+      "score": 38.1475830078125
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_076",
+      "source_sha256": "65bccd59bf45dd446bc4359f1392cfa637d5208c5b023b19a820e0baf12fafc1",
+      "score": 35.7055778503418
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_079",
+      "source_sha256": "98c992663735484dd708f0b2d8d2c05aff35b3a5d31b451c27140457d34b6a78",
+      "score": 36.00897216796875
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_099",
+      "source_sha256": "8c075c3eade69b4d25711b0423741a62524d5112d4588ff7df6893c635a5786a",
+      "score": 38.27949905395508
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_108",
+      "source_sha256": "0c964fdf4eb572cab3c09a08737a5d2b360c2f53787afecb7e467c464f4c5815",
+      "score": 33.557247161865234
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_116",
+      "source_sha256": "e0ed9ec03857e2f32e0ce5801017b19e479c212ec4bbb694bef11c613f35d67f",
+      "score": 33.416996002197266
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_129",
+      "source_sha256": "c0dc84aa278a179c52bfbc165dd30b9cee88b963ab6aba4bb0bad56cab8950e5",
+      "score": 34.51485824584961
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_136",
+      "source_sha256": "49553e1e1e7e8cad3f449bed085ba607262dd926af7e22e01de89b816fad3802",
+      "score": 36.21218490600586
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_139",
+      "source_sha256": "59827b4d81e74449244811189f73fda9d4f7064ea0e6db4c55f54f18e033b6fc",
+      "score": 32.554786682128906
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_144",
+      "source_sha256": "be396702461d65005da9e797a24a3f247c4afbf33b3fa1f7026c95c36e054b28",
+      "score": 34.93041229248047
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_149",
+      "source_sha256": "7c47591a8dcf42d61058844cfb389ab52460057a621cb0293b54a4cedc652f67",
+      "score": 32.953407287597656
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_153",
+      "source_sha256": "027fcbf600c96fc83360b8d3fbddcb7a1111bf159b7cc5ffe200ae8d9bf8942a",
+      "score": 35.72496795654297
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_158",
+      "source_sha256": "e6bff8c434f37b91774694cfb9d4bbed8997db448bcdc2b1049f02151a272e01",
+      "score": 36.98242950439453
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_159",
+      "source_sha256": "22d66917f27590c1cfa381b310a169ca50b7117526bffdb8414d0d811e22aa43",
+      "score": 36.62801742553711
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_168",
+      "source_sha256": "1b4c678c52fa210f42bdc3b7f7e1870805adb1113814063060bd121c223985ba",
+      "score": 34.184349060058594
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_169",
+      "source_sha256": "41e12c757eb6a5f442d7fb8ad39dc38dc88800ab02e0c68ae9a9ed46493222da",
+      "score": 35.74713134765625
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_176",
+      "source_sha256": "1740318cbb48532f816cbde8145c5693a20787a3d236f076c294380edb46fc0e",
+      "score": 36.36365509033203
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_177",
+      "source_sha256": "6c4df92f54b67a7f6532ffece03dc4f03e317b142bd659bfc4d01381adfa43b1",
+      "score": 35.72222137451172
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_178",
+      "source_sha256": "c602ec146be198eb0dce9cdd855b36904c49ccd9a3f3e97adefbbb5bc1b4cd9d",
+      "score": 38.93733596801758
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_179",
+      "source_sha256": "8aea2c2606e7a8b6803aaec3b1c46155e02d9f024dc7f96c5a70345e07ddd468",
+      "score": 37.988651275634766
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_188",
+      "source_sha256": "d5bfa5856ca08545c13fa01c87b36d64d6ebb386b0457842a6664a8575ac0d6c",
+      "score": 38.25107192993164
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_190",
+      "source_sha256": "683d4dbea6df0c7d495f09ba1e2d44b919bf8173b2d4132af4cdacfac2015f1a",
+      "score": 35.97320556640625
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_194",
+      "source_sha256": "0640639f7e3173484731b504259ec0c34086e32a19894b2f5ae04b803fc1b8e4",
+      "score": 33.321842193603516
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_196",
+      "source_sha256": "eaf7b4a9ffc2efb88d514859ae24f860ae0fa3e26352ee168a87a8a97a13596e",
+      "score": 32.40170669555664
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_206",
+      "source_sha256": "a68329033fd70dc7df1bde3a88e1a2af43217f842a7b32cdd6244c6f954e45c6",
+      "score": 35.13986587524414
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_210",
+      "source_sha256": "1ce7318d3942138ed1bea3f710abee539bd91da413dda94cea8df9509e16aee7",
+      "score": 34.97011947631836
+    },
+    {
+      "image_id": "spec_mvtec_metal_nut_train_good_214",
+      "source_sha256": "d2be6cdce8336817eb673ef3e8ec5122244cff16d9556a13ee542386aea8ed84",
+      "score": 32.790592193603516
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T08:00:52+00:00"
+}

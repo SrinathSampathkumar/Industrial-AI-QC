@@ -1,0 +1,9 @@
+{
+  "schema_version": "phase6c_revision3.human_replication_approval.v1",
+  "approved_by": "Human_Project_Owner",
+  "reason": "Explicit sequential replication approval for YOLO Protocol B Seeds 123 and 456 after verified Seed 42 completion (cal_val mAP50=0.74509, mAP50-95=0.49600).",
+  "approved_at_utc": "2026-11-27T08:04:29+00:00",
+  "target_seeds": [123, 456],
+  "seed42_experiment_id": "phase6c_yolo11s_protocol_b_clean_v1",
+  "seed42_selection_record_sha256": "318db56a0e48078a2226a3014b06d28807f2fb3c137e890303036c50ada49720"
+}

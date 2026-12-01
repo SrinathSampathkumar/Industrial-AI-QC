@@ -1,0 +1,21 @@
+{
+  "record_id": "calrec_phase6c_patchcore_a2_normal_cal_v1_toothbrush_105228b6",
+  "schema_version": "phase6c_revision4.patchcore_a2_calibration_record.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "model_id": "phase6c_rev1__patchcore_a2__toothbrush__v1",
+  "checkpoint_sha256": "18324b331188ee51da9628bd865c04eced056f36a396d2733a8863b147a21cdd",
+  "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "category": "toothbrush",
+  "status": "NOT_CALIBRATABLE_AT_TARGET_ALPHA",
+  "n_cal_normal": 12,
+  "order_statistic_k": 13,
+  "alpha": 0.05,
+  "decision_rule": "score > threshold",
+  "threshold_value": null,
+  "cal_val_scores_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/toothbrush/cal_val_scores.json",
+  "cal_val_scores_sha256": "69b6c7f4ddebbd59de47176ed93193aa24cbd599ef0aee4889b6c2f8dcae8f3c",
+  "created_at_utc": "2026-11-26T08:58:34+00:00",
+  "record_sha256": "d18220c1bc4cd22e93939506ae763cdc2a66ac5cda8a3d3a0720523dc35d6a28"
+}

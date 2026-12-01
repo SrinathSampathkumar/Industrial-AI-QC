@@ -1,0 +1,337 @@
+{
+  "schema_version": "phase7.pre_evaluation_plan.v1",
+  "created_at_utc": "2026-11-30T05:50:11+00:00",
+  "status": "PRE_EVALUATION_AUDIT_COMPLETE_GATE_CLOSED",
+  "1_frozen_model_inventory": {
+    "yolo_protocol_b": "experiments/csdei_v1/phase7_pre_evaluation_freeze/yolo_protocol_b_model_freeze_manifest.json",
+    "yolo_freeze_sha256": "b84c6a50781c7a0f08f86a073369186bcd5c4042338b74b2c14625e5fbf63822",
+    "patchcore_a1_a2": "experiments/csdei_v1/phase7_pre_evaluation_freeze/patchcore_a1_a2_model_freeze_manifest.json",
+    "patchcore_freeze_sha256": "7d623b46ee28104189197e9731a231f9b29716359458afb594058190afaea1b7"
+  },
+  "2_checkpoint_hashes": {
+    "yolo_best_pt_sha256_by_seed": {
+      "42": "a133166da78756dbacc4d8d770e4ac12903a856e1671a0530fe68dade8b38d46",
+      "123": "c3065e4bf850e5f1c14ed723a6fba00fa2e8c72c720b17c0c564fbd8d4a35f38",
+      "456": "932d5fcaf92431853910fbf8a00a7a3115a04fdecb7015c8222f0dee6e62890a"
+    },
+    "patchcore_a1_sha256_by_category": {
+      "bottle": "1d083a2e52a16a027d7c2d93d4b14134b2f69773c97e09be23739f930723f23c",
+      "cable": "215cdfc26f61ebd8beee5f7fa6d84e39890f12ef21d168861f00170a3d71c7aa",
+      "capsule": "df645c56ba91c43c150f2522915010c84ec54e664a2bba4294b263bf5519bb9c",
+      "carpet": "3871c4105ad5087fb315649614d8fd651a5e36724c4974f15c9246059dde856f",
+      "grid": "010d7c4d1e522d6a0baf58d037c807d4e10b09fb33a7df40f78c0cf3ee41e077",
+      "hazelnut": "953acca8ef3c03df837b6bb5a11a7857b1348a0dc142675410a837e757b48853",
+      "leather": "d24b44d2b18854b3b985052bd5cdff4435728e25532eb70a616d50e7e671446d",
+      "metal_nut": "7121124d12f445041e156d727abe6ebbde2990241e01ed591dde2ac3a96979e4",
+      "pill": "9489445466e0100843b03b063def6bdc06b98a1497ae2736dfc28e42b508f6ce",
+      "screw": "6317a7b1ba490d115dc3a739152dd6f98d31787de65736197c097457cc831a55",
+      "tile": "4b2df3089a01b39b2c056c8d684b192e6c4d0103f398dfed0279659956edef92",
+      "toothbrush": "ff807624bde61f22cd5a1f4b88f50024753caabbe48f167798f90feb3fe3872c",
+      "transistor": "2392f3946d899b9d35e72866271871a5c90c3705ff488f0d44416aafc60949ea",
+      "wood": "9e02b9df54c82654a35e8280360065c819c4a0dc4583342af5bf100fb3fff36a",
+      "zipper": "3cd3fbde5b4e614f37daf00818498f3371244f88d06bc97123e6e24f1439b4b3"
+    },
+    "patchcore_a2_sha256_by_category": {
+      "bottle": "0ad3941080d5ad49b2cd971f699b64e8502e7ed75596d157f749616c2664cefb",
+      "cable": "4a9d55e971892c7adc09feca12d1dc794e62c16a5f1e82fd17f99fe4efcad582",
+      "capsule": "4d21d514d1e9004d015f380cd544b38e711a8cc093537b306f963d64323549c5",
+      "carpet": "42b760ece2db29453390da117c62933641f8939ccd51b5358403ff37e14ce011",
+      "grid": "7829163fcf0fb40ca621afb4a7f69e7c68bc34ad71f80e94f12cd8eedee068e8",
+      "hazelnut": "679b3ba2a783604c25feae488f4e2fdd8dd3519b9d629eb7effe7205647461d1",
+      "leather": "4dfd30d328d654c8e64ceacd94d5662330dc224c89f3ad33197e5283ff4abde4",
+      "metal_nut": "202b3e3d893013d7028dd83cb88481f73ea132fb549a69baca3d2de619c5a52a",
+      "pill": "6c33ebbee940f3a46fa619352a555befce0b021175e78ea829805aa4bddc2c48",
+      "screw": "a2083cadb156c18fd4eeaf6fa507a83becf788fbd497a899d50e4bb78eca5e05",
+      "tile": "ab242b3481108efd9d8b6ef171dbcdad6a367a729db14c7e8b96e348715e8ade",
+      "toothbrush": "18324b331188ee51da9628bd865c04eced056f36a396d2733a8863b147a21cdd",
+      "transistor": "e1789a50cdd73447d8dd3032abcad6a4a70e2b08c8c435e011132bf478d8a266",
+      "wood": "10612669b6a6fedb1355b784ae8a8c0d8a3e909a93fe308fe01fc25c68b9416a",
+      "zipper": "44e4ebd9543fcedee3f89ece2adb1b810a4ff580ebd44facef8eb65e61179221"
+    },
+    "patchcore_a2_threshold_sha256_by_category": {
+      "bottle": "57d54f5698fff6578c33d83db346695987ac7ce9d8ea003cf1c4138414a79165",
+      "cable": "0f2084fd4cd55088a97289cef4dc76a70ae38f6f91d0dccceaf32ef36e8c9cb9",
+      "capsule": "4b303a48747c7b0540042aae5fd3529766e5f92d09278899101a54833ed6c579",
+      "carpet": "acd65246e5ea181618365124e9c2ae567e9889696d6078d68cf73916efc82d2a",
+      "grid": "1862d28d1021c6c95909a6bb41bcd432b773becd8d0084eadfbe95597db971ae",
+      "hazelnut": "43d2abb9a361ce5197a3d5745885c90046c206c9c3a7be70d6a8099dcfe706d3",
+      "leather": "4a6f74fb80e6141f2a39e4d553e7a486169777cf338a5713dbaa9014b5476075",
+      "metal_nut": "a03f77de12aba19f3cb307e6c7213059c966c6d63c49869b70d009a42e01d72b",
+      "pill": "17143edac61f5ad188fe1f9e463e9e571fd1625d92156c854a10614a37cc2c88",
+      "screw": "35d8d9f55edb20a321d5d512aa51a82ca487fb783bbc9990d360c1bab12c49f1",
+      "tile": "1ac700387c1b4cf695eb004c984fb255234ab22b99fefb766b0735a8a3b223b8",
+      "transistor": "4cee1ad37caa5c23a4c9b6a13793a1e5c10e0c8043fc37a0c38369eca63ff1de",
+      "wood": "02c49e4c58daa167ecafcafeaacc6afddf9aaaa61615186ebf1717b4dc34dbcf",
+      "zipper": "52270b5a72d3a7e566a7d2db698bf20870cce48388367fd45376c852186de32f"
+    }
+  },
+  "3_registry_verification": {
+    "baseline_registry_path": "experiments/csdei_v1/phase6B_revision1/canonical_model_registry.json",
+    "baseline_registry_sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+    "config_lock_manifest_sha256": "08e496352101e237a8b9ed3830a5c87c8ff1c2ee83a3b1812ad2139a16fccb9b",
+    "yolo_registries": {
+      "42": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_yolo11s_protocol_b_clean_v1_seed42_run_registry.json",
+      "123": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_yolo11s_protocol_b_clean_v1_seed123_run_registry.json",
+      "456": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_yolo11s_protocol_b_clean_v1_seed456_run_registry.json"
+    },
+    "patchcore_a1_registry": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_patchcore_a1_mvtec_ref_v1_run_registry.json",
+    "patchcore_a2_registry": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_patchcore_a2_normal_cal_v1_run_registry.json",
+    "all_registries_verified_no_incomplete_updates": true
+  },
+  "4_approved_dataset_manifests": {
+    "YOLO_PROTOCOL_B": {
+      "path": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+      "sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "protocol_separation": "Custom image-disjoint internal split (never mix with A1/A2)."
+    },
+    "PATCHCORE_A1": {
+      "path": "experiments/csdei_v1/phase6A_revision1/protocol_a1_standard_mvtec.csv",
+      "sha256": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "protocol_separation": "Official MVTec AD split, normal train (3,629), no calibration, official test (1,725)."
+    },
+    "PATCHCORE_A2": {
+      "path": "experiments/csdei_v1/phase6A_revision1/protocol_a2_normal_calibrated.csv",
+      "sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "protocol_separation": "Official MVTec AD test (1,725), 80/20 normal train (2,903) + cal_val (726)."
+    }
+  },
+  "5_test_split_counts": {
+    "YOLO_PROTOCOL_B": {
+      "manifest_relpath": "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv",
+      "manifest_sha256": "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21",
+      "split_counts": {
+        "total_rows": 5354,
+        "train": 3656,
+        "cal_val": 1214,
+        "test": 484,
+        "test_normal": 231,
+        "test_anomaly": 253
+      },
+      "unique_test_image_ids": 484,
+      "train_cal_test_sha256_overlap": 0,
+      "per_category_test_counts": {
+        "bottle": 22,
+        "cable": 47,
+        "capsule": 34,
+        "carpet": 31,
+        "grid": 23,
+        "hazelnut": 34,
+        "leather": 34,
+        "metal_nut": 30,
+        "pill": 41,
+        "screw": 43,
+        "tile": 33,
+        "toothbrush": 12,
+        "transistor": 38,
+        "wood": 21,
+        "zipper": 41
+      }
+    },
+    "PATCHCORE_A1": {
+      "manifest_relpath": "experiments/csdei_v1/phase6A_revision1/protocol_a1_standard_mvtec.csv",
+      "manifest_sha256": "61a6bc5591f58af3357c42c33906466c0fa4321f8adcbb1267b5430bf814ffd1",
+      "split_counts": {
+        "total_rows": 5354,
+        "train": 3629,
+        "cal_val": 0,
+        "test": 1725,
+        "test_normal": 467,
+        "test_anomaly": 1258
+      },
+      "unique_test_image_ids": 1725,
+      "train_cal_test_sha256_overlap": 0,
+      "per_category_test_counts": {
+        "bottle": 83,
+        "cable": 150,
+        "capsule": 132,
+        "carpet": 117,
+        "grid": 78,
+        "hazelnut": 110,
+        "leather": 124,
+        "metal_nut": 115,
+        "pill": 167,
+        "screw": 160,
+        "tile": 117,
+        "toothbrush": 42,
+        "transistor": 100,
+        "wood": 79,
+        "zipper": 151
+      }
+    },
+    "PATCHCORE_A2": {
+      "manifest_relpath": "experiments/csdei_v1/phase6A_revision1/protocol_a2_normal_calibrated.csv",
+      "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "split_counts": {
+        "total_rows": 5354,
+        "train": 2903,
+        "cal_val": 726,
+        "test": 1725,
+        "test_normal": 467,
+        "test_anomaly": 1258
+      },
+      "unique_test_image_ids": 1725,
+      "train_cal_test_sha256_overlap": 0,
+      "per_category_test_counts": {
+        "bottle": 83,
+        "cable": 150,
+        "capsule": 132,
+        "carpet": 117,
+        "grid": 78,
+        "hazelnut": 110,
+        "leather": 124,
+        "metal_nut": 115,
+        "pill": 167,
+        "screw": 160,
+        "tile": 117,
+        "toothbrush": 42,
+        "transistor": 100,
+        "wood": 79,
+        "zipper": 151
+      }
+    }
+  },
+  "6_evaluation_runner_and_cli": {
+    "inspected_runner": "experiments/csdei_v1/phase6C_revision4/test_evaluation_runner_v4.py",
+    "runner_v4_sha256": "f156be385a241b6ca0aa3c642c5a0def83eb8391329aad874805e5354ef1b2c0",
+    "current_supported_cli": ".\\venv\\Scripts\\python.exe experiments\\csdei_v1\\phase6C_revision4\\test_evaluation_runner_v4.py --experiment {YOLO_PROTOCOL_B|PATCHCORE_A1|PATCHCORE_A2}",
+    "current_cli_behavior": "DRY_RUN_ONLY (no --execute flag in runner v4).",
+    "library_entrypoint": "evaluate_final_test_v4(allowlist_key, run_registry, selection_record_path, ledger, staging_root, eval_fn, human_authorized_by, authorization_reason)",
+    "audited_runner_v4_gaps_blocking_direct_execution": [
+      "GAP_1_DRY_RUN_CLI_ONLY: main() has no --execute mode and no concrete YOLO or PatchCore eval_fn.",
+      "GAP_2_INCOMPLETE_STAGING_FOR_YOLO_AND_PIXEL_MASKS: SchemaAdaptedHardenedTestGate.stage_final_test() copies only images into staging_dir/images/{image_id}{ext} and omits YOLO label .txt files, datasets_yolo/data.yaml, and PatchCore MVTec pixel ground-truth masks needed for mAP/AP/pixel_auroc/pixel_aupro.",
+      "GAP_3_SINGLE_SELECTION_VS_MULTI_MODEL_PROTOCOLS: evaluate_final_test_v4() takes one selection_record_path per invocation, whereas PatchCore A1/A2 have 15 per-category checkpoints/selection records and YOLO has 3 independent frozen seeds (single_frozen_test_pass_all_finalized_seeds: true)."
+    ],
+    "required_pre_execution_action": "Create Revision 5 sealed test evaluation runner (strictly bound to this freeze manifest and HardenedTestGate) upon explicit user authorization before opening the test gate."
+  },
+  "7_exact_metric_definitions": {
+    "metric_separation_rule": "YOLO object-detection metrics and PatchCore anomaly-detection metrics measure different tasks and splits and MUST NEVER be treated as interchangeable.",
+    "yolo_protocol_b_object_detection": {
+      "evaluation_scope": "Each frozen best.pt (Seeds 42, 123, 456) evaluated independently on the 484 staged test images (no ensemble).",
+      "metrics": [
+        "val/precision(B) (macro mean precision across classes)",
+        "val/recall(B) (macro mean recall across classes)",
+        "val/mAP50(B) (@IoU=0.50)",
+        "val/mAP50-95(B) (@IoU=0.50:0.95)",
+        "per_class_AP (for all 73 MVTec defect classes present in test split)",
+        "confusion_matrix (73 classes + background)",
+        "per_class_detection_counts (GT instances, TP, FP, FN)",
+        "false_positive_and_false_negative_summaries (overall and normal vs anomalous image breakdown)",
+        "three_seed_aggregate (mean, population std ddof=0, sample std ddof=1 across Seeds 42, 123, 456 with Seed 123 RNG note)"
+      ],
+      "locked_eval_hyperparameters": {
+        "imgsz": 640,
+        "conf": 0.001,
+        "iou": 0.6,
+        "rect": true,
+        "augment": false
+      }
+    },
+    "patchcore_a1_threshold_free": {
+      "evaluation_scope": "15 per-category PatchCore A1 models evaluated sequentially on 1,725 official MVTec AD test images + ground-truth masks.",
+      "threshold_free_metrics": [
+        "image_auroc",
+        "image_auprc",
+        "pixel_auroc",
+        "pixel_aupro_fpr030"
+      ],
+      "prohibited_metrics": [
+        "f1",
+        "accuracy",
+        "precision",
+        "recall",
+        "normal_false_reject_rate",
+        "miss_rate_far"
+      ]
+    },
+    "patchcore_a2_threshold_free_and_calibrated": {
+      "evaluation_scope": "15 per-category PatchCore A2 models evaluated sequentially on 1,725 official MVTec AD test images + ground-truth masks.",
+      "threshold_free_metrics_all_15_categories": [
+        "image_auroc",
+        "image_auprc",
+        "pixel_auroc",
+        "pixel_aupro_fpr030"
+      ],
+      "threshold_dependent_metrics_14_calibratable_categories_only": [
+        "normal_false_reject_rate",
+        "miss_rate_far",
+        "f1",
+        "precision",
+        "recall",
+        "accuracy"
+      ],
+      "toothbrush_calibration_status": "NOT_CALIBRATABLE_AT_TARGET_ALPHA (n_cal_normal=12 < 19; operating-point evaluation BLOCKED; report threshold-free metrics only)."
+    }
+  },
+  "8_preprocessing_specification": {
+    "yolo_protocol_b": "Ultralytics letterbox inference preprocessing at imgsz=640, rect=True, augment=False, RGB uint8->float32 [0,1].",
+    "patchcore_a1_a2": {
+      "config_id": "patchcore_mvtec_256_rgb_v1",
+      "resize_height": 256,
+      "resize_width": 256,
+      "interpolation": "BILINEAR",
+      "antialias": true,
+      "channel_order": "RGB",
+      "tensor_dtype": "float32",
+      "input_range": [
+        0.0,
+        1.0
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "crop_or_padding": "none",
+      "center_crop_size": null,
+      "matches_anomalib_default": true
+    }
+  },
+  "9_threshold_and_calibration_rules": {
+    "patchcore_a1": "No calibration allowed; threshold-free evaluation only.",
+    "patchcore_a2": "Normal-only order-statistic conformal quantile at alpha=0.05 on raw anomaly scores (NO minmax/robust scaler, NO test-fitted threshold, strict inequality anomaly iff score > threshold, ties -> Normal; toothbrush BLOCKED).",
+    "yolo_protocol_b": "No post-hoc threshold tuning on test split; fixed locked conf=0.001, iou=0.6."
+  },
+  "10_required_gpu_ram_preflight": {
+    "python_venv": "Python 3.12 venv (C:\\PROJECTS\\Industrial-AI-QC\\venv\\Scripts\\python.exe)",
+    "min_avail_ram_post_torch_gb": 4.0,
+    "min_free_vram_mb": 2500.0,
+    "min_free_disk_gb": 20.0,
+    "gpu_required": "NVIDIA GeForce RTX 2050 (CUDA real matmul check; zero silent CPU fallback)",
+    "sequential_execution_only": "One model resident on GPU at a time; clear CUDA cache between PatchCore categories and YOLO seeds; SingleGPULock enforced."
+  },
+  "11_expected_output_directory_structure": {
+    "sealed_test_gate_root": "experiments/csdei_v1/phase6C_runs/sealed_test_gate/",
+    "ledger_artifacts": [
+      "experiments/csdei_v1/phase6C_runs/sealed_test_gate/hardened_test_ledger.jsonl",
+      "experiments/csdei_v1/phase6C_runs/sealed_test_gate/audit_anchor.json",
+      "experiments/csdei_v1/phase6C_runs/sealed_test_gate/ledger_hmac.key"
+    ],
+    "yolo_outputs": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/sealed_test_eval/{seed42,seed123,seed456}/ and eval_results_protocol_b.json",
+    "patchcore_a1_outputs": "experiments/csdei_v1/phase6C_runs/patchcore_a1/{category}/test_eval.json, raw_predictions_a1.csv, metrics_a1_threshold_free.csv",
+    "patchcore_a2_outputs": "experiments/csdei_v1/phase6C_runs/patchcore_a2/{category}/test_eval.json, raw_predictions_a2.csv, metrics_a2_calibrated.csv"
+  },
+  "12_test_access_sequence": [
+    "Step 0: Explicit human authorization for Revision 5 sealed test evaluation runner (fixing Gaps 1-3 in test_evaluation_runner_v4.py) and separate test-gate opening approval.",
+    "Step 1: Verify freeze manifests + run registries + baseline registry + hardware preflight (RAM >= 4.00 GB, VRAM >= 2,500 MB, SingleGPULock free).",
+    "Step 2 (Track A - YOLO Protocol B): Open HardenedTestGate ONCE, verify selection records & staged 484 test images + 484 aligned labels + data.yaml (SHA-verified), evaluate Seeds 42, 123, 456 sequentially (independent eval passes, clearing CUDA cache between seeds), record results & complete ledger invocation.",
+    "Step 3 (Track B - PatchCore A1): Open HardenedTestGate for A1, stage 1,725 official test images + pixel ground-truth masks (SHA-verified), evaluate 15 categories sequentially (1 resident model at a time, threshold-free metrics only), clear CUDA cache between categories, complete ledger invocation.",
+    "Step 4 (Track C - PatchCore A2): Open HardenedTestGate for A2 against 15 frozen A2 models + 14 frozen thresholds (toothbrush operating-point metrics blocked), stage 1,725 official test images + pixel masks, evaluate 15 categories sequentially, record threshold-free metrics (15 cats) and threshold-dependent metrics (14 cats), complete ledger invocation."
+  ],
+  "13_test_set_isolation_and_audit_logging": {
+    "before_authorization": "sealed_test_gate does not exist; test files untouched; no test metrics computed.",
+    "during_execution": "Every state transition (PENDING -> AUTHORIZED -> CHECKPOINT_SELECTED -> CALIBRATION_VERIFIED -> TEST_STAGED -> EVALUATION_RUNNING -> COMPLETED) recorded in HMAC-chained HardenedTestLedger with SHA-256 verification before and after staging.",
+    "separation_guarantee": "YOLO staged folder holds ONLY the 484 Protocol B test items; PatchCore staged folder holds ONLY the 1,725 official MVTec AD test items. Never shared or cross-evaluated."
+  },
+  "14_final_report_structure": [
+    "1. Audit & Gate Provenance (freeze manifest hashes, ledger invocation IDs, hardware telemetry)",
+    "2. PatchCore Protocol A1 (Official MVTec AD, threshold-free per-category + macro summary + bootstrap 95% CIs)",
+    "3. PatchCore Protocol A2 (Official MVTec AD, threshold-free for 15 cats + conformal alpha=0.05 calibrated metrics for 14 cats + explicit toothbrush NOT_CALIBRATABLE disclosure)",
+    "4. YOLO11s Protocol B (Seeds 42, 123, 456 independent test metrics, per-class AP/confusion matrix/FP-FN breakdown, 3-seed mean/std + Seed 123 RNG-resume disclosure)",
+    "5. Protocol & Task Separation Statement (non-interchangeability of YOLO detection vs PatchCore anomaly metrics; image-disjoint vs physical-specimen & historical-exposure disclosures for Protocol B)"
+  ]
+}

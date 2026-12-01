@@ -1,0 +1,394 @@
+{
+  "schema_version": "phase7_revision5.application_bugfix_manifest.v1",
+  "git_branch": "frontend-srinath",
+  "protected_artifacts_verified_unchanged": true,
+  "protected_artifacts_count": 28,
+  "protected_artifacts": {
+    "canonical_registry_phase6b_rev1": {
+      "relpath": "experiments/csdei_v1/phase6B_revision1/canonical_model_registry.json",
+      "sha256": "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d",
+      "size_bytes": 210079,
+      "unchanged": true
+    },
+    "canonical_registry_phase6b": {
+      "relpath": "experiments/csdei_v1/phase6B/canonical_model_registry.json",
+      "sha256": "bfac360e6bc58325355e8b68075326317d5467a88773ad9eafd9385fc7d596a1",
+      "size_bytes": 166230,
+      "unchanged": true
+    },
+    "calibration_policy_phase6b": {
+      "relpath": "experiments/csdei_v1/phase6B/calibration_policy.json",
+      "sha256": "bc0b288abd6a2656814bce0f9160def7cc74581b8dac6975056b79394a712007",
+      "size_bytes": 4058,
+      "unchanged": true
+    },
+    "preprocessing_registry_phase6b": {
+      "relpath": "experiments/csdei_v1/phase6B/preprocessing_registry.json",
+      "sha256": "545ffc7b9c7b3d7ea49ac43c03db04c389590fbf9c9183db6a4bc0df05156261",
+      "size_bytes": 1011,
+      "unchanged": true
+    },
+    "config_lock_manifest_phase6c_rev1": {
+      "relpath": "experiments/csdei_v1/phase6C_revision1/final_approved_experiment_configs/config_lock_manifest.json",
+      "sha256": "08e496352101e237a8b9ed3830a5c87c8ff1c2ee83a3b1812ad2139a16fccb9b",
+      "size_bytes": 602,
+      "unchanged": true
+    },
+    "patchcore_a2_config_yaml": {
+      "relpath": "experiments/csdei_v1/phase6C_revision1/final_approved_experiment_configs/patchcore_a2_config.yaml",
+      "sha256": "d2d8d3cbf1f33f8c86cd4ebb4110f3cb5c2d84e2e8d5b04c94c618add18ec331",
+      "size_bytes": 3547,
+      "unchanged": true
+    },
+    "patchcore_a1_config_yaml": {
+      "relpath": "experiments/csdei_v1/phase6C_revision1/final_approved_experiment_configs/patchcore_a1_config.yaml",
+      "sha256": "e6dd2cf48f87e5363802210d18fa8cc69a26abef5c7eeba5bca3d50ced0bfbe6",
+      "size_bytes": 2815,
+      "unchanged": true
+    },
+    "protocol_a2_manifest_csv": {
+      "relpath": "experiments/csdei_v1/phase6A_revision1/protocol_a2_normal_calibrated.csv",
+      "sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+      "size_bytes": 2851291,
+      "unchanged": true
+    },
+    "freeze_manifests_sha256": {
+      "relpath": "experiments/csdei_v1/phase7_pre_evaluation_freeze/freeze_manifests_sha256.json",
+      "sha256": "13344be3a329e93bfdcdcf9a83a721f0d2f270408722f1a6ef868fa513c08777",
+      "size_bytes": 602,
+      "unchanged": true
+    },
+    "patchcore_freeze_manifest": {
+      "relpath": "experiments/csdei_v1/phase7_pre_evaluation_freeze/patchcore_a1_a2_model_freeze_manifest.json",
+      "sha256": "7d623b46ee28104189197e9731a231f9b29716359458afb594058190afaea1b7",
+      "size_bytes": 43158,
+      "unchanged": true
+    },
+    "yolo_freeze_manifest": {
+      "relpath": "experiments/csdei_v1/phase7_pre_evaluation_freeze/yolo_protocol_b_model_freeze_manifest.json",
+      "sha256": "b84c6a50781c7a0f08f86a073369186bcd5c4042338b74b2c14625e5fbf63822",
+      "size_bytes": 8714,
+      "unchanged": true
+    },
+    "a2_run_registry": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/run_registries/phase6c_patchcore_a2_normal_cal_v1_run_registry.json",
+      "sha256": "cce820b44108af68f88c6c39ac915ee4da251a3f684a3a48ce2faefa7d702070",
+      "size_bytes": 129253,
+      "unchanged": true
+    },
+    "a2_training_summary": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a2/training_summary_a2.json",
+      "sha256": "f24ef37afb780d39d094970aaba93140c8aa3b2219d049a2aca5c65f496f324e",
+      "size_bytes": 21618,
+      "unchanged": true
+    },
+    "a2_training_progress": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a2/training_summary_a2_progress.json",
+      "sha256": "91e63f6e603e10d8d9d32493a22c53abff354d6ba8111e64ed189a1a5e969973",
+      "size_bytes": 19593,
+      "unchanged": true
+    },
+    "a2_sealed_results": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a2/sealed_test_results_patchcore_a2.json",
+      "sha256": "0d9d16aa9c4ef3d90a3d922fa5370f6ca1ae5a61965040448990eaf7c758d052",
+      "size_bytes": 531624,
+      "unchanged": true
+    },
+    "a2_raw_predictions": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a2/raw_predictions_a2.csv",
+      "sha256": "02610932acaa19c824f1a526fa5f98e246a0d266b6443eb9e59c63219f4fa213",
+      "size_bytes": 138750,
+      "unchanged": true
+    },
+    "a2_calibrated_metrics": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a2/metrics_a2_calibrated.csv",
+      "sha256": "e2372960d6e7a79b3b993dd990474c3d42461b90090df7dc296b5c672a8e0969",
+      "size_bytes": 3948,
+      "unchanged": true
+    },
+    "a2_outputs_sha256_manifest": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a2/patchcore_a2_outputs_sha256_manifest.json",
+      "sha256": "b577ec00df587ed17df52684576b8f7bee11f9c726e355e9283dd1bd1caabe96",
+      "size_bytes": 1931,
+      "unchanged": true
+    },
+    "a1_sealed_results": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a1/sealed_test_results_patchcore_a1.json",
+      "sha256": "b7e93f402c44d16c4595788597c5251da4e261ccf127941ddfad20c1f7b6cfdc",
+      "size_bytes": 450358,
+      "unchanged": true
+    },
+    "a1_metrics_csv": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a1/metrics_a1_threshold_free.csv",
+      "sha256": "8b9cdb3f4c02af7a0cfedae08cf4b3c3b86299f5811f8da7a90007d08f53add1",
+      "size_bytes": 1900,
+      "unchanged": true
+    },
+    "a1_raw_predictions": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a1/raw_predictions_a1.csv",
+      "sha256": "8dac4d963d9f4a88e13b4063af4970606e46ea16e32d65411f7c0a7d5d8652db",
+      "size_bytes": 129789,
+      "unchanged": true
+    },
+    "a1_addendum_results": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/sealed_test_results_patchcore_a1_pixel_auroc_addendum.json",
+      "sha256": "82dc0e9e09634c6a95110dbec71ec3529cb19766c2bed0a0f5cdc31d044ce840",
+      "size_bytes": 461177,
+      "unchanged": true
+    },
+    "a1_addendum_metrics_csv": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/metrics_a1_threshold_free_corrected_addendum.csv",
+      "sha256": "bfacbd27bbc2afb9a4b2086a6717bf5fe516ba91ab2e90a416665f0501e5faa0",
+      "size_bytes": 2467,
+      "unchanged": true
+    },
+    "a1_addendum_sha_manifest": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/addendum_sha256_manifest.json",
+      "sha256": "695d918785b7d3bbccc7f3128ac8de47ad580479aa54e5e80faec627d7ed1853",
+      "size_bytes": 1722,
+      "unchanged": true
+    },
+    "a1_addendum_provenance": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/patchcore_a1/supplemental_pixel_auroc_addendum_v5/addendum_provenance_record.json",
+      "sha256": "2cb91781bd3eff4cb254a7158291d6211b25a3a9f6e9fc416eb519b8717ac988",
+      "size_bytes": 1293,
+      "unchanged": true
+    },
+    "yolo_protocol_b_results": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/eval_results_protocol_b.json",
+      "sha256": "d912c5d549819b0b821fe3a8ca8439831e7ae7d062110de0f5af7d4ae86d1c39",
+      "size_bytes": 395942,
+      "unchanged": true
+    },
+    "hardened_test_ledger": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/sealed_test_gate/hardened_test_ledger.jsonl",
+      "sha256": "176a39e75a0605963a91623d7891f734ee356246e327ba2e07a948f5df27fe37",
+      "size_bytes": 38289,
+      "unchanged": true
+    },
+    "audit_anchor": {
+      "relpath": "experiments/csdei_v1/phase6C_runs/sealed_test_gate/audit_anchor.json",
+      "sha256": "45c1d7f24c345c7c17c8720ef480889ebd5d51454f518d2335fc3d246d78ce08",
+      "size_bytes": 372,
+      "unchanged": true
+    }
+  },
+  "modified_and_created_files": [
+    {
+      "path": "configs/application_model_registry.json",
+      "exists": true,
+      "size_bytes": 93255,
+      "sha256": "017a1fb2340b4d9ec288b18f8563ab1df9c3be532a1694109db2183adaff4488"
+    },
+    {
+      "path": "scripts/registry/calibration.py",
+      "exists": true,
+      "size_bytes": 5887,
+      "sha256": "447f3b5ca882fd92d995f5dc515f2c6323bff24391688f457e4d51b844777ee1"
+    },
+    {
+      "path": "scripts/registry/canonical_registry.py",
+      "exists": true,
+      "size_bytes": 53455,
+      "sha256": "c062f1d13851ae129621c829f673292bbca77f45c9b13353c984384b62f95314"
+    },
+    {
+      "path": "scripts/registry/build_application_registry.py",
+      "exists": true,
+      "size_bytes": 16248,
+      "sha256": "6f29c14aa3df97ee392621d8b9fe7867c2f93f740c455a01b8f9c90cf1f92309"
+    },
+    {
+      "path": "scripts/inference/inference_patchcore.py",
+      "exists": true,
+      "size_bytes": 12109,
+      "sha256": "98aec9237a92143c1e7965d1d4f9806de895a47493be40e613f42a5a0f3848b1"
+    },
+    {
+      "path": "scripts/inference/yolo_detector.py",
+      "exists": true,
+      "size_bytes": 7370,
+      "sha256": "75989073720b2a3adc0187a6b4faea45b99f8bd4b29574183d7c16a263861e0a"
+    },
+    {
+      "path": "scripts/inference/yolo_patchcore_pipeline.py",
+      "exists": true,
+      "size_bytes": 10019,
+      "sha256": "6cf0e6387abcac52fb22dbc12ccd80a5dfa89f14f452b2ef8c784fac8e43a57a"
+    },
+    {
+      "path": "backend/app_runtime.py",
+      "exists": true,
+      "size_bytes": 39272,
+      "sha256": "bae7dd3194564947a79547c9c425122b0f0932765417c76435ed031ccd2ebd0e"
+    },
+    {
+      "path": "backend/app.py",
+      "exists": true,
+      "size_bytes": 21607,
+      "sha256": "1cf111c49e996a02c32ad0c94019127dea23206aa66a90554b7d3f60eff28ab4"
+    },
+    {
+      "path": "backend/yolo_api.py",
+      "exists": true,
+      "size_bytes": 8913,
+      "sha256": "7864803a7f4c7567ad1bf0d579727b437d36922d362aae8f7da18790ddc9c202"
+    },
+    {
+      "path": "backend/demo_app.py",
+      "exists": true,
+      "size_bytes": 685,
+      "sha256": "9d0084a6d23e150923668f10f1619cbbb9ff2bb215a9015b113104088cc6ff45"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "exists": true,
+      "size_bytes": 1641,
+      "sha256": "7389f125849ca351c28c3936fd1e229dfdc6e3df9cc2c60e649d012c15cc1902"
+    },
+    {
+      "path": "frontend/src/styles/tokens.css",
+      "exists": true,
+      "size_bytes": 1369,
+      "sha256": "10ddb312d095139ec310a43c90c40d5c07ffe0a9fc77f44d64a7e3dd5ec0e621"
+    },
+    {
+      "path": "frontend/src/components/ui/button.tsx",
+      "exists": true,
+      "size_bytes": 1947,
+      "sha256": "0d30f7545a17f5e19e4a7104bc4352bc0a8e7806226e679f743bdd994606ec22"
+    },
+    {
+      "path": "frontend/src/components/ui/command-palette.tsx",
+      "exists": true,
+      "size_bytes": 3637,
+      "sha256": "a63b5aee99539104b18fd571b44397a8a12dd77f348f666291a335679ce630c5"
+    },
+    {
+      "path": "frontend/src/components/layout/Sidebar.tsx",
+      "exists": true,
+      "size_bytes": 3626,
+      "sha256": "bd0669caa876bd5b15245a7c8040a03c67e1cb511e83ed46fa325f2164dd4237"
+    },
+    {
+      "path": "frontend/src/components/layout/TopNav.tsx",
+      "exists": true,
+      "size_bytes": 5673,
+      "sha256": "4af5eb96a99284b43b6436ee3556434c9c3d012054f4787049df6c8e1bd78d12"
+    },
+    {
+      "path": "frontend/src/components/layout/ProductLineSwitcher.tsx",
+      "exists": true,
+      "size_bytes": 1880,
+      "sha256": "c732ca5dec94e5cbe3b77595c89125357b4f346ee1b39d7e328a1c5edc09d6f9"
+    },
+    {
+      "path": "frontend/src/components/inspect/BoundingBoxOverlay.tsx",
+      "exists": true,
+      "size_bytes": 2369,
+      "sha256": "67c385173b082578c1801b05c98fda034dc8d9d9241fc2def5b5b5aa4d463e62"
+    },
+    {
+      "path": "frontend/src/lib/schemas/api.ts",
+      "exists": true,
+      "size_bytes": 5766,
+      "sha256": "5f95783d56c0048b77b4624b07eb4946140b0b34eb1a5bf007505046cd1635b7"
+    },
+    {
+      "path": "frontend/src/lib/schemas/zod-resolver.ts",
+      "exists": true,
+      "size_bytes": 1001,
+      "sha256": "aa4b8a9ddef823d0fbad40c10ce00e44514db457bf4467d8b5a6e546b8211c40"
+    },
+    {
+      "path": "frontend/src/lib/upload-validation.ts",
+      "exists": true,
+      "size_bytes": 1852,
+      "sha256": "5af622589f0d05c1410a4c4bce8d03202c945ff8e030afdd0d4c117621470829"
+    },
+    {
+      "path": "frontend/src/lib/status-helpers.ts",
+      "exists": true,
+      "size_bytes": 2916,
+      "sha256": "e980ce1d915706a388f6ccbac9f28a0bdf05784c918822440317297d3ae143f7"
+    },
+    {
+      "path": "frontend/src/hooks/use-system.ts",
+      "exists": true,
+      "size_bytes": 1412,
+      "sha256": "db6db90c35b0e6327690714083834447b8a236f4874d03e27f6df67ef5b39508"
+    },
+    {
+      "path": "frontend/src/hooks/use-history.ts",
+      "exists": true,
+      "size_bytes": 1781,
+      "sha256": "341baec376c84b2058f00b8eed8c10f4011bc613aed12f367021b28b38c8afff"
+    },
+    {
+      "path": "frontend/src/hooks/use-reports.ts",
+      "exists": true,
+      "size_bytes": 1974,
+      "sha256": "23ed71889c99a3191a459198105a9744cdbba7b049fff974470e46efa8ecc914"
+    },
+    {
+      "path": "frontend/src/hooks/use-analytics.ts",
+      "exists": true,
+      "size_bytes": 1543,
+      "sha256": "a90c4f6a6c784285ec6bd9e353bc43028020c54bfa8bc1168ba9b3a06a113dfb"
+    },
+    {
+      "path": "frontend/src/pages/login/LoginPage.tsx",
+      "exists": true,
+      "size_bytes": 6078,
+      "sha256": "2c887fccf80b569ba1e70a11645fb61403b24db0d3b5c06cce928a9668aad010"
+    },
+    {
+      "path": "frontend/src/pages/dashboard/DashboardPage.tsx",
+      "exists": true,
+      "size_bytes": 13392,
+      "sha256": "3de61ca44d5ab3f641da5b4c83869a5add1b373f64707e5595685b92a538d474"
+    },
+    {
+      "path": "frontend/src/pages/inspect/InspectPage.tsx",
+      "exists": true,
+      "size_bytes": 25994,
+      "sha256": "e676a38404ddd1f66195a8cbc0720dabd1a11e545b0533fc699e119018167f04"
+    },
+    {
+      "path": "frontend/src/pages/history/HistoryPage.tsx",
+      "exists": true,
+      "size_bytes": 15017,
+      "sha256": "52f0503921357717815d4282e6930fa33c05e640a359305b42bdb658a0d6d594"
+    },
+    {
+      "path": "frontend/src/pages/reports/ReportsPage.tsx",
+      "exists": true,
+      "size_bytes": 15076,
+      "sha256": "e4cd57fd8a1e47374469d7dee4ebb7c915e09ed8d549ae5845020862c4fab1e1"
+    },
+    {
+      "path": "frontend/src/pages/analytics/AnalyticsPage.tsx",
+      "exists": true,
+      "size_bytes": 7820,
+      "sha256": "f810c379082bec8cc1411523b53ed6aeda2f6dc45f6178d55a03cfb72115b824"
+    },
+    {
+      "path": "frontend/src/pages/settings/SettingsPage.tsx",
+      "exists": true,
+      "size_bytes": 13936,
+      "sha256": "83ff32e4e3d0cb956b1cc2400e1c63a77520bb15e2dba41494637dca93dee1ad"
+    },
+    {
+      "path": "tests/test_application_api.py",
+      "exists": true,
+      "size_bytes": 12327,
+      "sha256": "52a420553f8771822e1ff93b0fbd6514c0f43f90bdc9ba0a503dc6fce9d7745c"
+    },
+    {
+      "path": "frontend/tests/frontend_unit.test.ts",
+      "exists": true,
+      "size_bytes": 5816,
+      "sha256": "ea7812d34206efc826903b6372b30ac8440e3c5d64fc5699445b0e8f48b99bd0"
+    }
+  ]
+}

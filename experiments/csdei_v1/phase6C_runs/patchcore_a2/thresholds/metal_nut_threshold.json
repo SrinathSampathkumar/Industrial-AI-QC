@@ -1,0 +1,13 @@
+{
+  "category": "metal_nut",
+  "status": "CALIBRATED_NORMAL_ONLY",
+  "n_cal_normal": 44,
+  "order_statistic_k": 43,
+  "alpha": 0.05,
+  "decision_rule": "score > threshold",
+  "threshold_value": 40.356327056884766,
+  "cal_val_scores_path": "experiments/csdei_v1/phase6C_runs/patchcore_a2/metal_nut/cal_val_scores.json",
+  "cal_val_scores_sha256": "d1c6af6bc37acf3b256ef2e1fd0a38a67634c858c26379bad0fa6ff630b252c4",
+  "observed_cal_val_false_reject_rate": 0.022727272727272728,
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29"
+}

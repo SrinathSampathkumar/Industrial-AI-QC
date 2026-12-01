@@ -1,0 +1,115 @@
+schema_version: "phase6c_revision1.yolo_config.v1"
+experiment_id: "phase6c_yolo11s_protocol_b_clean_v1"
+phase: "6C_REVISION1"
+status: "LOCKED_PRE_EXECUTION"
+
+governance:
+  runtime_mode: "CLEAN_RESEARCH"
+  split_protocol: "CUSTOM_CSDEI_V1_INTERNAL_RESEARCH_ONLY"
+  split_claim: "IMAGE_DISJOINT_NOT_SPECIMEN_DISJOINT"
+  physical_specimen_identity_status: "NOT_AVAILABLE"
+  canonical_registry_path: "experiments/csdei_v1/phase6B_revision1/canonical_model_registry.json"
+  canonical_registry_sha256: "9d9c94f50e03536a9a0b69308a00cf2ee1a67a5a9d8f9db0f268e0af5ccc920d"
+  registered_model_id_template: "phase6c_rev1__yolo11s_proto_b__seed{seed}__v1"
+  overwrite_guard:
+    exist_ok: false
+    allow_overwrite: false
+    fail_if_output_exists: true
+    preserve_protected_v2: "runs/detect/runs/mvtec/yolo11s_mvtec73_v2-6/weights/best.pt"
+
+dataset:
+  manifest_path: "experiments/csdei_v1/phase6A_revision1/protocol_b_image_disjoint_custom.csv"
+  manifest_sha256: "ff082628810f3f3f57bc45febebd969ca544d5908e0e23b0b61b4d29a53b6d21"
+  class_mapping_id: "mvtec_73"
+  class_mapping_yaml: "datasets_yolo/data.yaml"
+  class_mapping_sha256: "2232d2a76fd392598dc9b6dff7e73085565e817fd6cbfa4b3459dedd2db2fc87"
+  num_classes: 73
+  materialized_train_workspace: "experiments/csdei_v1/phase6C_runs/datasets_protocol_b_train_val/"
+  real_file_copies_only: true
+  forbid_links_or_junctions: true
+  counts:
+    train_images: 3656
+    train_normal_background: 2903
+    train_anomalous_bbox: 753
+    cal_val_images: 1214
+    cal_val_normal_background: 962
+    cal_val_anomalous_bbox: 252
+    test_images: 484
+    test_normal_background: 231
+    test_anomalous_bbox: 253
+  historical_test_exposure_disclosure:
+    exposed_test_images: 484
+    total_test_images: 484
+    prior_train_overlap: 355
+    prior_val_overlap: 130
+    prior_test_overlap: 484
+
+initialization:
+  primary_initializer_id: "yolo11s.pt"
+  primary_initializer_sha256: "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+  initializer_use_case: "generic_pretrained_initializer"
+  fresh_73_class_head: true
+  independent_fresh_init_per_seed: true
+  prohibited_initializers:
+    - "runs__detect__runs__mvtec__yolo11s_mvtec73_v2-6__weights__best.pt"
+    - "runs__detect__runs__detect__runs__mvtec__yolo11s_mvtec73_v3_960__weights__best.pt"
+    - "runs__detect__runs__detect__runs__mvtec__yolo11s_mvtec73_v4_targeted__weights__best.pt"
+    - "runs__detect__runs__mvtec__yolo11s_mvtec73_v3_balanced__weights__best.pt"
+    - "runs__detect__runs__mvtec__yolo11n_mvtec73__weights__best.pt"
+    - "models__checkpoints__best_v1.pt"
+    - "models__checkpoints__best_masks_v1.pt"
+    - "runs__detect__runs__msme_defect_detection-3__weights__best.pt"
+
+training:
+  architecture: "YOLO11s"
+  imgsz: 640
+  multi_scale: false
+  batch: 4
+  nbs: 64
+  workers: 0
+  amp: true
+  cache: false
+  epochs: 120
+  patience: 30
+  close_mosaic: 20
+  lr0: 0.01
+  lrf: 0.001
+  cos_lr: true
+  warmup_epochs: 5
+  dropout: 0.1
+  weight_decay: 0.0005
+  deterministic: true
+  primary_seed: 42
+  conditional_replication_seeds:
+    - 123
+    - 456
+  requires_validated_seed_42_before_replications: true
+  checkpoint_selection_split: "cal_val"
+  checkpoint_selection_criterion: "best.pt_on_cal_val"
+  resume_supported_via: "last.pt"
+  save_period: 10
+
+evaluation:
+  sealed_test_gate_required: true
+  val_split: "cal_val"
+  test_split: "test"
+  single_frozen_test_pass_all_finalized_seeds: true
+  eval_imgsz: 640
+  eval_conf: 0.001
+  eval_iou: 0.6
+  eval_rect: true
+  eval_augment: false
+  bootstrap_ci_resamples: 1000
+
+resources:
+  device: 0
+  device_policy: "cuda"
+  no_silent_cpu_fallback: true
+  max_parallel_gpu_jobs: 1
+
+outputs:
+  project_dir: "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/"
+  run_name_template: "yolo11s_proto_b_seed{seed}"
+  yolo_config_dir: "experiments/csdei_v1/phase6C_runs/_ultralytics_cfg/"
+  results_json: "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/eval_results_protocol_b.json"
+  registry_updates_json: "experiments/csdei_v1/phase6C_runs/yolo_protocol_b/registry_entries_yolo_b.json"

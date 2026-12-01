@@ -222,6 +222,9 @@ def train_category(
         from anomalib.data import MVTecAD
         from anomalib.engine import Engine
         from anomalib.models import Patchcore
+        from scripts.registry.preprocessing import get_preprocessing_config
+
+        prep_cfg = get_preprocessing_config("patchcore_mvtec_256_rgb_v1")
 
         # ── DataModule ────────────────────────────────────────
         log.info("Building DataModule...")
@@ -250,11 +253,16 @@ def train_category(
 
         # ── Model ─────────────────────────────────────────────
         log.info("Building PatchCore model...")
+        pre_processor = Patchcore.configure_pre_processor(
+            image_size=(prep_cfg.resize_height, prep_cfg.resize_width),
+            center_crop_size=prep_cfg.center_crop_size,
+        )
         model = Patchcore(
             backbone=backbone,
             layers=layers,
             coreset_sampling_ratio=coreset_ratio,
             num_neighbors=num_neighbors,
+            pre_processor=pre_processor,
         )
         log.info("Backbone: %s | Layers: %s | Coreset: %.1f%% | Neighbors: %d",
                  backbone, layers, coreset_ratio * 100, num_neighbors)
@@ -327,6 +335,7 @@ def train_category(
             "accelerator":           accelerator,
             "anomalib_version":      _get_anomalib_version(),
             "torch_version":         torch.__version__,
+            "preprocessing_configuration": prep_cfg.config_id,
             "metrics":               metrics,
             "status":                "SUCCESS",
         }

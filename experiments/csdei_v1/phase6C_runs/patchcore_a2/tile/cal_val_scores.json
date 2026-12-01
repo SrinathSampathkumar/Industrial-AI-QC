@@ -1,0 +1,243 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "tile",
+  "model_id": "phase6c_rev1__patchcore_a2__tile__v1",
+  "checkpoint_sha256": "ab242b3481108efd9d8b6ef171dbcdad6a367a729db14c7e8b96e348715e8ade",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 46,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_tile_train_good_004",
+      "source_sha256": "54a8cfbc3b7da89f9fc1db77ea71073eb989cf79ff20a9da37654b93b0ffec9d",
+      "score": 29.88312530517578
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_008",
+      "source_sha256": "2f9e4642e8e8aa66837a43a078a61b65cd629e14dc5a47e0210f9a86b674c2e8",
+      "score": 31.440446853637695
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_010",
+      "source_sha256": "73bd5499d6ee73ffb1209cf09b9254db39f7cf18b2225f99c7f7c12a1a6b54af",
+      "score": 30.607135772705078
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_012",
+      "source_sha256": "511c97e029c077ea35e8266bbbf1c7e180d870cb478d5d94ceb9b427e533e110",
+      "score": 32.75716018676758
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_016",
+      "source_sha256": "ebd6a0a4c6977c1d7c10989a58730ca00880384aeb5d5a6f9fdb131ac5f14b79",
+      "score": 30.159698486328125
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_019",
+      "source_sha256": "9ac704ae58fd162b943f61a699e45ad9cfe6db3df9f425162dc4e7c3f5574ccb",
+      "score": 30.429302215576172
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_028",
+      "source_sha256": "5bfcd1aa20b4da4e8f08b4d832f9ce1400988918de47e2146751df1e50307c77",
+      "score": 31.599105834960938
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_036",
+      "source_sha256": "c629ddea0de789aa9aceab12d778a13ed5c5d8c2a565825b02013557fd4f0954",
+      "score": 34.93060302734375
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_039",
+      "source_sha256": "3ad7443ef47ac16bb5ffc31c8c06e61ad9c10a7d4f011301e90eac7e087da358",
+      "score": 43.26213836669922
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_058",
+      "source_sha256": "432719c78ed5e6dc5a9a394dc83cc129367b4c9e5065f52bead48317dcb55717",
+      "score": 31.92130470275879
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_059",
+      "source_sha256": "f84dbf3cc02c3129acde715de9c91bd7d7d2f7e82fd037f7883f6b87edf4c4b0",
+      "score": 31.250234603881836
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_066",
+      "source_sha256": "75dec44a00b249aa702fd76ce8e3697ba8f8889cfe0739c62d9289422935ab16",
+      "score": 32.27733612060547
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_067",
+      "source_sha256": "3add495a7eef2fec7ae5948d66061d8467b2d2ca6b6585472b675e2fec9013d5",
+      "score": 31.060617446899414
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_084",
+      "source_sha256": "ccaf71e5a631d2b813d0ee1bca13d63b68e3d4742e47fd80eac4d9b6d229bcfc",
+      "score": 34.98167419433594
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_088",
+      "source_sha256": "74324ba20cf1d62019312ccda8410ee263d3c9eb3fffbf52e3f3ee2ad8deb008",
+      "score": 29.295286178588867
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_091",
+      "source_sha256": "dff7eeac89d2e6bfa669faeb1e506535e1bb58c0f678474f2bd75552b37b2baa",
+      "score": 32.496524810791016
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_104",
+      "source_sha256": "eef143bc767f1f95d4d444eb5a42a4784e44e5fae67d72f1cb6c85c7f796208f",
+      "score": 30.14611053466797
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_107",
+      "source_sha256": "bfa4237f4c6789025c5d790d770b319dc315c24fbcabce753bcdf9eaf22f8014",
+      "score": 34.140708923339844
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_108",
+      "source_sha256": "c5be66d40abb29ac4d3758c067bdfd5c028bffd5cd391b0225e50fb78a6d0294",
+      "score": 31.764198303222656
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_109",
+      "source_sha256": "d1d9334f15ed923b8f5d61990f6bb2ac67855fe8f1699bf346695d68d228316e",
+      "score": 33.28995895385742
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_111",
+      "source_sha256": "8094c40dd5146681253a0828f0d8c203bd3679044dadc747d437804461e6eb53",
+      "score": 32.201595306396484
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_121",
+      "source_sha256": "80d15d6d1a541ba50bf02184d3a0764eb99215fa4024ff1dbbf6d3078a50cf60",
+      "score": 30.956619262695312
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_127",
+      "source_sha256": "3c24cc429be2dccbec4bf52b0b1c2206acf3d130adcd56dee7a2346884fb45e5",
+      "score": 30.905183792114258
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_132",
+      "source_sha256": "ea807825abca67b1365b38f2fbf86d0f37bc9d3871a98efb94095f990f745d68",
+      "score": 33.89961242675781
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_134",
+      "source_sha256": "a313d838ab6b59ca3f9c020191d086a7d6376d0ae6186d027e53612ee381655f",
+      "score": 33.276588439941406
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_147",
+      "source_sha256": "a2edc22316b355e12421a16e02809f584aa5bea757c959383aa17841f9cfe243",
+      "score": 31.61215591430664
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_154",
+      "source_sha256": "4425b06747406c893a9164417ef5fcdf44becc9e9867d29dee2fe17b660d6818",
+      "score": 31.69753646850586
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_156",
+      "source_sha256": "462ea7df919f6efa4eb5518ae2162d73197096b0543d044394bcfb5ecdf0c233",
+      "score": 31.96453094482422
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_158",
+      "source_sha256": "a7f0c3f1d8207f46491bfdf3381d5f4887a61574035c4b5ec83479dbaa35dec0",
+      "score": 33.436824798583984
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_162",
+      "source_sha256": "eaaab02c7d65b77de5d4a586eef8b374c5504ca4823126e88eb9d787be4ae2f3",
+      "score": 31.139976501464844
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_163",
+      "source_sha256": "201ee966d3db99f4b38cb45130efa011ee309a5c2694cb836f67f1716ac696b1",
+      "score": 29.819854736328125
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_166",
+      "source_sha256": "3043cf84d98dd56bc77e340d214321f2e5421a365d8a3d410b51e15029b8e541",
+      "score": 34.164024353027344
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_168",
+      "source_sha256": "9c7261c1058d94da2ce0ccb9ba688d4b4fd8a3e795a821c7d4a9fc6f3aefd22c",
+      "score": 31.144895553588867
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_176",
+      "source_sha256": "a21c81701fc60c336a497081b6802cde8bca1b165d626f9b3432271ec0caecf0",
+      "score": 30.65509033203125
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_177",
+      "source_sha256": "83093e9ebd3e95f1d57578ea46fb9a4a03226548ff3ec9e2b7fc4f973d56f724",
+      "score": 32.613189697265625
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_182",
+      "source_sha256": "94497359fa615dfc741cacf2a7de3cd487684bb5acfc51c5c09ca6862508ea64",
+      "score": 32.49347686767578
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_187",
+      "source_sha256": "32f4eb8eabb2af43c1b86373e8050eb6a9a861b55ab99731f06ea1e2cc89f501",
+      "score": 33.50790786743164
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_191",
+      "source_sha256": "a0333299d9317ae87d50368d821c71bf63411cdf4090a01a3478b2ab07d3271d",
+      "score": 32.06471633911133
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_202",
+      "source_sha256": "a7ee586f09cf3688b4c3f0ba5175822416086d373627eb3442c5136ee813ce3b",
+      "score": 34.074466705322266
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_203",
+      "source_sha256": "291448e6f4d2fbabc399437ed8ef750789d50c399d9e919bc5836fca0ed2c36b",
+      "score": 32.66978454589844
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_207",
+      "source_sha256": "f0fb6cda91dc84597db026eaec6b4281456e6eb4bedf7a8d50ee28f024e796ee",
+      "score": 30.202234268188477
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_210",
+      "source_sha256": "6be2517b063bb39c8740012e9aa9bfd35ce25896b18e00a6ba44581904df2415",
+      "score": 32.54781723022461
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_224",
+      "source_sha256": "61cdaffccf045b0eb0fa17cf6461eca34cf54110a0a1d84250db216b489092c5",
+      "score": 32.45780563354492
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_227",
+      "source_sha256": "133b8f56e395af0cc41280b66f632d52060b66154151759c47ca3730b5f96fb0",
+      "score": 30.80079460144043
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_228",
+      "source_sha256": "65597c553c087974575494806bfe5f2bd204d27ff400da4a1426dae3e8fd0299",
+      "score": 35.75857162475586
+    },
+    {
+      "image_id": "spec_mvtec_tile_train_good_229",
+      "source_sha256": "ee046418db40407be767812a871a22ae7d71f5711ee564ef5aa046cbbeea9eaa",
+      "score": 31.28801918029785
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T08:58:19+00:00"
+}

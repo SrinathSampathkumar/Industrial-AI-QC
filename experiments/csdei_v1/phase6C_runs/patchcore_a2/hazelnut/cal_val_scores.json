@@ -1,0 +1,403 @@
+{
+  "schema_version": "phase6c_revision4.patchcore_a2_cal_val_scores.v1",
+  "experiment_id": "phase6c_patchcore_a2_normal_cal_v1",
+  "split_protocol": "PROTOCOL_A2_NORMAL_ONLY_CALIBRATION_REFERENCE",
+  "category": "hazelnut",
+  "model_id": "phase6c_rev1__patchcore_a2__hazelnut__v1",
+  "checkpoint_sha256": "679b3ba2a783604c25feae488f4e2fdd8dd3519b9d629eb7effe7205647461d1",
+  "manifest_sha256": "b458c002260a386cec69d14d70fa5f63b401c3d1efebfe0bd440e5d008850e29",
+  "n_samples": 78,
+  "scores": [
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_008",
+      "source_sha256": "7cc3bc930ceca4b58cc45050dd4aed66e42dbc7270f90a275b692adea1031c2b",
+      "score": 40.54766845703125
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_016",
+      "source_sha256": "beb6c9bc9657b1af2e73254cf26dd42c4730ac774e3bbf5330ae765bf97591ee",
+      "score": 38.39161682128906
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_018",
+      "source_sha256": "a587db87c9fb3ab62b44cfadd48aa7530eae91b2b06f1f54f86f6f2df74037d9",
+      "score": 45.40010452270508
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_022",
+      "source_sha256": "cd7bad4679b8ae131c2fae3e1444be8a046d4fe4c05c6fe17920acd2a94fcd18",
+      "score": 42.33729553222656
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_028",
+      "source_sha256": "bfb9cd351d329652e40da9bbbde26f222cbedb071b5fa718fc27847bca0ae8ee",
+      "score": 45.16718673706055
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_030",
+      "source_sha256": "18ed753119a42f0f825cb895d5f5de7335ff4d07d8318eddd275622b857fe85b",
+      "score": 38.81779098510742
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_032",
+      "source_sha256": "a3b61d6441085765fffee76d58ee4d0d53994834df88cf017dbc015f0521abd6",
+      "score": 36.40522384643555
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_033",
+      "source_sha256": "13d073c307a9feb5076a5ac1ae84273db65af44eed438d5b85d9d22a5b313914",
+      "score": 42.90550231933594
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_034",
+      "source_sha256": "8de5ed5e444b4eebc879e4f7d01b3273e992a9ddd573a399102341101a538870",
+      "score": 37.28559494018555
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_044",
+      "source_sha256": "87d7922417c797664d349fae40d053fc91ae654661d961e15f9b59fdd40357f1",
+      "score": 39.66533660888672
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_055",
+      "source_sha256": "96399a843e97213e31eda9a5ae1c72b5ed4e06a4b057adb89397e7842c11d0cb",
+      "score": 42.41413497924805
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_065",
+      "source_sha256": "772d7a9ddf436911372ca95c01b8a75c57efd449612607f177c1f647f31efcc5",
+      "score": 30.617862701416016
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_073",
+      "source_sha256": "0eae96bb9f7ac8ce9eae5552570d70f5b5ffd6c67a5f95c2347df451ac99f52e",
+      "score": 41.53053665161133
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_074",
+      "source_sha256": "4fdd45c9018f55ebcf1698322a24a94c91a70905c5fad10f2d6deccadf4583f0",
+      "score": 43.70756912231445
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_086",
+      "source_sha256": "32ddf0b83ddd5002cbc9f428957f092e41cfb9b130830c79cb0c31cf4b71c8b0",
+      "score": 39.70440673828125
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_088",
+      "source_sha256": "81600b80994cc3a8d1eab62763e7a12666b6ed245b72230cd5a23918fd4da692",
+      "score": 44.247676849365234
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_101",
+      "source_sha256": "ad411f96841183267d31cad9f497be6b1ca1db6a689f379104e7cd5c7e571bd3",
+      "score": 36.766319274902344
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_114",
+      "source_sha256": "94e7e1e457f7cf6469c29e13250358d4b9532e7a98418ff343e83b6066fa27eb",
+      "score": 39.958961486816406
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_115",
+      "source_sha256": "e67d5866753bbc572f30cdee15dc1cd6506d200ce8f56133bb704449d01a3b06",
+      "score": 42.491065979003906
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_118",
+      "source_sha256": "486b7cf67ffb9aa2e176b7c5b4a8923af01cce175fca8880d395dded6639da2e",
+      "score": 39.404624938964844
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_129",
+      "source_sha256": "a06c3602f05bc7fcc7b3a184f4c5f798952f1b294b28c564f9120bb309a059a8",
+      "score": 41.27880859375
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_137",
+      "source_sha256": "51679e33b3c69ed4e49a8cefb1e9cecb181b4b2118e97653302cf8c2da5b84b2",
+      "score": 41.88441848754883
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_143",
+      "source_sha256": "11695de5d82d6024902a1e568d02adb2548bb37ffd501a4a1a395036f24ad098",
+      "score": 39.41302490234375
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_149",
+      "source_sha256": "c74d90179d009e6590dd917c7a5e5c7e1e069718bde65f4c4d7f8107a4d74709",
+      "score": 42.01852035522461
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_153",
+      "source_sha256": "7ab43810f6b60f96f2f8f626ab1c2a40d997d80628c39d06aa3e1519e69a35b2",
+      "score": 40.181922912597656
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_156",
+      "source_sha256": "9db55c100161e0b35ea7e729cbdc4869fef5e47d6af895c2c3093298929529d2",
+      "score": 38.743431091308594
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_159",
+      "source_sha256": "fdff36df9918fe544589b443133dec05d626425c621f49fb42a992cec86e974d",
+      "score": 37.482913970947266
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_161",
+      "source_sha256": "a79b068fb149749e5c52cba82d219b8dec88ce4858dfacc2657b4167a0dc70c2",
+      "score": 38.927494049072266
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_162",
+      "source_sha256": "bfc562ff33ec1cad93b7cd86300a2427edabda9b6b37cc84d08051cd4a603dee",
+      "score": 38.828739166259766
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_171",
+      "source_sha256": "75f6a05f6339fccacc2e1765505ab7e402a8b0029a283c53e001102ba0b5ba77",
+      "score": 39.1607666015625
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_173",
+      "source_sha256": "c9c0c800f336e7e44f868f79d298ecc2856a761d0ac5e047397803c4904b5cdc",
+      "score": 40.84598159790039
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_174",
+      "source_sha256": "149e4d29b8d146b79c4cfcc6bc3a1226244fd2ee4fd59b5f026ae5a0d9f67910",
+      "score": 38.72975158691406
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_178",
+      "source_sha256": "951b60db2f0048ab7123a66aee2b622234cb6071f2519605abd54d0a675e2437",
+      "score": 40.4459114074707
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_183",
+      "source_sha256": "cf551f0fb8f664bbdb8a0068b7697247654066c435ad2368a27482abab9d9867",
+      "score": 38.50169372558594
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_185",
+      "source_sha256": "2811f2be82b5a4bcf53b067a74224f737cfde49926da60ad3a93836ba52c6d1f",
+      "score": 35.99658203125
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_186",
+      "source_sha256": "ef52acaaade38ed4e05f787918fa1a07415f274d2f57925364b919282a4ba80c",
+      "score": 39.20296859741211
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_187",
+      "source_sha256": "dbd94869a452ff63e7fefee3bc1a51e7fc544d66d312b34ac8b39d596e3a7a73",
+      "score": 40.637847900390625
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_199",
+      "source_sha256": "6203dc155567b8e187255646fa1cbb376ada7b02ce24886418526f551af17ecb",
+      "score": 40.88876724243164
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_200",
+      "source_sha256": "8c7a320870281d135e8772ad2b867c2205eccdc2ebbf4558d6c72a6e8050930f",
+      "score": 38.77527618408203
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_211",
+      "source_sha256": "1b8d031ab652a966f6dfc36789492c99500434962339285ca92e10d474753b78",
+      "score": 37.688533782958984
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_212",
+      "source_sha256": "94aa41902c75e85e512f2b9ae248df5c1062181ce7c073d3172865f956dcaa84",
+      "score": 39.703739166259766
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_220",
+      "source_sha256": "3f056716b51f9d06de38a6ed536c49d564f586d81c674d70e5f88316fed15e35",
+      "score": 38.79389572143555
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_222",
+      "source_sha256": "1458d15b5707f2b998bb4fd9a3337aef63f7c79cdbc0a86bc43c9b1a36466260",
+      "score": 37.74789047241211
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_225",
+      "source_sha256": "df5c26addf19951277b713545f25c887f6b165f8e9ccbeaeaa5945a3b23e9a08",
+      "score": 43.46404266357422
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_228",
+      "source_sha256": "bb5d400fa2a889a552229504ffa87718880d3480b71b76b6fb0f5cf89d528b0a",
+      "score": 45.77991485595703
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_229",
+      "source_sha256": "f4f2e6e11da16cfb8f96915678260a48f0afe1f4908163d3b270d7a93c6f0b62",
+      "score": 41.71894836425781
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_234",
+      "source_sha256": "9141883e934223f98d9c777c8576aedc72833147f7e7eacc663250385d60537b",
+      "score": 39.38970184326172
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_237",
+      "source_sha256": "c49087236b2400dcbd573d30bc0c5ef0692739c958c89bf5e4f337cf270b2595",
+      "score": 40.16952133178711
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_249",
+      "source_sha256": "5f1cbf1a226bdea0ea5d3a9109196f3d957f25648e3b6aae51d6c352c7c76fac",
+      "score": 38.86310958862305
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_251",
+      "source_sha256": "c623ae30bd339e34bb4f327a7c2119ecbc2e99a521ba35bddf53ff7668afe008",
+      "score": 42.65130615234375
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_254",
+      "source_sha256": "eb9ddd453988a92aa8aa4d3a4d160e9989360860026e2d5c1714cc5a86a747dc",
+      "score": 40.77063751220703
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_261",
+      "source_sha256": "73bd97ed38176d62cab1b06568bcb5c61be2ed38fdf14f9f906ab3dc27f8d67f",
+      "score": 39.69132995605469
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_265",
+      "source_sha256": "39cc073443e9ae3fd4104c2847f79b46cd6b0d1ac827fa3edf6d362b6829176f",
+      "score": 38.42438888549805
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_272",
+      "source_sha256": "f2d4d6c3ac57b348e419485c398e1ad7a7ed06e6bf9289bf1323c720c99e815c",
+      "score": 40.373600006103516
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_286",
+      "source_sha256": "db523ba611c6c026dddf15635ed066f1f803aaa0a9dd2925cbb747b3f78a773f",
+      "score": 36.546546936035156
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_289",
+      "source_sha256": "cf37153f075dd34aa80ad57f1108ac1621fd7308def51a0c94387efaa5384e68",
+      "score": 40.68873977661133
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_294",
+      "source_sha256": "fee6d3c489d33266c0bcfa48ddd022c0ed40020a929db7114f82d2e3f44027e9",
+      "score": 36.510093688964844
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_295",
+      "source_sha256": "cf058865b5210daccfb0299aa2b50a95de835072e0544b802e06468c93db0cbd",
+      "score": 39.40259552001953
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_297",
+      "source_sha256": "b6f58573e2a69b0da28bf30d058e459a96f3dbdffd833ccd9e04594a76032a38",
+      "score": 39.93348693847656
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_307",
+      "source_sha256": "e57da76927fc9a8bb4a2afc4056cbc2af3b0c0c80f694694ec5b6e1c67f0d398",
+      "score": 42.07585906982422
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_313",
+      "source_sha256": "ab2731d39cbc15981e7c1993150280fd7cd43574431e85f14a2b938f44b15b5e",
+      "score": 40.601192474365234
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_316",
+      "source_sha256": "146da058ae0def3ca807df4b7d120abf9b7b2dbef576e40799fab1dd4e1de075",
+      "score": 38.88190841674805
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_323",
+      "source_sha256": "785b8dd9f243430fec10b7498fe1311dca9f8ee1bb32b587d8a7a9bfae1fb613",
+      "score": 38.487545013427734
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_330",
+      "source_sha256": "bf58daab99115234de56117aef36280a403b0710694cf52ef7a96719e5eb7c01",
+      "score": 36.911170959472656
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_341",
+      "source_sha256": "c90a578dd0731bcd83c3c7113fe76f5da7f9fe48933253f9b8098e43b6512d9d",
+      "score": 39.81930160522461
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_352",
+      "source_sha256": "9b098a7a7b3b6b7000df51eb760d49a4c0a4b13f9eb6b3b2c3254973485aaf98",
+      "score": 39.689083099365234
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_354",
+      "source_sha256": "2a8f45de598cfb15deead543c0abd505904f8eb379a2853510c48e5a9800887b",
+      "score": 40.591182708740234
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_355",
+      "source_sha256": "d831da456e42084916663367d3b2242757c8edc3d4d131bb384f1384c1bc4bbe",
+      "score": 45.21474838256836
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_356",
+      "source_sha256": "6f656e12efa76e027af61badb7bf82e32381f99642bbf4b08c236bc76dca3686",
+      "score": 39.18179702758789
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_358",
+      "source_sha256": "6504c097bf3ebc570b3bfc8a301e2e1f828b51f9043f2f7233a7d949ebfb2318",
+      "score": 39.61561965942383
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_362",
+      "source_sha256": "153b5ecd929956d193c59d3118bacfc6fa71e40d9da9db28cbc303c77e864ea7",
+      "score": 40.246456146240234
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_365",
+      "source_sha256": "e226136ef8b47333257237bf7eb93fdcb668b926440089fbb6103e9c3f98cce0",
+      "score": 37.99229049682617
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_368",
+      "source_sha256": "43cd2edd44201e252377af844f63f63a5c0b134b954347dc294937c37bf76033",
+      "score": 38.501930236816406
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_370",
+      "source_sha256": "e52e4d4e50c5d0d9acfc8896a609f6e1a59094f422c8967434d62c203f5d61be",
+      "score": 40.341758728027344
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_371",
+      "source_sha256": "eb2c049aa55ede25d49b106281e7c9637e726383a50c0d08add0767cddcc9707",
+      "score": 29.470903396606445
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_372",
+      "source_sha256": "f0285e1569b287f9a325dd12976c2940f48184852ad0951b57d03815d27c1444",
+      "score": 40.76176071166992
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_379",
+      "source_sha256": "86063b84fd91d7866e1173fa062d7b43e903c133108936e83ee3978af2c9960c",
+      "score": 43.80439758300781
+    },
+    {
+      "image_id": "spec_mvtec_hazelnut_train_good_384",
+      "source_sha256": "6faa1f3a320f2465737b8db9c5d219fd525aabd9d8bfd7521a7351619b8c8678",
+      "score": 37.63760757446289
+    }
+  ],
+  "recorded_at_utc": "2026-11-26T07:56:03+00:00"
+}
